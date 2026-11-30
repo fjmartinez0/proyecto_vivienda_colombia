@@ -125,6 +125,13 @@ def cmd_nuevos(args) -> None:
         return None
 
     registros = historial.cargar(ARCHIVO_NUEVOS)
+    aviso = None
+    activas, vistas_hoy, caida = historial.caida_sospechosa(registros, ok, estrenar.FUENTE)
+    if completa and caida:
+        completa = False
+        aviso = (f"Estrenar: hoy {vistas_hoy} tipologías válidas vs. {activas} activas. Posible cambio del "
+                 f"sitio o del parser: no se marcan desaparecidas. Revisar data/raw/estrenarvivienda/{date.today()}/")
+        print(f"\n⚠ {aviso}")
     fuentes = {estrenar.FUENTE} if completa else set()
     res = historial.actualizar(registros, ok, date.today(), fuentes)
     historial.guardar(ARCHIVO_NUEVOS, registros)
@@ -139,7 +146,7 @@ def cmd_nuevos(args) -> None:
     print(f"Proyectos: {len(prys)} en registro, {len(nuevos_ids)} nuevos "
           f"({', '.join(nuevos_ids) if nuevos_ids else '—'})")
     _exportar(prys, registros)
-    return {"completa": completa, "tipologias_nuevas": len(res.nuevas), "desaparecidas": len(res.desaparecidas),
+    return {"completa": completa, "aviso": aviso, "tipologias_nuevas": len(res.nuevas), "desaparecidas": len(res.desaparecidas),
             "proyectos_nuevos": [_ficha_alerta(prys[i], registros) for i in nuevos_ids],
             "cambios_precio": [{"clave": k, "proyecto": registros[k].get("proyecto"), "habs": registros[k].get("habs"),
                                 "area": registros[k].get("area"), "anterior": registros[k].get("precio_anterior"),
@@ -606,6 +613,8 @@ def cmd_diario(args) -> None:
             n = paso("nuevos", lambda: cmd_nuevos(Namespace(offline=None, sector=None, sin_guardar=False)))
             if n:
                 r["parcial"] |= not n["completa"]
+                if n.get("aviso"):
+                    r["errores"].append(n["aviso"])
                 r["proyectos_nuevos"] = n["proyectos_nuevos"]
                 r["cambios_precio_nuevos"] = n["cambios_precio"]
                 r["tipologias_nuevas"] = n["tipologias_nuevas"]

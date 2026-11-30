@@ -38,7 +38,6 @@ from vivienda.geo import distancia_m
 ARCHIVO_SEMILLA = CONFIG_DIR / "nuevo_vs_reventa.toml"
 ARCHIVO_INDICES = CONFIG_DIR / "indices.toml"
 RADIO_EDIFICIO_M = 40
-TOL_ZONA_M = 150                 # proyectos del radar fuera de zona pero a <= 150 m entran
 TOL_MISMO_METRAJE = 0.10
 TOL_PAREJA = 0.25
 MAX_ANIOS_PAREJA = 0.75
@@ -206,21 +205,41 @@ def metricas(base: list[dict], entrega: list[dict], lista: list[dict], hoy_: lis
         a, b = M[0], M[-1]
         t = anios(fecha(a["fecha"]), fecha(b["fecha"]))
         if t >= MIN_ANIOS_TASA and abs(b["area"] / a["area"] - 1) <= TOL_MISMO_METRAJE:
-            post = {"anual": (m2(b) / m2(a)) ** (1 / t) - 1}
+            post = {"anual": (m2(b) / m2(a)) ** (1 / t) - 1, "acc": m2(b) / m2(a) - 1, "anios": t,
+                    "desde": a["fecha"], "hasta": b["fecha"]}
     return {"obra": obra, "prima": prima, "post": post}
 
 
-def variacion(base: list[dict], hoy: date) -> dict:
-    """Variación del precio de la unidad base desde el primer día visto (sección 2)."""
+def tramos(base: list[dict]) -> list[list[dict]]:
+    """Parte la serie de la unidad base en tramos del mismo metraje (±10 %). Un tramo nuevo = la tipología más
+    barata se agotó (o el portal cambió el "área desde") y la base pasó a otra."""
+    out: list[list[dict]] = []
+    for b in base:
+        if out and abs(b["area"] / out[-1][0]["area"] - 1) <= TOL_MISMO_METRAJE:
+            out[-1].append(b)
+        else:
+            out.append([b])
+    return out
+
+
+def variacion(base: list[dict], hoy: date, ipc: float | None = None) -> dict:
+    """① Base -> Entrega (en obra): cambio del $/m² de la MISMA tipología, nominal y real (descontado el IPC del
+    mismo período). Se mide en el tramo actual; si el actual tiene un solo precio y el anterior tiene historia, se
+    muestra el anterior (su cambio sigue siendo información válida). 'agotada' explica el cambio de base."""
     if not base:
         return {}
-    a, b = base[0], base[-1]
-    dias = (hoy - fecha(a["fecha"])).days
-    if abs(b["area"] / a["area"] - 1) > TOL_MISMO_METRAJE:
-        return {"dias": dias, "cambio_unidad": True}
+    ts = tramos(base)
+    t = ts[-1] if len(ts[-1]) > 1 or len(ts) == 1 or len(ts[-2]) < 2 else ts[-2]
+    a, b = t[0], t[-1]
+    fin = fecha(b["fecha"]) if t is not ts[-1] else hoy
+    años = max(0.0, (fin - fecha(a["fecha"])).days / 365.25)
     acc = m2(b) / m2(a) - 1
-    return {"dias": dias, "cambio": acc,
-            "anual": (1 + acc) ** (365.25 / dias) - 1 if dias >= 180 else None}
+    out = {"cambio": acc, "real": (1 + acc) / (1 + (ipc or 0)) ** años - 1, "desde": a["fecha"], "hasta": b["fecha"],
+           "dias": (hoy - fecha(a["fecha"])).days}
+    if len(ts) > 1:
+        prev = ts[-2]
+        out.update({"agotada": prev[-1]["area"], "nueva": ts[-1][0]["area"], "cambio_fecha": ts[-1][0]["fecha"]})
+    return out
 
 
 # ---------------------------------------------------------------- semilla manual
@@ -236,18 +255,20 @@ def cargar_semilla(path: Path = ARCHIVO_SEMILLA) -> list[dict]:
                                          "fuente": "m" if x["momento"] == "hoy" else "c",
                                          "estado": x.get("estado", "ok"), "origen": x.get("origen"),
                                          "url": x.get("url")})
-        out.append({**{k: v for k, v in p.items() if k != "precio"}, **puntos})
+        meta = {k: v for k, v in p.items() if k != "precio"}
+        meta["fecha_entrega"] = meta.pop("entrega", None)       # "entrega" queda para la lista de precios
+        out.append({**meta, **puntos})
     return out
 
 
 # ---------------------------------------------------------------- todo junto
 
 def construir(datos: dict, hoy: date, semilla: Path = ARCHIVO_SEMILLA) -> dict:
+    """Todos los proyectos del mapa (dentro o fuera de zona) + la semilla."""
     usados = datos.get("usados") or []
+    ipc = ipc_anual()
     filas = []
     for p in datos.get("proyectos") or []:
-        if p.get("fuera_de_zona") and (p.get("distancia_zona_m") or 0) > TOL_ZONA_M:
-            continue
         base = serie_base(p)
         if not base:
             continue
@@ -267,26 +288,28 @@ def construir(datos: dict, hoy: date, semilla: Path = ARCHIVO_SEMILLA) -> dict:
                       "zona": p.get("zona"), "fuera_de_zona": p.get("fuera_de_zona"), "lat": p.get("lat"),
                       "lng": p.get("lng"), "entrega": p.get("entrega"), "entrega_estado": est,
                       "base": base, "entrega_pts": entrega, "lista": [], "hoy": hoy_,
-                      "metricas": metricas(base, entrega, [], hoy_, fin), "variacion": variacion(base, hoy),
-                      "manual": False, "contacto": p.get("contacto"),
-                      "cotizacion": next((t.get("precio") for t in p.get("tipologias") or []
-                                          if "cotizacion" in str(t.get("url") or "")), None)})
+                      "metricas": metricas(base, entrega, [], hoy_, fin), "variacion": variacion(base, hoy, ipc),
+                      "manual": False, "contacto": p.get("contacto"), "cotizado": p.get("cotizado"),
+                      "fuera_m": round(p["distancia_zona_m"]) if p.get("fuera_de_zona") and p.get("distancia_zona_m")
+                      else None})
     for s in cargar_semilla(semilla):
-        fin = fecha(s.get("entrega_obra") or s.get("entrega"))
+        fin = fecha(s.get("entrega_obra") or s.get("fecha_entrega"))
         filas.append({"id": s["id"], "nombre": s["nombre"], "constructora": s.get("constructora"),
                       "zona": s.get("zona"), "fuera_de_zona": False, "lat": s.get("lat"), "lng": s.get("lng"),
-                      "entrega": s.get("entrega"), "entrega_estado": {"estado": s.get("estado_entrega", "confirmada"),
+                      "entrega": s.get("fecha_entrega"), "entrega_estado": {"estado": s.get("estado_entrega", "confirmada"),
                                                                       "senales": ["cargado a mano"], "aviso": None},
                       "base": s["base"], "entrega_pts": s["entrega"], "lista": s["lista"], "hoy": s["hoy"],
                       "metricas": metricas(s["base"], s["entrega"], s["lista"], s["hoy"], fin),
-                      "variacion": variacion(s["base"], hoy), "manual": True, "nota": s.get("nota"),
-                      "fase": s.get("fase")})
+                      "variacion": variacion(s["base"], hoy, ipc), "manual": True, "nota": s.get("nota"),
+                      "fase": s.get("fase"), "contacto": s.get("contacto"), "cotizado": s.get("cotizado"),
+                      "fuera_m": None})
     primas = [f["metricas"]["prima"]["v"] for f in filas if f["metricas"]["prima"]]
-    obras = [f["metricas"]["obra"]["acc"] for f in filas if f["metricas"]["obra"]]
-    return {"proyectos": filas, "ipc_anual": ipc_anual(),
+    obras = [f["variacion"]["cambio"] for f in filas if f["variacion"]]
+    obras_r = [f["variacion"]["real"] for f in filas if f["variacion"]]
+    return {"proyectos": filas, "ipc_anual": ipc,
             "resumen": {"prima_mediana": _med(primas), "n_prima": len(primas),
                         "n_con_reventas": sum(1 for f in filas if f["hoy"] and not f["manual"]),
-                        "obra_mediana": _med(obras), "n_obra": len(obras),
+                        "obra_mediana": _med(obras), "obra_real_mediana": _med(obras_r), "n_obra": len(obras),
                         "entregas": {e: sum(1 for f in filas if f["entrega_estado"]["estado"] == e)
                                      for e in ("estimada", "probable", "confirmada")}}}
 
@@ -298,12 +321,13 @@ def _pct(v):
 def reporte(b: dict) -> str:
     r = b["resumen"]
     lineas = [f"NUEVO VS REVENTA · prima de 'nuevo' mediana {_pct(r['prima_mediana'])} (n={r['n_prima']}, "
-              f"{r['n_con_reventas']} del radar con reventas) · lista en obra mediana {_pct(r['obra_mediana'])} (n={r['n_obra']})",
+              f"{r['n_con_reventas']} del radar con reventas) · ① base -> entrega mediana {_pct(r['obra_mediana'])} / real {_pct(r['obra_real_mediana'])} (n={r['n_obra']})",
               f"Entregas: {r['entregas']}"]
     for f in b["proyectos"]:
         m = f["metricas"]
         lineas.append(f"  {'*' if f['manual'] else ' '} {f['nombre']:<24} entrega {f['entrega_estado']['estado']:<10} "
-                      f"① {_pct((m['obra'] or {}).get('acc'))}  ② {_pct((m['prima'] or {}).get('v'))}  "
+                      f"① {_pct(f['variacion'].get('cambio'))} / {_pct(f['variacion'].get('real'))}  "
+                      f"② {_pct((m['prima'] or {}).get('v'))}  "
                       f"reventas {len(f['hoy'])}")
         if f["entrega_estado"].get("aviso"):
             lineas.append(f"      ! {f['entrega_estado']['aviso']}")

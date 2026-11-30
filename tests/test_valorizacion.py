@@ -42,7 +42,8 @@ class TestNuevoVsReventa(unittest.TestCase):
         p = proyecto(tipologias=[{"area": 30.0, "precios": [{"fecha": "2025-11-01", "precio": 300e6}]},
                                  {"area": 45.0, "precios": [{"fecha": "2026-11-01", "precio": 280e6}]}])
         self.assertIsNone(v.metricas(v.serie_base(p), [], [], [], None)["obra"])
-        self.assertTrue(v.variacion(v.serie_base(p), HOY)["cambio_unidad"])
+        var = v.variacion(v.serie_base(p), HOY)
+        self.assertEqual((var["agotada"], var["nueva"], var["cambio"]), (30.0, 45.0, 0.0))
 
     def test_entrega_estimada_sin_senales(self):
         est = v.estado_entrega(proyecto(), [], HOY)
@@ -88,9 +89,23 @@ class TestNuevoVsReventa(unittest.TestCase):
         datos = {"proyectos": [proyecto()], "usados": []}
         self.assertIsNone(v.construir(datos, HOY, semilla=Path("/no/existe.toml"))["proyectos"][0]["metricas"]["prima"])
 
-    def test_fuera_de_zona_lejos_no_entra(self):
+    def test_fuera_de_zona_tambien_entra(self):
         datos = {"proyectos": [proyecto(fuera_de_zona=True, distancia_zona_m=400)], "usados": []}
-        self.assertEqual(v.construir(datos, HOY, semilla=Path("/no/existe.toml"))["proyectos"], [])
+        f = v.construir(datos, HOY, semilla=Path("/no/existe.toml"))["proyectos"][0]
+        self.assertEqual(f["fuera_m"], 400)
+
+    def test_variacion_nominal_y_real(self):
+        var = v.variacion(v.serie_base(proyecto()), date(2026, 11, 1), ipc=0.05)
+        self.assertAlmostEqual(var["cambio"], 0.10, places=4)
+        self.assertAlmostEqual(var["real"], 1.10 / 1.05 ** ((date(2026, 11, 1) - date(2025, 11, 1)).days / 365.25) - 1, places=4)
+
+    def test_base_agotada_muestra_tramo_anterior(self):
+        base = [{"fecha": "2024-12", "area": 25.4, "precio": 300e6, "estado": "ok"},
+                {"fecha": "2026-05", "area": 26.6, "precio": 305e6, "estado": "ok"},
+                {"fecha": "2026-11", "area": 35.7, "precio": 360e6, "estado": "ok"}]
+        var = v.variacion(base, HOY, ipc=0.05)
+        self.assertEqual((var["desde"], var["hasta"], var["agotada"], var["nueva"]), ("2024-12", "2026-05", 26.6, 35.7))
+        self.assertLess(var["cambio"], 0)
 
     def test_semilla(self):
         toml = """
@@ -115,6 +130,7 @@ entrega = "2025-06"
             b = v.construir({"proyectos": [], "usados": []}, HOY, semilla=p)
         f = b["proyectos"][0]
         self.assertTrue(f["manual"])
+        self.assertEqual(f["entrega"], "2025-06")          # la fecha no la pisa la lista de precios de entrega
         self.assertAlmostEqual(f["metricas"]["prima"]["v"], -0.06, places=4)
         self.assertIn("NUEVO VS REVENTA", v.reporte(b))
 

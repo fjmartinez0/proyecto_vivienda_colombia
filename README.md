@@ -234,7 +234,7 @@ proyectos nuevos en zona (un valor por proyecto).
 Pestaña aparte (no usa los segmentos Estándar / Micro): cuánto se paga por estrenar y cómo se mueve el precio en el
 tiempo. `vivienda exportar` la calcula (`pipeline/valorizacion.py`) y `vivienda nvr` la imprime en texto.
 
-- **Entran solos** los proyectos del radar (Estrenar + manuales) dentro de las zonas o a ≤ 150 m. Lo único manual es
+- **Entran solos** los proyectos del radar (Estrenar + manuales) (todos los del mapa, dentro o fuera de zona). Lo único manual es
   la semilla `config/nuevo_vs_reventa.toml` (Open C60), que se puede borrar cuando haya datos automáticos.
 - **Cada día:** (1) se guarda un punto si cambia la lista de la constructora (historial de tipologías); (2) se buscan
   reventas en el edificio de cada proyecto: usados a ≤ 40 m del pin que nombran el proyecto, o "menor a 1 año" en un
@@ -247,7 +247,14 @@ tiempo. `vivienda exportar` la calcula (`pipeline/valorizacion.py`) y `vivienda 
   (reventas → reventas).
 - **Sin prima automática:** Fincaraíz no identifica constructoras (`owner.type` es "inmobiliaria" o vacío) y el
   scraper descarta los anuncios de proyecto (`isProject`); ② solo se mide en proyectos del radar entregados.
-- `contacto` (opcional) en `proyectos_manuales.toml` sale en la tabla de detalle.
+- `contacto` y `cotizado = "AAAA-MM-DD"` (opcionales) en `proyectos_manuales.toml`: el contacto sale en el detalle
+  de cada fila; `cotizado` solo prende la etiqueta verde "cotizado".
+- **Vista (v0.17.2):** KPIs; 1 · prima de "nuevo" y comparación por edad del edificio; 2 · índice de la lista vs. IPC;
+  3 · "Proyecto por proyecto" (colapsada): tabla de todos los proyectos del mapa con Precio de lista hoy, Entrega,
+  Tres momentos ($/m² base / entrega / hoy) y Cambio entre momentos (① base → entrega, ② prima, ③ después;
+  nominal / real descontado el IPC). Clic en la fila abre contacto, historial, reventas y cálculo.
+- ① se mide sobre la misma tipología: si la más barata se agota ("ver nota"), la base pasa a la siguiente y no se
+  compara $/m² entre tamaños distintos.
 
 ## Cómo agregar o corregir un sector
 

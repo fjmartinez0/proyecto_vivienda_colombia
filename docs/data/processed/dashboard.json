@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-29T08:00:17-05:00",
+ "generado": "2026-11-29T21:56:33-05:00",
  "zonas": {
   "type": "FeatureCollection",
   "features": [
@@ -1175,6 +1175,892 @@
  },
  "proyectos": [
   {
+   "id": "PRY-0001",
+   "nombre": "67 Estorias",
+   "constructora": "GRUPO ACCANTO",
+   "zona": "chu",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.653336,
+   "lng": -74.062162,
+   "direccion": null,
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": null,
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2029-03",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "permitida",
+   "renta_corta_agregador": true,
+   "categorias": [
+    "Renta Corta"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/67-estorias/bogota",
+   "detectado": "2026-10-25",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "51772",
+     "habs": 2,
+     "banos": 2,
+     "area": 44.02,
+     "parq": 0,
+     "precio": 468100000,
+     "url": "/67-estorias/51772",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 468100000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "51769",
+     "habs": 2,
+     "banos": 2,
+     "area": 40.04,
+     "parq": 0,
+     "precio": 472250000,
+     "url": "/67-estorias/51769",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 472250000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "51760",
+     "habs": 2,
+     "banos": 2,
+     "area": 53.55,
+     "parq": 0,
+     "precio": 581300000,
+     "url": "/67-estorias/51760",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 581300000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0002",
+   "nombre": "77 Estorias",
+   "constructora": "GRUPO ACCANTO",
+   "zona": "lag",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.661974,
+   "lng": -74.057391,
+   "direccion": null,
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": null,
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2029-03",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "permitida",
+   "renta_corta_agregador": true,
+   "categorias": [
+    "Renta Corta",
+    "CoWorking"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/77-estorias/bogota",
+   "detectado": "2026-10-25",
+   "vigente": false,
+   "ultimo_visto": "2026-10-26",
+   "tipologias": [
+    {
+     "id": "51742",
+     "habs": 1,
+     "banos": 1,
+     "area": 35.5,
+     "parq": 0,
+     "precio": 451900000,
+     "url": "/77-estorias/51742",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 451900000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "51808",
+     "habs": 1,
+     "banos": 1,
+     "area": 37.61,
+     "parq": 0,
+     "precio": 453700000,
+     "url": "/77-estorias/51808",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 453700000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "51811",
+     "habs": 1,
+     "banos": 1,
+     "area": 42.84,
+     "parq": 0,
+     "precio": 533000000,
+     "url": "/77-estorias/51811",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 533000000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0003",
+   "nombre": "Albura Los Robles",
+   "constructora": "INGEURBE",
+   "zona": "mor",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.692982,
+   "lng": -74.070813,
+   "direccion": "Carrera 68A No. 105-73",
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Carrera 68A × Calle 105 (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2028-09",
+   "acabados": "Obra gris",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [
+    "CoWorking",
+    "Pet Friendly"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/albura-los-robles/bogota",
+   "detectado": "2026-10-25",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "47635",
+     "habs": 1,
+     "banos": 2,
+     "area": 37.0,
+     "parq": 0,
+     "precio": 329100000,
+     "url": "/albura-los-robles/47635",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 329100000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "47632",
+     "habs": 1,
+     "banos": 1,
+     "area": 36.0,
+     "parq": 0,
+     "precio": 329300000,
+     "url": "/albura-los-robles/47632",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 329300000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0004",
+   "nombre": "Ciento5I",
+   "constructora": "FORJAR INVERSIONES",
+   "zona": "nav",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.692717,
+   "lng": -74.055044,
+   "direccion": "Calle 105 # 23-42",
+   "precision": "baja",
+   "ubicacion_agregador": true,
+   "ubicacion_metodo": "cruce Calle 105 × Carrera 23 (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2029-03",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "permitida",
+   "renta_corta_agregador": true,
+   "categorias": [
+    "Renta Corta",
+    "CoWorking"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/ciento5i/bogota",
+   "detectado": "2026-10-25",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "52303",
+     "habs": 1,
+     "banos": 1,
+     "area": 29.18,
+     "parq": 0,
+     "precio": 370291000,
+     "url": "/ciento5i/52303",
+     "primer_visto": "2026-11-01",
+     "precios": [
+      {
+       "fecha": "2026-11-01",
+       "precio": 370291000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    },
+    {
+     "id": "52306",
+     "habs": 1,
+     "banos": 1,
+     "area": 33.24,
+     "parq": 0,
+     "precio": 422212000,
+     "url": "/ciento5i/52306",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 422212000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "52309",
+     "habs": 1,
+     "banos": 1,
+     "area": 34.42,
+     "parq": 0,
+     "precio": 422465000,
+     "url": "/ciento5i/52309",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 422465000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "52312",
+     "habs": 1,
+     "banos": 1,
+     "area": 35.95,
+     "parq": 0,
+     "precio": 507460000,
+     "url": "/ciento5i/52312",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 507460000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0005",
+   "nombre": "Cortteza Parque Central Los Robles",
+   "constructora": "INGEURBE",
+   "zona": "mor",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.692982,
+   "lng": -74.070813,
+   "direccion": "Carrera 68A No. 105-73",
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Carrera 68A × Calle 105 (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2028-09",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/cortteza-parque-central-los-robles/bogota",
+   "detectado": "2026-10-25",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "48538",
+     "habs": 1,
+     "banos": 1,
+     "area": 38.0,
+     "parq": 0,
+     "precio": 492600000,
+     "url": "/cortteza-parque-central-los-robles/48538",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 492600000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0006",
+   "nombre": "Flora Parque Central Los Robles",
+   "constructora": "INGEURBE",
+   "zona": "mor",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.692982,
+   "lng": -74.070813,
+   "direccion": "Carrera 68a # 105 - 73",
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Carrera 68A × Calle 105 (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": null,
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [
+    "CoWorking"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/flora-parque-central-los-robles/bogota",
+   "detectado": "2026-10-25",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "44751",
+     "habs": 1,
+     "banos": 1,
+     "area": 36.0,
+     "parq": 0,
+     "precio": 309200000,
+     "url": "/flora-parque-central-los-robles/44751",
+     "primer_visto": "2026-10-27",
+     "precios": [
+      {
+       "fecha": "2026-10-27",
+       "precio": 309200000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "44752",
+     "habs": 1,
+     "banos": 1,
+     "area": 36.0,
+     "parq": 0,
+     "precio": 309200000,
+     "url": "/flora-parque-central-los-robles/44752",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 309200000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0007",
+   "nombre": "La Floresta Living",
+   "constructora": "CONSTRUCTORA BOLÍVAR",
+   "zona": "mor",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.686437,
+   "lng": -74.076218,
+   "direccion": "Av. Cra 68 con Calle 95",
+   "precision": "baja",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Carrera 68 × Calle 95 (separación 0 m)",
+   "zona_nota": "a 9 m del borde de la zona",
+   "estado": "Sin dato",
+   "entrega": "2027-06",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [
+    "CoWorking",
+    "Pet Friendly"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/la-floresta-living/bogota",
+   "detectado": "2026-10-25",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "45743",
+     "habs": 1,
+     "banos": 1,
+     "area": 37.0,
+     "parq": 0,
+     "precio": 405000000,
+     "url": "/la-floresta-living/45743",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 405000000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0008",
+   "nombre": "Metro 73",
+   "constructora": "FORJAR INVERSIONES",
+   "zona": "c72",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.659798,
+   "lng": -74.061318,
+   "direccion": "Calle 73 # 14-48",
+   "precision": "baja",
+   "ubicacion_agregador": true,
+   "ubicacion_metodo": "cruce Calle 73 × Carrera 14 (separación 147 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2028-03",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "permitida",
+   "renta_corta_agregador": true,
+   "categorias": [
+    "Renta Corta",
+    "CoWorking"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/metro-73/bogota",
+   "detectado": "2026-10-25",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "52252",
+     "habs": 1,
+     "banos": 1,
+     "area": 28.46,
+     "parq": 0,
+     "precio": 385701000,
+     "url": "/metro-73/52252",
+     "primer_visto": "2026-11-01",
+     "precios": [
+      {
+       "fecha": "2026-11-01",
+       "precio": 385701000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    },
+    {
+     "id": "52297",
+     "habs": 1,
+     "banos": 1,
+     "area": 30.7,
+     "parq": 0,
+     "precio": 399147000,
+     "url": "/metro-73/52297",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 399147000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "52258",
+     "habs": 1,
+     "banos": 1,
+     "area": 31.91,
+     "parq": 0,
+     "precio": 412088000,
+     "url": "/metro-73/52258",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 412088000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "52291",
+     "habs": 1,
+     "banos": 1,
+     "area": 33.54,
+     "parq": 0,
+     "precio": 438576000,
+     "url": "/metro-73/52291",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 438576000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "52288",
+     "habs": 1,
+     "banos": 1,
+     "area": 35.28,
+     "parq": 0,
+     "precio": 449495000,
+     "url": "/metro-73/52288",
+     "primer_visto": "2026-10-26",
+     "precios": [
+      {
+       "fecha": "2026-10-26",
+       "precio": 449495000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "52255",
+     "habs": 1,
+     "banos": 2,
+     "area": 43.5,
+     "parq": 0,
+     "precio": 528353000,
+     "url": "/metro-73/52255",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 528353000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0009",
+   "nombre": "Novus Florida",
+   "constructora": "MARVAL",
+   "zona": "can",
+   "fuera_de_zona": true,
+   "distancia_zona_m": 1334,
+   "lat": 7.059264,
+   "lng": -73.084977,
+   "direccion": "Carrera 8 con Calle 10",
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Carrera 8 × Calle 10 (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2028-06",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/novus-florida/floridablanca",
+   "detectado": "2026-10-25",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "49615",
+     "habs": 2,
+     "banos": 1,
+     "area": 53.76,
+     "parq": 0,
+     "precio": 330101000,
+     "url": "/novus-florida/49615",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 330101000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "49612",
+     "habs": 2,
+     "banos": 1,
+     "area": 41.41,
+     "parq": 0,
+     "precio": 330102000,
+     "url": "/novus-florida/49612",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 330102000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "49618",
+     "habs": 2,
+     "banos": 1,
+     "area": 54.73,
+     "parq": 0,
+     "precio": 330102000,
+     "url": "/novus-florida/49618",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 330102000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0011",
+   "nombre": "Zento",
+   "constructora": "INGEURBE",
+   "zona": "pas",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.688503,
+   "lng": -74.062663,
+   "direccion": "Carrera 53 con Calle 100",
+   "precision": "baja",
+   "ubicacion_agregador": true,
+   "ubicacion_metodo": "cruce Carrera 53 × Calle 100 (separación 0 m)",
+   "zona_nota": "a 6 m del borde de la zona",
+   "estado": "Sin dato",
+   "entrega": "2028-09",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [
+    "CoWorking",
+    "Pet Friendly"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/zento/bogota",
+   "detectado": "2026-10-25",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "47908",
+     "habs": 1,
+     "banos": 1,
+     "area": 27.0,
+     "parq": 0,
+     "precio": 325000000,
+     "url": "/zento/47908",
+     "primer_visto": "2026-11-01",
+     "precios": [
+      {
+       "fecha": "2026-11-01",
+       "precio": 325000000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    },
+    {
+     "id": "50899",
+     "habs": 1,
+     "banos": 2,
+     "area": 43.5,
+     "parq": 0,
+     "precio": 534800000,
+     "url": "/zento/50899",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 534800000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "48610",
+     "habs": 1,
+     "banos": 1,
+     "area": 43.0,
+     "parq": 0,
+     "precio": 561664000,
+     "url": "/zento/48610",
+     "primer_visto": "2026-10-25",
+     "precios": [
+      {
+       "fecha": "2026-10-25",
+       "precio": 561664000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
    "id": "PRY-0012",
    "nombre": "Distrito KB",
    "constructora": "Distrito KB",
@@ -1202,8 +2088,11 @@
    "fuente": "Manual",
    "notas": "54 aparta-estudios en 7 pisos. Precio de la cotización del apto 605 (tipo 3).",
    "contacto": null,
+   "cotizado": null,
    "url": null,
    "detectado": "2026-10-25",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "distrito-kb-1",
@@ -1253,8 +2142,11 @@
    "fuente": "Manual",
    "notas": "Cotización sala de ventas 13-oct-2026, apto 1201 tipo B: lista $436,04 M, bono $20 M → $416,04 M. Cuota inicial 20 % en 9 cuotas (oct-26 a jun-27), 80 % crédito. Admin ≈ $13.000/m² (alta: ~$450 k/mes). La tipología mayor sigue con datos de Ciencuadras.",
    "contacto": null,
+   "cotizado": null,
    "url": "https://www.ciencuadras.com/proyecto-de-vivienda/la-cite-apartamentos-la-cite-apartamentos-bogota-2719",
    "detectado": "2026-10-25",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "la-cite-1",
@@ -1327,8 +2219,11 @@
    "fuente": "Manual",
    "notas": "Coliving: 320 apartaestudios en 21 pisos, renovación urbana. Cotización Oikos 04-oct-2026, APT-T1 103 (piso 1): $375 M, valor acabados $0 (confirmar si se entrega terminado). Cuota inicial 30 % en 30 cuotas hasta mar-2029, 70 % crédito.",
    "contacto": null,
+   "cotizado": null,
    "url": null,
    "detectado": "2026-10-25",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "lumina-77-2",
@@ -1391,8 +2286,11 @@
    "fuente": "Manual",
    "notas": "20 apartamentos de 1 alcoba en 6 pisos. Propuesta apto 303 (piso 3, 34,53 m²): $365,5 M. Separación $10 M; saldo de cuota inicial 30 % ($99,65 M) en 14 cuotas de $3,55 M + 2 extraordinarias de $25 M (dic-2026 y jun-2027); 70 % ($255,85 M) crédito o recursos propios a la entrega. Fecha de entrega no informada.",
    "contacto": null,
+   "cotizado": null,
    "url": null,
    "detectado": "2026-10-25",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "street-52-2",
@@ -1468,8 +2366,11 @@
    "fuente": "Manual",
    "notas": "Torre de 15 pisos, parqueadero comunal en los tipos de 1 alcoba. Fiduciaria Aval. Solo el tipo E (30,62 m², $541 M) pasa tus filtros: C y la unidad de 25 m² son < 30 m²; G e I pasan de $600 M.",
    "contacto": null,
+   "cotizado": null,
    "url": "https://www.estrenarvivienda.com/heritage-97/51568",
    "detectado": "2026-10-30",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "heritage-97-1",
@@ -1555,8 +2456,11 @@
    "fuente": "Manual",
    "notas": "196 lofts de 1–2 habitaciones, 12 pisos + terraza (sky bar, BBQ, gimnasio, coworking). Cuota inicial 35 %. Áreas desde 26,6 m². Precios de portales (Fincaraíz $461 M por 30,41 m²; Trovit 30 m² $473 M, 40 m² $590 M, 54 m² $820 M).",
    "contacto": null,
+   "cotizado": null,
    "url": "https://www.fincaraiz.com.co/proyectos-vivienda/mava-92-apartamentos-en-venta-en-chico-norte-bogota/15018085",
    "detectado": "2026-10-30",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "mava-92-2",
@@ -1647,8 +2551,11 @@
    "fuente": "Manual",
    "notas": "Junto a FOSUNAB. Torre de 33 pisos, 4 niveles de parqueo, zona social en piso 34 (piscina panorámica, gimnasio, turco, parque de 1.600 m²). La web publica 'desde $549 M' sin decir para qué tipo; se asume el tipo A. Áreas sin indicar si son privadas.",
    "contacto": null,
+   "cotizado": null,
    "url": "https://www.torresdelvalle.co",
    "detectado": "2026-10-30",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "torres-del-valle-2",
@@ -1711,8 +2618,11 @@
    "fuente": "Manual",
    "notas": "Encontrado en el escaneo del 30-oct-2026. Fincaraíz: desde 32 m², $450 M, 1–3 habitaciones. Ciencuadras publica 27 m² a $419 M (esa unidad no pasa el mínimo de 30 m²). Ubicación = sala de ventas: confirmar el lote.",
    "contacto": null,
+   "cotizado": null,
    "url": "https://www.fincaraiz.com.co/proyectos-vivienda/verona-apartamentos-en-venta-en-puente-largo-bogota/10379685",
    "detectado": "2026-10-30",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "verona-amarilo-2",
@@ -1780,8 +2690,11 @@
    "fuente": "Manual",
    "notas": "Encontrado en el escaneo del 30-oct-2026 (Ciencuadras, publicado en ago-2024: CONFIRMAR que siga en venta). Apartaestudios de 36,45 m² (el encabezado dice 26 m²: inconsistente) desde $394,9 M. 9 pisos, 160 unidades.",
    "contacto": null,
+   "cotizado": null,
    "url": "https://www.ciencuadras.com/proyecto-de-vivienda/gradeco-viu-park-home-bogota-2343",
    "detectado": "2026-10-30",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "viu-park-home-1",
@@ -1799,6 +2712,157 @@
       }
      ],
      "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0022",
+   "nombre": "Atelier 68",
+   "constructora": "INVERSIONES Y CONSTRUCCIONES INCOL S.A.S",
+   "zona": "chu",
+   "fuera_de_zona": true,
+   "distancia_zona_m": 247,
+   "lat": 4.654939,
+   "lng": -74.064784,
+   "direccion": "Carrera 15 con Calle 67",
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Carrera 15 × Calle 67 (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2027-12",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "permitida",
+   "renta_corta_agregador": true,
+   "categorias": [
+    "Renta Corta",
+    "CoWorking",
+    "Pet Friendly"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/atelier-68/bogota",
+   "detectado": "2026-11-01",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "46449",
+     "habs": 1,
+     "banos": 1,
+     "area": 21.0,
+     "parq": 0,
+     "precio": 275000000,
+     "url": "/atelier-68/46449",
+     "primer_visto": "2026-11-01",
+     "precios": [
+      {
+       "fecha": "2026-11-01",
+       "precio": 275000000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    },
+    {
+     "id": "46451",
+     "habs": 1,
+     "banos": 1,
+     "area": 21.0,
+     "parq": 0,
+     "precio": 275000000,
+     "url": "/atelier-68/46451",
+     "primer_visto": "2026-11-03",
+     "precios": [
+      {
+       "fecha": "2026-11-03",
+       "precio": 275000000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0025",
+   "nombre": "Nau House",
+   "constructora": "CONINSA S.A.S",
+   "zona": "cas",
+   "fuera_de_zona": true,
+   "distancia_zona_m": 572,
+   "lat": 4.673711,
+   "lng": -74.065549,
+   "direccion": "Calle 85A con Carrera 28C",
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Calle 85A × Carrera 28C (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2027-06",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [
+    "CoWorking",
+    "Pet Friendly"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/nau-house/bogota",
+   "detectado": "2026-11-01",
+   "vigente": false,
+   "ultimo_visto": "2026-11-20",
+   "tipologias": [
+    {
+     "id": "47389",
+     "habs": 1,
+     "banos": 1,
+     "area": 20.13,
+     "parq": 0,
+     "precio": 266425950,
+     "url": "/nau-house/47389",
+     "primer_visto": "2026-11-01",
+     "precios": [
+      {
+       "fecha": "2026-11-01",
+       "precio": 266425950
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    },
+    {
+     "id": "47393",
+     "habs": 1,
+     "banos": 1,
+     "area": 20.33,
+     "parq": 0,
+     "precio": 266425950,
+     "url": "/nau-house/47393",
+     "primer_visto": "2026-11-01",
+     "precios": [
+      {
+       "fecha": "2026-11-01",
+       "precio": 266425950
+      }
+     ],
+     "segmento": "micro",
      "area_privada": null
     }
    ]
@@ -1831,8 +2895,11 @@
    "fuente": "Manual",
    "notas": "Referencia del segmento micro: 1 torre de 17 pisos, 396 unidades, zonas sociales completas (piscina, gimnasio, coworking). Se comercializa para renta corta; operador visto en Fincaraíz/Airbnb: Jalo. Últimas unidades.",
    "contacto": null,
+   "cotizado": null,
    "url": "https://apiros.com.co/proyecto/alma-72/",
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "alma-72-1",
@@ -1900,8 +2967,11 @@
    "fuente": "Manual",
    "notas": "VIS (150 SMMLV), entrega en obra gris, 10 niveles. Cuota inicial 30 %.",
    "contacto": null,
+   "cotizado": null,
    "url": "https://apartaestudiosaltus124.com/",
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "altus-124-1",
@@ -1951,8 +3021,11 @@
    "fuente": "Manual",
    "notas": "Monoespacios; la descripción también menciona 25, 34 y 39,6 m² (no coincide con el encabezado).",
    "contacto": null,
+   "cotizado": null,
    "url": "https://www.metrocuadrado.com/proyecto/edificio-balmes-santa-barbara/15315-C0001",
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "edificio-balmes-1",
@@ -1971,6 +3044,62 @@
      ],
      "segmento": "micro",
      "area_privada": 21.35
+    }
+   ]
+  },
+  {
+   "id": "PRY-0030",
+   "nombre": "El Polo",
+   "constructora": "DOM Real Estate",
+   "zona": "lag",
+   "fuera_de_zona": true,
+   "distancia_zona_m": 692,
+   "lat": 4.672502,
+   "lng": -74.065466,
+   "direccion": "Calle 84 # 28B-45",
+   "precision": "media",
+   "ubicacion_agregador": true,
+   "ubicacion_metodo": "coordenadas manuales",
+   "zona_nota": null,
+   "estado": "Sobre planos",
+   "entrega": "2029-12",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "permitida",
+   "renta_corta_agregador": true,
+   "categorias": [
+    "Renta Corta"
+   ],
+   "admin_m2": null,
+   "estrato": 4,
+   "ascensor": true,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "2 torres de 25 pisos, 210 unidades. Fiducia Alianza.",
+   "contacto": null,
+   "cotizado": null,
+   "url": null,
+   "detectado": "2026-11-01",
+   "vigente": false,
+   "ultimo_visto": "2026-11-01",
+   "tipologias": [
+    {
+     "id": "el-polo-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 28.0,
+     "parq": 0,
+     "precio": 365000000,
+     "url": "https://www.estrenarvivienda.com/el-polo/52513",
+     "primer_visto": "2026-11-01",
+     "precios": [
+      {
+       "fecha": "2026-11-01",
+       "precio": 365000000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": 24.0
     }
    ]
   },
@@ -2002,8 +3131,11 @@
    "fuente": "Manual",
    "notas": "Trv 5 # 86A-50, El Refugio (cerros, al oriente de la Cra 7): FUERA de tus zonas. Lofts 22–48 m² sin parqueadero; los de 30+ m² pasan del tope salvo el de 30 m². Corrección 01-nov-2026: antes tenía las coordenadas de IVIN Lago (Cra 16A con 79).",
    "contacto": null,
+   "cotizado": null,
    "url": "https://ivin.com.co/refugio/",
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "ivin-refugio-1",
@@ -2076,8 +3208,11 @@
    "fuente": "Manual",
    "notas": "Apartaestudios de 21,93 m² con balcón, parqueaderos comunales. Precio 150 SMMLV.",
    "contacto": null,
+   "cotizado": null,
    "url": "https://emvconstructora.com/loto122/",
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "loto-122-1",
@@ -2127,8 +3262,11 @@
    "fuente": "Manual",
    "notas": "9 pisos, 132 unidades de 1 a 3 habitaciones.",
    "contacto": null,
+   "cotizado": null,
    "url": "https://www.fincaraiz.com.co/proyectos-vivienda/palco-apartamentos-en-venta-en-teusaquillo-bogota/15018795",
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "palco-1",
@@ -2178,8 +3316,11 @@
    "fuente": "Manual",
    "notas": "Cra 16A # 79-76 (El Lago). 72 % vendido, obra ~40 %, Fiduciaria Aval. Lofts sin parqueadero; el de 42,4 m² ($665,4 M) pasa del tope. Unidades publicadas una a una en Fincaraíz como 'usados' (las excluye la regla de unidad de proyecto).",
    "contacto": null,
+   "cotizado": null,
    "url": "https://ivin.com.co/proyecto/ivin-lago/",
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "ivin-lago-1",
@@ -2265,8 +3406,11 @@
    "fuente": "Manual",
    "notas": "Mejor $/m² del escaneo (8,5 M). Fiduciaria Davivienda. A ~3 cuadras de Atelier 68. Referente para SOHO 26.",
    "contacto": null,
+   "cotizado": null,
    "url": null,
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "64-estorias-1",
@@ -2334,8 +3478,11 @@
    "fuente": "Manual",
    "notas": "Casi entregado (menor riesgo de obra), caro por m² (14,2 M). Precios de la ficha inconsistentes: confirmar en sala. Un anuncio en Fincaraíz dice 'licencia turística' (no verificado: no se marca renta corta).",
    "contacto": null,
+   "cotizado": null,
    "url": "https://www.fincaraiz.com.co/apartamento-en-venta-en-chico-norte-bogota/193397413",
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "g95-1",
@@ -2385,8 +3532,11 @@
    "fuente": "Manual",
    "notas": "104 unidades, estrato 3. Fincaraíz: desde $235 M (22,38 m²). Edificio chico, unidad muy pequeña (micro).",
    "contacto": null,
+   "cotizado": null,
    "url": "https://www.fincaraiz.com.co/proyectos-vivienda/galerias/zona-chapinero/bogota",
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "kobe-50-1",
@@ -2436,8 +3586,11 @@
    "fuente": "Manual",
    "notas": "481 unidades en 24 pisos: mucha oferta igual al entregar. La ficha no confirma la política de renta corta.",
    "contacto": null,
+   "cotizado": null,
    "url": null,
    "detectado": "2026-11-01",
+   "vigente": true,
+   "ultimo_visto": "2026-11-29",
    "tipologias": [
     {
      "id": "reserva-26-1",
@@ -2476,10 +3629,82 @@
      "area_privada": null
     }
    ]
+  },
+  {
+   "id": "PRY-0039",
+   "nombre": "Optimus 61",
+   "constructora": "VAVILCO",
+   "zona": "chu",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.647269,
+   "lng": -74.062635,
+   "direccion": "Calle 61 # 9A-39",
+   "precision": "baja",
+   "ubicacion_agregador": true,
+   "ubicacion_metodo": "cruce Calle 61 × Carrera 9A (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": null,
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [
+    "CoWorking"
+   ],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Estrenar Vivienda",
+   "notas": null,
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://www.estrenarvivienda.com/optimus-61/bogota",
+   "detectado": "2026-11-03",
+   "vigente": false,
+   "ultimo_visto": "2026-11-18",
+   "tipologias": [
+    {
+     "id": "52582",
+     "habs": 1,
+     "banos": 1,
+     "area": 22.7,
+     "parq": 0,
+     "precio": 224116000,
+     "url": "/optimus-61/52582",
+     "primer_visto": "2026-11-03",
+     "precios": [
+      {
+       "fecha": "2026-11-03",
+       "precio": 224116000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    }
+   ]
   }
  ],
- "sin_ubicar": [],
- "fuera_de_zonas": [],
+ "sin_ubicar": [
+  {
+   "id": "PRY-0023",
+   "nombre": "El Polo",
+   "sector": "Polo Club",
+   "url": "https://www.estrenarvivienda.com/el-polo/bogota"
+  }
+ ],
+ "fuera_de_zonas": [
+  {
+   "id": "PRY-0010",
+   "nombre": "Primera Este",
+   "sector": "Chapinero Alto",
+   "url": "https://www.estrenarvivienda.com/primera-este/bogota",
+   "lat": 4.641891,
+   "lng": -74.054932
+  }
+ ],
  "usados": [
   {
    "id": "FR-193009419",
@@ -343735,6 +344960,476 @@
  "nuevo_vs_reventa": {
   "proyectos": [
    {
+    "id": "PRY-0001",
+    "nombre": "67 Estorias",
+    "constructora": "GRUPO ACCANTO",
+    "zona": "chu",
+    "fuera_de_zona": false,
+    "lat": 4.653336,
+    "lng": -74.062162,
+    "entrega": "2029-03",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-25",
+      "area": 44.02,
+      "precio": 468100000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.004755183038469335,
+     "desde": "2026-10-25",
+     "hasta": "2026-10-25",
+     "dias": 35
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0002",
+    "nombre": "77 Estorias",
+    "constructora": "GRUPO ACCANTO",
+    "zona": "lag",
+    "fuera_de_zona": false,
+    "lat": 4.661974,
+    "lng": -74.057391,
+    "entrega": "2029-03",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-25",
+      "area": 35.5,
+      "precio": 451900000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.004755183038469335,
+     "desde": "2026-10-25",
+     "hasta": "2026-10-25",
+     "dias": 35
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0003",
+    "nombre": "Albura Los Robles",
+    "constructora": "INGEURBE",
+    "zona": "mor",
+    "fuera_de_zona": false,
+    "lat": 4.692982,
+    "lng": -74.070813,
+    "entrega": "2028-09",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-25",
+      "area": 37.0,
+      "precio": 329100000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.004755183038469335,
+     "desde": "2026-10-25",
+     "hasta": "2026-10-25",
+     "dias": 35
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0004",
+    "nombre": "Ciento5I",
+    "constructora": "FORJAR INVERSIONES",
+    "zona": "nav",
+    "fuera_de_zona": false,
+    "lat": 4.692717,
+    "lng": -74.055044,
+    "entrega": "2029-03",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-25",
+      "area": 33.24,
+      "precio": 422212000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     },
+     {
+      "fecha": "2026-11-01",
+      "area": 29.18,
+      "precio": 370291000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28,
+     "agotada": 33.24,
+     "nueva": 29.18,
+     "cambio_fecha": "2026-11-01"
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0005",
+    "nombre": "Cortteza Parque Central Los Robles",
+    "constructora": "INGEURBE",
+    "zona": "mor",
+    "fuera_de_zona": false,
+    "lat": 4.692982,
+    "lng": -74.070813,
+    "entrega": "2028-09",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-25",
+      "area": 38.0,
+      "precio": 492600000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.004755183038469335,
+     "desde": "2026-10-25",
+     "hasta": "2026-10-25",
+     "dias": 35
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0006",
+    "nombre": "Flora Parque Central Los Robles",
+    "constructora": "INGEURBE",
+    "zona": "mor",
+    "fuera_de_zona": false,
+    "lat": 4.692982,
+    "lng": -74.070813,
+    "entrega": null,
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-25",
+      "area": 36.0,
+      "precio": 309200000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.004755183038469335,
+     "desde": "2026-10-25",
+     "hasta": "2026-10-25",
+     "dias": 35
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0007",
+    "nombre": "La Floresta Living",
+    "constructora": "CONSTRUCTORA BOLÍVAR",
+    "zona": "mor",
+    "fuera_de_zona": false,
+    "lat": 4.686437,
+    "lng": -74.076218,
+    "entrega": "2027-06",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-25",
+      "area": 37.0,
+      "precio": 405000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.004755183038469335,
+     "desde": "2026-10-25",
+     "hasta": "2026-10-25",
+     "dias": 35
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0008",
+    "nombre": "Metro 73",
+    "constructora": "FORJAR INVERSIONES",
+    "zona": "c72",
+    "fuera_de_zona": false,
+    "lat": 4.659798,
+    "lng": -74.061318,
+    "entrega": "2028-03",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-25",
+      "area": 30.7,
+      "precio": 399147000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     },
+     {
+      "fecha": "2026-11-01",
+      "area": 28.46,
+      "precio": 385701000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.042368731502641754,
+     "real": 0.03741207739076957,
+     "desde": "2026-10-25",
+     "hasta": "2026-11-01",
+     "dias": 35
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0009",
+    "nombre": "Novus Florida",
+    "constructora": "MARVAL",
+    "zona": "can",
+    "fuera_de_zona": true,
+    "lat": 7.059264,
+    "lng": -73.084977,
+    "entrega": "2028-06",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-25",
+      "area": 53.76,
+      "precio": 330101000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.004755183038469335,
+     "desde": "2026-10-25",
+     "hasta": "2026-10-25",
+     "dias": 35
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 1334
+   },
+   {
+    "id": "PRY-0011",
+    "nombre": "Zento",
+    "constructora": "INGEURBE",
+    "zona": "pas",
+    "fuera_de_zona": false,
+    "lat": 4.688503,
+    "lng": -74.062663,
+    "entrega": "2028-09",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-25",
+      "area": 43.5,
+      "precio": 534800000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     },
+     {
+      "fecha": "2026-11-01",
+      "area": 27.0,
+      "precio": 325000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28,
+     "agotada": 43.5,
+     "nueva": 27.0,
+     "cambio_fecha": "2026-11-01"
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
     "id": "PRY-0012",
     "nombre": "Distrito KB",
     "constructora": "Distrito KB",
@@ -343767,13 +345462,16 @@
      "post": null
     },
     "variacion": {
-     "dias": 35,
      "cambio": 0.0,
-     "anual": null
+     "real": -0.004755183038469335,
+     "desde": "2026-10-25",
+     "hasta": "2026-10-25",
+     "dias": 35
     },
     "manual": false,
     "contacto": null,
-    "cotizacion": null
+    "cotizado": null,
+    "fuera_m": null
    },
    {
     "id": "PRY-0013",
@@ -343816,13 +345514,16 @@
      "post": null
     },
     "variacion": {
-     "dias": 35,
      "cambio": -0.00048049202383237954,
-     "anual": null
+     "real": -0.005233390234779867,
+     "desde": "2026-10-25",
+     "hasta": "2026-11-16",
+     "dias": 35
     },
     "manual": false,
     "contacto": null,
-    "cotizacion": null
+    "cotizado": null,
+    "fuera_m": null
    },
    {
     "id": "PRY-0014",
@@ -343857,13 +345558,16 @@
      "post": null
     },
     "variacion": {
-     "dias": 35,
      "cambio": 0.0,
-     "anual": null
+     "real": -0.004755183038469335,
+     "desde": "2026-10-25",
+     "hasta": "2026-10-25",
+     "dias": 35
     },
     "manual": false,
     "contacto": null,
-    "cotizacion": null
+    "cotizado": null,
+    "fuera_m": null
    },
    {
     "id": "PRY-0015",
@@ -343898,13 +345602,126 @@
      "post": null
     },
     "variacion": {
-     "dias": 35,
      "cambio": 0.0,
-     "anual": null
+     "real": -0.004755183038469335,
+     "desde": "2026-10-25",
+     "hasta": "2026-10-25",
+     "dias": 35
     },
     "manual": false,
     "contacto": null,
-    "cotizacion": null
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0017",
+    "nombre": "Heritage 97",
+    "constructora": "Buenvivir",
+    "zona": "nav",
+    "fuera_de_zona": true,
+    "lat": 4.681893,
+    "lng": -74.048221,
+    "entrega": "2029-12",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-30",
+      "area": 30.62,
+      "precio": 540961887,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     },
+     {
+      "fecha": "2026-11-01",
+      "area": 25.03,
+      "precio": 386550595,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28,
+     "agotada": 30.62,
+     "nueva": 25.03,
+     "cambio_fecha": "2026-11-01"
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 360
+   },
+   {
+    "id": "PRY-0018",
+    "nombre": "Mava 92",
+    "constructora": "Grupo Empresarial Ingecol / Ospina y Asociados",
+    "zona": "cas",
+    "fuera_de_zona": true,
+    "lat": 4.677698,
+    "lng": -74.056071,
+    "entrega": "2029-05",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-10-30",
+      "area": 30.41,
+      "precio": 461000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     },
+     {
+      "fecha": "2026-11-16",
+      "area": 26.64,
+      "precio": 425000000,
+      "fuente": "c",
+      "estado": "aprox",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.001768857255542211,
+     "desde": "2026-11-16",
+     "hasta": "2026-11-16",
+     "dias": 13,
+     "agotada": 30.41,
+     "nueva": 26.64,
+     "cambio_fecha": "2026-11-16"
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 418
    },
    {
     "id": "PRY-0019",
@@ -343939,13 +345756,16 @@
      "post": null
     },
     "variacion": {
-     "dias": 30,
      "cambio": 0.0,
-     "anual": null
+     "real": -0.004077258083885815,
+     "desde": "2026-10-30",
+     "hasta": "2026-10-30",
+     "dias": 30
     },
     "manual": false,
     "contacto": null,
-    "cotizacion": null
+    "cotizado": null,
+    "fuera_m": null
    },
    {
     "id": "PRY-0020",
@@ -343988,12 +345808,19 @@
      "post": null
     },
     "variacion": {
-     "dias": 30,
-     "cambio_unidad": true
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28,
+     "agotada": 32.0,
+     "nueva": 27.0,
+     "cambio_fecha": "2026-11-01"
     },
     "manual": false,
     "contacto": null,
-    "cotizacion": null
+    "cotizado": null,
+    "fuera_m": null
    },
    {
     "id": "PRY-0021",
@@ -344028,13 +345855,192 @@
      "post": null
     },
     "variacion": {
-     "dias": 30,
      "cambio": 0.0,
-     "anual": null
+     "real": -0.004077258083885815,
+     "desde": "2026-10-30",
+     "hasta": "2026-10-30",
+     "dias": 30
     },
     "manual": false,
     "contacto": null,
-    "cotizacion": null
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0022",
+    "nombre": "Atelier 68",
+    "constructora": "INVERSIONES Y CONSTRUCCIONES INCOL S.A.S",
+    "zona": "chu",
+    "fuera_de_zona": true,
+    "lat": 4.654939,
+    "lng": -74.064784,
+    "entrega": "2027-12",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 21.0,
+      "precio": 275000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 247
+   },
+   {
+    "id": "PRY-0025",
+    "nombre": "Nau House",
+    "constructora": "CONINSA S.A.S",
+    "zona": "cas",
+    "fuera_de_zona": true,
+    "lat": 4.673711,
+    "lng": -74.065549,
+    "entrega": "2027-06",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 20.13,
+      "precio": 266425950,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 572
+   },
+   {
+    "id": "PRY-0027",
+    "nombre": "Alma 72",
+    "constructora": "Apiros",
+    "zona": "c72",
+    "fuera_de_zona": true,
+    "lat": 4.662261,
+    "lng": -74.067536,
+    "entrega": "2028-01",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 26.01,
+      "precio": 311223420,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 693
+   },
+   {
+    "id": "PRY-0028",
+    "nombre": "Altus 124",
+    "constructora": null,
+    "zona": "sba",
+    "fuera_de_zona": true,
+    "lat": 4.700022,
+    "lng": -74.030653,
+    "entrega": null,
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 18.0,
+      "precio": 249900000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 414
    },
    {
     "id": "PRY-0029",
@@ -344069,13 +346075,200 @@
      "post": null
     },
     "variacion": {
-     "dias": 28,
      "cambio": 0.0,
-     "anual": null
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
     },
     "manual": false,
     "contacto": null,
-    "cotizacion": null
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0030",
+    "nombre": "El Polo",
+    "constructora": "DOM Real Estate",
+    "zona": "lag",
+    "fuera_de_zona": true,
+    "lat": 4.672502,
+    "lng": -74.065466,
+    "entrega": "2029-12",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 28.0,
+      "precio": 365000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 692
+   },
+   {
+    "id": "PRY-0031",
+    "nombre": "IVIN Refugio",
+    "constructora": "IVIN",
+    "zona": "lag",
+    "fuera_de_zona": true,
+    "lat": 4.666359,
+    "lng": -74.044341,
+    "entrega": null,
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 22.03,
+      "precio": 374069400,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     },
+     {
+      "fecha": "2026-11-16",
+      "area": 22.03,
+      "precio": 377468000,
+      "fuente": "c",
+      "estado": "aprox",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.009085479860154289,
+     "real": 0.005244942076131576,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-16",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 805
+   },
+   {
+    "id": "PRY-0032",
+    "nombre": "Loto122",
+    "constructora": "EMV Constructora",
+    "zona": "sba",
+    "fuera_de_zona": true,
+    "lat": 4.698462,
+    "lng": -74.031169,
+    "entrega": "2027-06",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 21.93,
+      "precio": 245000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 435
+   },
+   {
+    "id": "PRY-0033",
+    "nombre": "Palco",
+    "constructora": "CSB Inmobiliaria (comercializa)",
+    "zona": "teu",
+    "fuera_de_zona": true,
+    "lat": 4.643627,
+    "lng": -74.076349,
+    "entrega": "2029-09",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 22.68,
+      "precio": 282706200,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 159
    },
    {
     "id": "PRY-0034",
@@ -344110,13 +346303,115 @@
      "post": null
     },
     "variacion": {
-     "dias": 28,
      "cambio": 0.0,
-     "anual": null
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
     },
     "manual": false,
     "contacto": null,
-    "cotizacion": null
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0035",
+    "nombre": "64 Estorias",
+    "constructora": "Accanto",
+    "zona": "chu",
+    "fuera_de_zona": true,
+    "lat": 4.652834,
+    "lng": -74.065246,
+    "entrega": "2028-03",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 32.93,
+      "precio": 280600000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 260
+   },
+   {
+    "id": "PRY-0036",
+    "nombre": "G95",
+    "constructora": "Gallery",
+    "zona": "nav",
+    "fuera_de_zona": true,
+    "lat": 4.68083,
+    "lng": -74.049505,
+    "entrega": "2026-12",
+    "entrega_estado": {
+     "estado": "probable",
+     "senales": [
+      "el portal dice 'entrega inmediata'"
+     ],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 36.76,
+      "precio": 522000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [
+     {
+      "fecha": "2026-11-01",
+      "area": 36.76,
+      "precio": 522000000,
+      "fuente": "c",
+      "estado": "aprox",
+      "origen": "Manual"
+     }
+    ],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 493
    },
    {
     "id": "PRY-0037",
@@ -344151,13 +346446,104 @@
      "post": null
     },
     "variacion": {
-     "dias": 28,
      "cambio": 0.0,
-     "anual": null
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
     },
     "manual": false,
     "contacto": null,
-    "cotizacion": null
+    "cotizado": null,
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0038",
+    "nombre": "Reserva de la 26",
+    "constructora": "AR Construcciones",
+    "zona": "teu",
+    "fuera_de_zona": true,
+    "lat": 4.624891,
+    "lng": -74.079283,
+    "entrega": "2028-12",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-01",
+      "area": 27.0,
+      "precio": 294000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.003805958821798683,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-01",
+     "dias": 28
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 1059
+   },
+   {
+    "id": "PRY-0039",
+    "nombre": "Optimus 61",
+    "constructora": "VAVILCO",
+    "zona": "chu",
+    "fuera_de_zona": false,
+    "lat": 4.647269,
+    "lng": -74.062635,
+    "entrega": null,
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-11-03",
+      "area": 22.7,
+      "precio": 224116000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Estrenar Vivienda"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": -0.0035345856550940136,
+     "desde": "2026-11-03",
+     "hasta": "2026-11-03",
+     "dias": 26
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
    },
    {
     "id": "semilla-open-c60",
@@ -344167,7 +346553,7 @@
     "fuera_de_zona": false,
     "lat": null,
     "lng": null,
-    "entrega": [],
+    "entrega": "2025-06",
     "entrega_estado": {
      "estado": "confirmada",
      "senales": [
@@ -344244,12 +346630,21 @@
      "post": null
     },
     "variacion": {
+     "cambio": -0.03140087554721693,
+     "real": -0.09577639435151464,
+     "desde": "2024-12",
+     "hasta": "2026-05-04",
      "dias": 714,
-     "cambio_unidad": true
+     "agotada": 26.65,
+     "nueva": 35.68,
+     "cambio_fecha": "2026-11"
     },
     "manual": true,
     "nota": "Cargado a mano (semilla). La constructora sigue vendiendo la etapa 2: sus precios son la serie de lista. Las reventas no nombran el edificio: confirmar.",
-    "fase": "etapa 1 entregada (jun-2025) · etapa 2 en obra"
+    "fase": "etapa 1 entregada (jun-2025) · etapa 2 en obra",
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": null
    }
   ],
   "ipc_anual": 0.051,
@@ -344257,11 +346652,12 @@
    "prima_mediana": -0.06232366929771305,
    "n_prima": 1,
    "n_con_reventas": 0,
-   "obra_mediana": -0.03140087554721693,
-   "n_obra": 1,
+   "obra_mediana": 0.0,
+   "obra_real_mediana": -0.003805958821798683,
+   "n_obra": 35,
    "entregas": {
-    "estimada": 10,
-    "probable": 0,
+    "estimada": 33,
+    "probable": 1,
     "confirmada": 1
    }
   }

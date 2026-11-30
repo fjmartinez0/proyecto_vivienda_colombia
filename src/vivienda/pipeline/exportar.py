@@ -1,6 +1,8 @@
 """Genera data/processed/dashboard.json: lo único que lee el front end.
 
-Solo se publican en el mapa los proyectos activos con ubicación y dentro de una zona.
+Se publican en el mapa los proyectos con ubicación y dentro de una zona (o en seguimiento). Desde v0.17.4 un
+proyecto registrado NUNCA sale del mapa: si ya no aparece en el portal se publica con sus últimas tipologías,
+`vigente = false` y `ultimo_visto` (la fecha en que se vio por última vez).
 Los demás se listan aparte (sin ubicar / fuera de zonas) para que se vean los pendientes.
 """
 from __future__ import annotations
@@ -32,17 +34,27 @@ def _zona_mas_cercana(lat: float, lng: float, zonas: dict) -> tuple[str, float]:
                 for f in zonas["features"]), key=lambda x: x[1])
 
 
+def _tipologias_a_mostrar(todas: list[dict]) -> tuple[list[dict], bool, str | None]:
+    """-> (tipologías, vigente, último día visto).
+    Vigente: las activas. Ya no está en el portal: la última foto (las tipologías vistas ese último día)."""
+    ultimo = max((t.get("ultimo_visto") or "" for t in todas), default="") or None
+    activas = [t for t in todas if t.get("activo")]
+    if activas:
+        return activas, True, ultimo
+    return [t for t in todas if (t.get("ultimo_visto") or None) == ultimo], False, ultimo
+
+
 def construir(proyectos: dict[str, dict], tipologias: dict[str, dict], zonas: dict, area_corte: float = 30) -> dict:
     """area_corte: tipologías con área construida < area_corte van al segmento 'micro' (pestaña aparte)."""
-    tips_por_clave: dict[str, list[dict]] = {}
+    todas_por_clave: dict[str, list[dict]] = {}
     for t in tipologias.values():
-        if t.get("activo"):
-            tips_por_clave.setdefault(clave_proyecto(t), []).append(t)
+        todas_por_clave.setdefault(clave_proyecto(t), []).append(t)
 
     publicados, sin_ubicar, fuera = [], [], []
     for p in sorted(proyectos.values(), key=lambda x: x["id"]):
-        ts = tips_por_clave.get(p["clave"], [])
-        if not p.get("activo") or not ts or p.get("excluido"):
+        todas = todas_por_clave.get(p["clave"], [])
+        ts, vigente, ultimo = _tipologias_a_mostrar(todas)
+        if not ts or p.get("excluido"):
             continue
         resumen = {"id": p["id"], "nombre": p.get("nombre"), "sector": p.get("sector"), "url": p.get("url")}
         u = p.get("ubicacion")
@@ -83,8 +95,11 @@ def construir(proyectos: dict[str, dict], tipologias: dict[str, dict], zonas: di
             "fuente": p.get("fuente_nombre") or "Estrenar Vivienda",
             "notas": p.get("notas"),
             "contacto": p.get("contacto"),
+            "cotizado": p.get("cotizado"),
             "url": p.get("url"),
             "detectado": p.get("primer_visto"),
+            "vigente": vigente,
+            "ultimo_visto": ultimo,
             "tipologias": [
                 {"id": t["typology_id"], "habs": t.get("habs"), "banos": t.get("banos"),
                  "area": t.get("area"), "parq": t.get("parq") or 0, "precio": t.get("precio_desde"),

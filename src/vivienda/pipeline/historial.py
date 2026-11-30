@@ -96,3 +96,18 @@ def actualizar(
             r["activo"] = False
             res.desaparecidas.append(k)
     return res
+
+
+def caida_sospechosa(registros: dict[str, dict], vistas, fuente: str,
+                     umbral: float = 0.5, minimo: int = 5) -> tuple[int, int, bool]:
+    """¿La corrida de hoy vio muchas menos tipologías de `fuente` que las activas?
+
+    Una caída brusca (p. ej. de 40 a 0) no es el mercado: es el sitio que cambió su HTML o el
+    parser que dejó de leerlo. En ese caso NO se deben marcar desaparecidas (21-nov-2026: los
+    11 proyectos de Estrenar, Ciento5I incluido, quedaron inactivos de un día para otro).
+    -> (activas_antes, vistas_hoy, sospechosa)
+    """
+    activas = sum(1 for r in registros.values() if r.get("fuente") == fuente and r.get("activo"))
+    hoy = len({t.clave for t in vistas if t.fuente == fuente})
+    return activas, hoy, activas >= minimo and hoy < activas * umbral
+

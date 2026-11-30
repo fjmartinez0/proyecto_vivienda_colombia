@@ -1,4 +1,4 @@
-# HANDOFF — Proyecto Vivienda Colombia (v0.17.1, 16-nov-2026)
+# HANDOFF — Proyecto Vivienda Colombia (v0.17.5, 29-nov-2026)
 
 Documento para retomar el proyecto en una conversación nueva con Claude. Contiene el contexto, las
 decisiones tomadas (y por qué), el estado real, lo que falta y cómo trabajar con el usuario.
@@ -10,6 +10,17 @@ Léelo completo antes de proponer cambios. El README tiene el detalle operativo 
 
 El repo público (https://github.com/fjmartinez0/proyecto_vivienda_colombia) refleja la última publicación del
 usuario; el zip es la fuente de verdad del código (puede ir adelante del repo hasta que el usuario lo instale y publique).
+**El zip es SIEMPRE el proyecto completo** (todo el código, config, web, pruebas y docs), no un parche; solo excluye
+`data/`, `logs/`, `.run/` y `__pycache__`, que viven en la Mac del usuario.
+
+**Cómo se arma el zip (Claude):** desde la carpeta padre del proyecto,
+`find proyecto_vivienda_colombia -name __pycache__ -prune -o -type f -print | grep -v -e '/data/' -e '/\.run/' | zip -q proyecto_vivienda_colombia.zip -@`
+y se envía junto con este HANDOFF.md.
+
+**Mockups:** el usuario quiere ver un mockup HTML antes de cualquier cambio visual. Hay un artifact privado
+"Mockup · pestaña Nuevo vs Reventa" (https://claude.ai/artifact/XUAhcjU1PqWy6wnc7ATCAT) con la versión aprobada de
+la pestaña. Mejor práctica que funcionó: construir el cambio en `web/index.html`, renderizarlo con datos simulados
+(Playwright) y publicar una instantánea estática como mockup; así lo que se aprueba es exactamente el código.
 
 ---
 
@@ -36,6 +47,10 @@ comparable** en zonas específicas, para decidir dónde comprar para arrendar (r
 - Escribe en **español**, directo, sin relleno. Le gusta un consultor que discute, no que solo asiente.
 - **"Hazlo simple, no tan preciso."** Ya pidió dos veces simplificar cuando se sobre-diseñó (polígonos por
   esquinas que tardaban; demasiada precisión geográfica). Preferir lo simple que funciona.
+- **Convenciones de la vista (pedidas por él):** todo precio con "$"; cada vez que se diga "real" va
+  "(descontado el IPC)"; un precio siempre junto a su área; explicaciones una por línea; selectores como dropdown;
+  nada de tasas anuales en Nuevo vs Reventa; mockup antes de construir; no tocar otras pestañas sin pedirlo.
+- **No agregar datos a mano** salvo lo que él pida (única excepción hoy: la semilla de Open C60).
 - **Modelo de IA:** siempre el más barato (`haiku`). Subir de modelo solo con evidencia medida y por corrida
   (`--modelo sonnet`), nunca cambiando el default.
 - **Dirección de agregador:** si es la única que hay, se usa (precisión baja, "pendiente de confirmar") hasta que
@@ -68,7 +83,7 @@ comparable** en zonas específicas, para decidir dónde comprar para arrendar (r
 5. **Blueprint completo:** corrida diaria con launchd (`vivienda programar`), git + GitHub Pages
    (`vivienda publicar`) y alertas ntfy ya están implementados (v0.10+).
 
-## 4. Estado actual (v0.17.1, 16-nov-2026)
+## 4. Estado actual (v0.17.2, 16-nov-2026)
 
 | Módulo | Estado |
 |---|---|
@@ -84,13 +99,13 @@ comparable** en zonas específicas, para decidir dónde comprar para arrendar (r
 | Corrida diaria (`diario`, `programar` → launchd), alertas ntfy `fmz_proyecto_vivienda`, publicación en Pages | ✅ |
 | Dashboard publicado | https://fjmartinez0.github.io/proyecto_vivienda_colombia/web/ (repo público fjmartinez0/proyecto_vivienda_colombia) |
 | Pestaña Estadísticas (v0.15) | ✅ en el navegador, sin Python nuevo |
-| Pestaña Nuevo vs Reventa (v0.17, reemplaza la valorización de v0.16) | ✅ automática + semilla Open C60; se llena con las corridas diarias |
+| Pestaña Nuevo vs Reventa (v0.17 → v0.17.2: tabla "Proyecto por proyecto", todos los proyectos del mapa) | ✅ automática + semilla Open C60; se llena con las corridas diarias |
 | Oportunidades por zona y tamaño + filtro de anuncios imposibles (v0.17) | ✅ |
 | Arriendos reales / ADR medido | ❌ supuestos en `web/index.html` |
 | Segunda fuente de usados (Metrocuadrado/Ciencuadras) + dedupe entre portales | ❌ siguiente módulo recomendado |
 | Instagram de constructoras | ❌ solo plan (Graph API Business Discovery) |
 
-112 pruebas pasan: `PYTHONPATH=src python3 -m unittest discover -s tests` (los fixtures HTML no se publican en el repo).
+118 pruebas pasan: `PYTHONPATH=src python3 -m unittest discover -s tests` (los fixtures HTML no se publican en el repo).
 
 ## 5. Mapa del código
 
@@ -294,6 +309,43 @@ Solo `ubicar` y la lectura asistida de brochures consumen Claude (haiku); el res
   por publicador es imposible y se quitó. Reglas nuevas: reventa = nombra el proyecto, o "menor a 1 año" en pin
   limpio; con entrega a > 6 meses o sin fecha, solo las que nombran el proyecto; fecha vencida + "en construcción" =
   aviso, no señal; la señal de administración sale solo de reventas aceptadas.
+- **v0.17.2 (16-nov): vista final de Nuevo vs Reventa (aprobada por mockup, varias iteraciones).**
+  - Entran **todos los proyectos del mapa** (32), dentro o fuera de zona; la fila dice "N m fuera de zona". La regla
+    "solo zonas ± 150 m" se quitó: la pestaña compara cada proyecto consigo mismo y con su edificio, no con su zona.
+  - Sección 2 queda solo con la gráfica índice vs. IPC. "Detalle por proyecto" y "Base → entrega → hoy" se fusionaron
+    en la sección 3 **"Proyecto por proyecto"**: `<details>` colapsado con una tabla de 11 columnas y color suave por
+    grupo (verde = Precio de lista hoy: área desde, precio desde, $/m² base · Entrega: fecha + UNA etiqueta
+    (estimada/probable/confirmada, o "revisar fecha" en su lugar) · azul = Tres momentos $/m²: Base, Entrega, Hoy ·
+    ámbar = Cambio entre momentos, nominal / real (descontado el IPC): ① Base → Entrega (en obra), ② Entrega → Hoy
+    (prima de "nuevo"), ③ Hoy → después (reventas)). Columna del proyecto fija; etiquetas "cotizado" (verde) y
+    "semilla". Clic en la fila → detalle: avisos/notas, contacto, fecha de cotización, historial de la constructora,
+    5 reventas más recientes, cálculo de ①②③. Orden: más información / ① / $/m² base / entrega.
+  - Se quitaron (por pedido): columna Cotización (la cotización se maneja por otro proceso), columna "Variación del
+    precio" (redundante con ①), tasas anuales, línea de tiempo de todos los proyectos, gráfica por proyecto,
+    columna Contacto (pasó al detalle).
+  - ① ahora es la variación del $/m² de la MISMA tipología desde el primer día visto (sin esperar 6 meses), nominal /
+    real. `valorizacion.tramos()` parte la serie base por metraje (±10 %); si la tipología más barata se agota, la
+    fila muestra "ver nota" y el detalle explica el cambio de base (si el tramo nuevo tiene un solo precio y el
+    anterior tiene historia, ① muestra el anterior).
+  - Campo opcional `cotizado = "AAAA-MM-DD"` en `proyectos_manuales.toml`: solo prende la etiqueta.
+  - Error corregido: la semilla perdía su fecha de entrega (la lista de precios "entrega" la pisaba) → Open C60 salía
+    "jul-1900". Ahora se guarda como `fecha_entrega` al cargar.
+- **v0.17.3 (29-nov): Estrenar se cayó en silencio el 21-nov.** Los 11 proyectos de Estrenar (Ciento5I, Metro 73,
+  Zento, 67 Estorias, Albura/Cortteza/Flora, La Floresta Living, Novus Florida, Atelier 68, Nau House) pasaron a
+  `activo=false` el mismo día; el mapa quedó con los 20 manuales (31 → 20). Ciento5I sigue a la venta (Ciencuadras).
+  Causa: la descarga dio 200 con `card-project__wrapper`, pero el parser/filtros dejaron ~0 tipologías y la corrida
+  contó como "completa" → desaparecidas. Blindaje: `historial.caida_sospechosa` (si hoy se ven < 50 % de las activas,
+  con ≥ 5 activas, la corrida pasa a parcial, no marca desaparecidas y manda alerta de falla). Al volver a leerse, las
+  tipologías se reactivan solas con su historia. Causa raíz del parser: PENDIENTE (comparar HTML crudo 20 vs 21-nov).
+- **v0.17.4 (29-nov): un proyecto registrado NUNCA sale del visor (pedido del usuario).** `exportar.construir`
+  publica también los proyectos inactivos con su última foto (las tipologías vistas el último día) y los campos
+  `vigente = false` + `ultimo_visto`. Tooltip y panel dicen "No visto en <fuente> desde <fecha>". Pin sin cambio visual
+  Si reaparece en el portal vuelve a vigente con su historia.
+- **v0.17.5 (29-nov): pin "contorno" para no vigentes** (mockup aprobado, opción A:
+  claude.ai/artifact/J9xHnu2qscT9cFNp7gXURX). Clase `.pin.proy.nov`: fondo blanco, borde y texto del color del
+  sobreprecio (`--c`). Se descartaron: gris (ya es "s/c"), cuadrado (Micro ya usa esquinas rectas + anillo morado),
+  rayado y chip de fecha. Lenguaje de pines: óvalo = estándar, esquinas rectas + anillo morado = Micro,
+  punteado = fuera de zonas, contorno = no vigente; se combinan.
 - **Instagram (pendiente, solo plan):** ver respuesta del 30-oct; camino legal = Graph API Business Discovery, no scraping.
 - Street 52: cotización apto 303 $365,5 M; entrega 2028-01 INFERIDA (cuota inicial termina ~dic-2027).
 - Estado de obra: Estrenar no lo publica; el tooltip muestra la fecha de entrega cuando no hay estado.
@@ -312,7 +364,9 @@ Solo `ubicar` y la lectura asistida de brochures consumen Claude (haiku); el res
 
 ## 8. Próximos pasos
 
-0. **Nuevo vs Reventa:** corregir la fecha de entrega de Edificio Balmes (y ponerle una a Torres del Valle) en el
+0. **Verificar v0.17.2** con la salida de `vivienda exportar && vivienda nvr && vivienda publicar` (debe listar ~32
+   proyectos y Open C60 con entrega 2025-06) y mirar la pestaña publicada (Cmd+Shift+R si no aparece: caché).
+   **Nuevo vs Reventa:** corregir la fecha de entrega de Edificio Balmes (y ponerle una a Torres del Valle) en el
    manual. Opción v0.18: guardar los anuncios `isProject` de Fincaraíz (hoy se descartan) para tener la lista de
    constructoras en el mismo portal que las reventas → prima automática real. Revisar tras unas corridas que las reventas detectadas por pin sean del edificio (si hay
    falsos positivos, subir la exigencia a que el anuncio nombre el edificio). Filtros propios de la pestaña (ciudad,

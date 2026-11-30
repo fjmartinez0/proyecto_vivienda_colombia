@@ -56,6 +56,25 @@ class TestHistorial(unittest.TestCase):
         self.assertEqual(r.desaparecidas, [])
         self.assertTrue(reg["estrenarvivienda:1"]["activo"])
 
+    def test_caida_sospechosa(self):
+        reg = {}
+        historial.actualizar(reg, [tip(str(i)) for i in range(40)], date(2026, 11, 20), {"estrenarvivienda"})
+        self.assertTrue(historial.caida_sospechosa(reg, [], "estrenarvivienda")[2])          # 40 -> 0
+        self.assertTrue(historial.caida_sospechosa(reg, [tip("1")] * 3, "estrenarvivienda")[2])
+        self.assertFalse(historial.caida_sospechosa(reg, [tip(str(i)) for i in range(30)], "estrenarvivienda")[2])
+        self.assertFalse(historial.caida_sospechosa({}, [], "estrenarvivienda")[2])          # historial vacío
+
+    def test_reaparece_conserva_historia(self):
+        reg = {}
+        f = {"estrenarvivienda"}
+        historial.actualizar(reg, [tip("1")], date(2026, 11, 1), f)
+        historial.actualizar(reg, [], date(2026, 11, 21), f)                                 # se desactivó
+        historial.actualizar(reg, [tip("1", precio=410_000_000)], date(2026, 11, 30), f)
+        r = reg["estrenarvivienda:1"]
+        self.assertTrue(r["activo"])
+        self.assertEqual(r["primer_visto"], "2026-11-01")
+        self.assertEqual([x["precio"] for x in r["precios"]], [400_000_000, 410_000_000])
+
     def test_serie_de_precios(self):
         reg, f = {}, {"estrenarvivienda"}
         historial.actualizar(reg, [tip("1")], date(2026, 10, 25), f)

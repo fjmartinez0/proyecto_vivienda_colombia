@@ -109,13 +109,15 @@ td.n,th.n{text-align:right}
 .pinwrap{background:none;border:none}
 .pin{display:flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:12px;color:#fff;font:700 12px Inter;box-shadow:0 2px 6px rgba(0,0,0,.35);border:2px solid #fff;white-space:nowrap;position:relative;width:max-content;margin:0 auto;cursor:pointer}
 .pin::after{content:'';position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff}
-.pin.hi{background:#b23a3a}.pin.mid{background:#c58a22}.pin.lo{background:#2f7d4a}.pin.na{background:#5a5f66}
+.pin.hi{background:#b23a3a;--c:#b23a3a}.pin.mid{background:#c58a22;--c:#c58a22}.pin.lo{background:#2f7d4a;--c:#2f7d4a}.pin.na{background:#5a5f66;--c:#5a5f66}
 .pin.sel{outline:3px solid #1f4e8c;outline-offset:1px}
 /* pin de proyecto: nombre + valor, centrado sobre el punto aunque sea más ancho que el ícono */
 .pinwrap .pin.proy{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;gap:6px}
 .pin.proy .pn{font-weight:500;font-size:11px;opacity:.92;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .pin.proy .pv{font-weight:700}
 .pin.proy.fuera{border-style:dashed}
+/* v0.17.5: proyecto que ya no aparece en su portal (vigente=false) -> contorno: blanco, borde y texto del color */
+.pin.proy.nov{background:#fff;color:var(--c);border-color:var(--c)}.pin.proy.nov .pn{opacity:1}.pin.proy.nov::after{border-top-color:var(--c)}
 /* Segmentos: Estándar (≥ 30 m²) | Micro (< 30 m², tipo Alma 72). Nunca se muestran juntos. */
 .seg{display:flex;gap:2px;background:var(--line);padding:3px;border-radius:9px;margin-left:12px}
 .seg button{border:0;background:transparent;color:var(--ink);font:600 12.5px Inter;padding:6px 12px;border-radius:7px;cursor:pointer;white-space:nowrap}
@@ -236,6 +238,43 @@ details.nv-pr summary small{display:block;color:var(--muted);font-size:11px}
 .nv-pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
 .nv-otros{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .nv-calc{margin-top:10px;font-size:12.5px;line-height:1.9;background:var(--soft);border-radius:8px;padding:8px 10px}
+
+.nv-subh{text-transform:none;letter-spacing:0;font-weight:500}
+.nv-kr{font-size:15px;color:var(--muted);font-weight:500}
+.nv-dim{color:var(--muted)}
+.nv-warn{color:var(--warn)!important}
+.nv-ctrl{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--muted);margin:4px 0 0;flex-wrap:wrap}
+.nv-ctrl select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+details.nv-leer{margin:0 0 10px;font-size:12.5px}
+details.nv-leer>summary{cursor:pointer;color:var(--accent);font-weight:600;list-style:none}
+details.nv-leer>summary::-webkit-details-marker{display:none}
+.nv-tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px;background:var(--panel)}
+table.nv-pt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:1080px;width:100%}
+table.nv-pt th,table.nv-pt td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.nv-pt th{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;background:var(--soft)}
+table.nv-pt tr.g th{background:var(--panel);text-align:center;border-bottom:2px solid var(--line);font-size:10px;white-space:normal}
+table.nv-pt th.g3{white-space:normal}
+table.nv-pt .l{text-align:left}
+table.nv-pt .stk{position:sticky;left:0;background:var(--panel);z-index:1;border-right:1px solid var(--line);white-space:normal;min-width:190px}
+table.nv-pt th.stk{background:var(--soft);z-index:2}
+table.nv-pt tr.g th.stk{background:var(--panel)}
+table.nv-pt tr.row{cursor:pointer}table.nv-pt tr.row:hover td{filter:brightness(.97)}
+table.nv-pt tr.row td.stk::before{content:"▸ ";color:var(--muted)}table.nv-pt tr.row.open td.stk::before{content:"▾ "}
+table.nv-pt td small{display:block;color:var(--muted);font-size:11px}
+table.nv-pt tr.man td.stk{box-shadow:inset 3px 0 0 var(--warn)}
+table.nv-pt .sep{border-left:1px solid var(--line)}
+table.nv-pt .g1{background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+table.nv-pt .g2{background:color-mix(in srgb,var(--st-new) 6%,var(--panel))}
+table.nv-pt .g3{background:color-mix(in srgb,var(--st-used) 7%,var(--panel))}
+table.nv-pt th.g1{background:color-mix(in srgb,var(--accent) 12%,var(--soft))}
+table.nv-pt th.g2{background:color-mix(in srgb,var(--st-new) 12%,var(--soft))}
+table.nv-pt th.g3{background:color-mix(in srgb,var(--st-used) 14%,var(--soft))}
+table.nv-pt tr.g th.g1,table.nv-pt tr.g th.g2,table.nv-pt tr.g th.g3{color:var(--ink)}
+table.nv-pt tr.det td{background:var(--bg);white-space:normal;text-align:left;padding:12px 16px}
+table.nv-pt tr.det .dw{position:sticky;left:16px;max-width:calc(100vw - 150px)}
+.nv-pgrid{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:14px;align-items:start}
+.ficha{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12.5px;margin:6px 0 10px}.ficha span{color:var(--muted)}.ficha b{font-weight:600}
+.aviso{font-size:12.5px;background:var(--warn-soft);border-radius:8px;padding:6px 10px;margin:0 0 6px}
 i.nv-src{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:1px}i.nv-src.c{background:var(--st-new)}i.nv-src.m{background:var(--st-used)}
 @media (max-width:900px){.nv-proj{grid-template-columns:1fr}details.nv-pr summary,.nv-hdr{grid-template-columns:1fr 1fr 1fr}.nv-pgrid{grid-template-columns:1fr}.nv-hdr{display:none}}
 </style>
@@ -627,8 +666,9 @@ function renderMapa(){
       : USADOS.length ? `Sin usados comparables suficientes en la zona (${I.maxComps} de 3 mínimos)${I.refPrima!==null?`. Referencia usados fuera de la zona: ${pct(I.refPrima)}`:''}` : '';
     const motivoNuevos = I.nuevosPrima!==null ? `<br><span style="color:#666">vs. ${I.nuevosN} proyectos nuevos cercanos (precio de lista): ${pct(I.nuevosPrima)}</span>` : '';
     const estadoTxt = (p.estado && p.estado!=='Sin dato' ? p.estado : `Entrega ${p.entrega||'s/d'}`)
-      + (p.fuera_de_zona ? ` · fuera de tus zonas (a ${p.distancia_zona_m} m de ${Z[p.zona].nombre})` : '');
-    const icon=L.divIcon({className:'pinwrap',html:`<div class="pin proy ${c} ${p.fuera_de_zona?'fuera':''} ${state.sel===p.id?'sel':''}"><span class="pn">${p.nombre}</span><span class="pv">${etiqueta}</span></div>`,iconSize:[80,30],iconAnchor:[40,34]});
+      + (p.fuera_de_zona ? ` · fuera de tus zonas (a ${p.distancia_zona_m} m de ${Z[p.zona].nombre})` : '')
+      + (p.vigente===false ? `<br><b>No visto en ${p.fuente} desde ${p.ultimo_visto}</b> (último precio publicado)` : '');
+    const icon=L.divIcon({className:'pinwrap',html:`<div class="pin proy ${c} ${p.fuera_de_zona?'fuera':''} ${p.vigente===false?'nov':''} ${state.sel===p.id?'sel':''}"><span class="pn">${p.nombre}</span><span class="pv">${etiqueta}</span></div>`,iconSize:[80,30],iconAnchor:[40,34]});
     L.marker([p.lat,p.lng],{icon,zIndexOffset:1000}).on('click',()=>selProyecto(p.id))
       .bindTooltip(`<b>${p.nombre}</b><br>${estadoTxt} · ${desde(p)?'desde '+fM(desde(p)):'precio no publicado'}${motivo?`<br><span style="color:#666">${etiqueta} = ${motivo}</span>`:''}${motivoNuevos}`,{direction:'top',offset:[0,-30]}).addTo(projLayer);
   });
@@ -738,6 +778,7 @@ function renderDetalle(){
   if(p.renta_corta==='desconocida') flags.push('Renta corta sin confirmar: revisar el reglamento de propiedad horizontal.');
   if(n.m>0) flags.push(`Entrega en ${n.m} meses: precio llevado a valor presente${PARAMS.renta_perdida?` + ${fM(n.rentaPerd)} de arriendo no percibido`:''}.`);
   if(state.seg==='micro') flags.push(`<b>Micro (renta corta)</b>: comparables solo de edificios con antigüedad conocida ≤ ${PARAMS.micro_max_antig} años, sin exigir alcobas. Confirma en el reglamento de propiedad horizontal que permite renta corta: es un uso en debate regulatorio en Bogotá (Concejo, abr-2026).`);
+  if(p.vigente===false) flags.push(`<b>No visto en ${p.fuente} desde ${p.ultimo_visto}</b>: puede estar vendido, retirado o el portal cambió. Se muestran las últimas tipologías y precios publicados; el proyecto queda en el historial y vuelve a vigente solo si reaparece.`);
   if(p.fuera_de_zona) flags.push(`<b>En seguimiento, fuera de tus zonas</b> (a ${p.distancia_zona_m} m de ${z.nombre}). Comparables por distancia, de cualquier zona; arriendo, ADR y estrato típico tomados de ${z.nombre} (supuesto).`);
   if(A.nivel>0 && A.comps.length && !p.fuera_de_zona) flags.push(`Pocos usados parecidos en la zona: comparables con criterios ampliados (<b>${A.desc}</b>).`);
   if(A.comps.length<3) flags.push(`Solo ${A.comps.length} comparable(s) en la zona aun ampliando criterios: no alcanza para calcular sobreprecio. En la zona casi no hay usados de este tamaño con ascensor.`);
@@ -1263,7 +1304,7 @@ function renderEst(){
 
 /* ---------- Nuevo vs Reventa (v0.17) ----------
    Datos: d.nuevo_vs_reventa (pipeline/valorizacion.py). No usa los segmentos Estándar / Micro. */
-let NVR = null, NV_SEL = null;
+let NVR = null, NV_SEL = null, NV_ORDEN = 'info', NV_ABIERTO = null, NV_LP_OPEN = false;
 const NV_MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const nvF = s => { const [a,m,d] = String(s).slice(0,10).split('-').map(Number); return new Date(a, (m||7)-1, d||15); };
 const nvAnios = (a,b) => (nvF(b)-nvF(a))/(365.25*864e5);
@@ -1298,7 +1339,7 @@ function renderNvr(){
       g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-26}" stroke="${z?'var(--ink)':'var(--st-grid)'}" ${z?'stroke-width="1.5"':''}/><text x="${x(t)}" y="${H-8}" text-anchor="middle">${Math.round(t*100)} %</text>`; }
     g+=`<text x="${x(0)+4}" y="${T+8}" class="ink" style="font-size:10px">= lista</text>`;
     PR.forEach((o,i)=>{ const y=T+20+i*row, p=o.p;
-      g+=`<g ${tipAttr(`<b>${o.n}</b>Reventas vs. lista: ${nvP(p.v,0)} (mediana, ${p.n} comparación${p.n>1?'es':''})${p.n>1?`<br>Rango ${nvP(p.min,0)} a ${nvP(p.max,0)}`:''}${p.verificar?'<br>Incluye precios por verificar':''}`)}><rect x="0" y="${y-16}" width="${W}" height="${row}" fill="transparent"/>
+      g+=`<g ${tipAttr(`<b>${o.n}</b>Reventas vs. lista: ${nvP(p.v,0)} (mediana, ${p.n} ${p.n>1?'comparaciones':'comparación'})${p.n>1?`<br>Rango ${nvP(p.min,0)} a ${nvP(p.max,0)}`:''}${p.verificar?'<br>Incluye precios por verificar':''}`)}><rect x="0" y="${y-16}" width="${W}" height="${row}" fill="transparent"/>
         <text x="0" y="${y+4}" class="ink" style="font-weight:600">${stEsc(o.n.length>30?o.n.slice(0,29)+'…':o.n)}</text><text x="0" y="${y+17}" style="font-size:10px">${stEsc(o.tipo)}</text>
         ${p.n>1?`<line x1="${x(p.min)}" x2="${x(p.max)}" y1="${y}" y2="${y}" stroke="var(--st-used)" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>`:''}
         <circle cx="${x(p.v)}" cy="${y}" r="7" fill="var(--st-used)" stroke="${p.verificar?'var(--warn)':'var(--panel)'}" stroke-width="2.5"/>
@@ -1375,81 +1416,43 @@ function renderNvr(){
     k4 = `${dias} días de historia (${series.length} proyectos). Hoy la mediana está en <b>${ult[2].toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})}</b> frente a ${ipcAt(HOYD).toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})} del IPC: ${ult[2]>ipcAt(HOYD)+0.5?'las listas suben en términos reales (descontado el IPC)':ult[2]<ipcAt(HOYD)-0.5?'las listas bajan en términos reales (descontado el IPC)':'las listas van al ritmo del IPC'}.${dias<180?' Con menos de 6 meses es ruido: la lectura útil llega con la historia.':''}`;
   }
 
-  /* ---- 2b · detalle por proyecto ---- */
-  const ordenT = [...radar].sort((a,b)=>(b.variacion.cambio??-9)-(a.variacion.cambio??-9));
-  const t5 = `<table><tr><th class="l">Proyecto</th><th class="l">Zona</th><th>Unidad base</th><th>$/m² base</th><th>Cotización</th><th>Variación del precio<br><small>desde el primer día visto</small></th><th>Variación anual</th><th>Entrega</th><th class="l">Contacto</th></tr>`+
-    ordenT.map(f=>{ const b=f.base[f.base.length-1], v=f.variacion, e=nvEst[f.entrega_estado.estado];
-      const varC = v.cambio_unidad ? '<span class="nv-chip w">cambió la unidad base</span>' : `${nvP(v.cambio)}<br><small>desde ${nvFecha(f.base[0].fecha)}</small>`;
-      const anual = v.cambio_unidad ? '—' : v.anual!=null ? nvP(v.anual) : `<small>disponible en ${Math.max(0,180-(v.dias||0))} días</small>`;
-      return `<tr><td class="l">${stEsc(f.nombre)}<br><small>${stEsc(f.constructora||'')}</small></td><td class="l">${nvZona(f.zona)}</td>
-        <td>${b.area.toLocaleString('es-CO')} m² · ${nvM(b.precio)}<br><small>desde · ${stEsc(b.origen||'')}</small></td><td>${nvM(nvM2(b))}</td>
-        <td>${f.cotizacion?`<span class="nv-chip mid">${nvM(f.cotizacion)}</span>`:'<small>—</small>'}</td><td>${varC}</td><td>${anual}</td>
-        <td>${nvFecha(f.entrega)}<br><span class="nv-chip ${e[0]}" ${tipAttr(f.entrega_estado.senales.length?f.entrega_estado.senales.join('<br>'):'Sin señales de entrega todavía')}>${e[1]}</span>${f.entrega_estado.aviso?`<br><span class="nv-chip w" ${tipAttr(f.entrega_estado.aviso)}>revisar fecha</span>`:''}</td>
-        <td class="l" style="min-width:130px">${f.contacto?stEsc(f.contacto):'<small>sin dato</small>'}</td></tr>`; }).join('')+'</table>';
-
-  /* ---- 3 · tres momentos ---- */
+  /* ---- 3 · proyecto por proyecto: una tabla; clic en la fila abre el detalle ---- */
   const chipE = e => e==='verificar'?'<span class="nv-chip w">por verificar</span>':e==='aprox'?'<span class="nv-chip ok">válido ≈</span>':'<span class="nv-chip ok">válido</span>';
-  const chipO = o => o==='c'?'<span class="nv-chip c">constructora</span>':'<span class="nv-chip m">mercado</span>';
-  const celda = (arr,futuro) => !arr.length ? `<span class="nv-na">N/A</span>${futuro?`<br><small>esperado ${nvFecha(futuro)}</small>`:''}` :
-    arr.map(p=>`<div class="nv-pp">${nvM(nvM2(p))}/m² ${chipO(p.fuente)}<br><small>${p.area.toLocaleString('es-CO')} m² · ${nvM(p.precio)} · ${nvFecha(p.fecha)}${p.estado==='aprox'?' ≈':''} · ${p.url?`<a href="${p.url}" target="_blank" rel="noopener">${stEsc(p.origen||'fuente')}</a>`:stEsc(p.origen||'')}</small> ${chipE(p.estado)}</div>`).join('');
-  const resumenM = (arr,futuro,primero) => {
-    if(!arr.length) return `<span class="nv-na">N/A</span>${futuro?` <small style="display:inline">· ${nvFecha(futuro)}</small>`:''}`;
-    const val = primero ? nvM2(arr[0]) : arr[0].fuente==='m' ? nvMed(arr.map(nvM2)) : nvM2(arr[arr.length-1]);
-    return `<b>${nvM(val)}</b> <i class="nv-src ${arr[0].fuente}" title="${arr[0].fuente==='c'?'constructora':'mercado'}"></i>${arr.some(p=>p.estado==='verificar')?' <span class="nv-chip w">?</span>':''}`;
-  };
-  const todosPts = f => [...f.base, ...f.entrega_pts, ...f.lista, ...f.hoy];
-  const mini = f => { const pts=todosPts(f); if(pts.length<2) return '';
-    const W=520,H=150,L=56,R2=16,T=12,B=26, fs=pts.map(p=>nvF(p.fecha)), v=pts.map(nvM2);
-    const x0=new Date(Math.min(...fs)-60*864e5), x1=new Date(Math.max(...fs,+HOYD)+60*864e5), y0=Math.floor(Math.min(...v)/1e6)*1e6, y1=Math.max(Math.ceil(Math.max(...v)/1e6)*1e6, y0+1e6);
-    const x=s=>L+(nvF(s)-x0)/(x1-x0)*(W-L-R2), y=val=>T+(1-(val-y0)/(y1-y0))*(H-T-B), py=(y1-y0)>4e6?2e6:1e6;
-    let g=''; for(let t=y0;t<=y1;t+=py) g+=`<line x1="${L}" x2="${W-R2}" y1="${y(t)}" y2="${y(t)}" stroke="var(--st-grid)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">$${t/1e6} M</text>`;
-    for(let a=x0.getFullYear();a<=x1.getFullYear();a++) for(const m of [0,6]){ const d=new Date(a,m,1); if(d>x0&&d<x1) g+=`<text x="${L+(d-x0)/(x1-x0)*(W-L-R2)}" y="${H-8}" text-anchor="middle">${m?'jul':'ene'} ${String(a).slice(2)}</text>`; }
-    const col={c:'var(--st-new)',m:'var(--st-used)'};
-    ['c','m'].forEach(o=>{ const s=pts.filter(p=>p.fuente===o).sort((a,b)=>nvF(a.fecha)-nvF(b.fecha)); if(s.length>1) g+=`<polyline points="${s.map(p=>`${x(p.fecha)},${y(nvM2(p))}`).join(' ')}" fill="none" stroke="${col[o]}" stroke-width="2" stroke-opacity=".6"/>`; });
-    pts.forEach(p=>g+=`<circle cx="${x(p.fecha)}" cy="${y(nvM2(p))}" r="5.5" fill="${col[p.fuente]}" stroke="${p.estado==='verificar'?'var(--warn)':'var(--panel)'}" stroke-width="2" ${tipAttr(`<b>${p.fuente==='c'?'Constructora':'Mercado'}</b>${nvM(nvM2(p))}/m² · ${p.area} m² · ${nvM(p.precio)}<br>${nvFecha(p.fecha)}${p.estado==='aprox'?' ≈':''} · ${p.origen||''}`)}/>`);
-    return `<svg viewBox="0 0 ${W} ${H}" style="max-width:560px">${g}</svg>`; };
-  const ordenL = [...filas].sort((a,b)=>(b.manual-a.manual) || (todosPts(b).length-todosPts(a).length) || String(a.entrega).localeCompare(String(b.entrega)));
-  const t1 = ordenL.map(f=>{ const M=f.metricas, ent=f.entrega_estado.estado!=='estimada', fut=ent?null:f.entrega;
-    const m1 = M.obra?`<b>${nvP(M.obra.acc)}</b>${M.obra.verificar?' <span class="nv-chip w">?</span>':''}<small>${nvP(M.obra.anual)}/año</small>`:'<span class="nv-na">—</span>';
-    const m2c = M.prima?`<b>${nvP(M.prima.v,0)}</b>${M.prima.verificar?' <span class="nv-chip w">?</span>':''}<small>mercado vs. lista</small>`:'<span class="nv-na">—</span>';
-    const m3 = M.post?`<b>${nvP(M.post.anual)}/año</b>`:'<span class="nv-na">—</span>';
-    const mn = mini(f);
-    return `<details class="nv-pr ${f.manual?'man':''}"><summary>
-      <span class="pn"><b>${stEsc(f.nombre)}</b>${f.manual?' <span class="nv-chip w">manual · semilla</span>':''}<small>${nvZona(f.zona)} · ${f.fase||('entrega '+nvEst[f.entrega_estado.estado][1])}</small></span>
-      <span class="nv-pm">${resumenM(f.base,null,1)}<small>${nvFecha(f.base[0].fecha)}</small></span><span class="nv-pm">${resumenM(f.entrega_pts,fut)}</span><span class="nv-pm">${resumenM(f.hoy,fut)}</span>
-      <span class="nv-pm">${m1}</span><span class="nv-pm">${m2c}</span><span class="nv-pm">${m3}</span></summary>
-      <div class="nv-pd">${f.nota?`<div class="nv-nota">${stEsc(f.nota)}</div>`:''}
-        <div class="nv-pgrid"><div><div class="nv-ph">Base</div>${celda(f.base)}</div><div><div class="nv-ph">Entrega</div>${celda(f.entrega_pts,fut)}</div><div><div class="nv-ph">Hoy</div>${celda(f.hoy,fut)}</div></div>
-        ${f.lista.length?`<div class="nv-otros"><div class="nv-ph">Lista de la constructora después de entregar</div>${celda(f.lista)}</div>`:''}
-        ${mn?`<div class="nv-otros"><div class="nv-ph">Precios en el tiempo · azul constructora · ámbar mercado</div>${mn}</div>`:''}
-        <div class="nv-calc"><span class="nv-chip c">① Lista en obra</span> ${M.obra?`${nvP(M.obra.acc)} entre ${nvFecha(M.obra.desde)} y ${nvFecha(M.obra.hasta)} (${nvP(M.obra.anual)}/año; real (descontado el IPC) ${nvP((1+M.obra.anual)/(1+IPC)-1)}/año)`:'falta un segundo precio de la constructora del mismo metraje (±10 %), 6+ meses después'}
-          <br><span class="nv-chip m">② Prima de "nuevo"</span> ${M.prima?`los dueños piden ${nvP(M.prima.v,0)} frente a la lista de la constructora para unidades parecidas (${M.prima.n} comparación${M.prima.n>1?'es':''})`:ent?'falta una reventa del edificio a menos de 9 meses de un precio de la constructora':'se mide cuando el edificio se entregue y aparezcan reventas'}
-          <br><span class="nv-chip m">③ Después de entregar</span> ${M.post?nvP(M.post.anual)+'/año':'faltan reventas en dos fechas separadas 6+ meses'}</div>
-      </div></details>`; }).join('');
-
-  // línea de tiempo por fuente (solo proyectos con 2+ precios o entrega detectada, para que no sea una lista de puntos sueltos)
-  const TL = ordenL.filter(f=>todosPts(f).length>=2 || f.entrega_estado.estado!=='estimada').slice(0,12);
-  let c1 = '<div class="empty">La línea de tiempo aparece cuando un proyecto tenga dos o más precios.</div>';
-  if(TL.length){
-    const fechas = TL.flatMap(f=>todosPts(f).map(p=>nvF(p.fecha)).concat(f.entrega?[nvF(f.entrega)]:[]));
-    const x0 = new Date(Math.min(...fechas, +HOYD)-90*864e5), x1 = new Date(Math.max(...fechas, +HOYD)+120*864e5);
-    const W=1100,L=170,R2=110,row=46,T=10,H=TL.length*row+40, x=s=>L+((s instanceof Date?s:nvF(s))-x0)/(x1-x0)*(W-L-R2);
-    let g='';
-    for(let a=x0.getFullYear()+1;a<=x1.getFullYear();a++){ const xx=x(new Date(a,0,1)); g+=`<line x1="${xx}" x2="${xx}" y1="${T}" y2="${H-26}" stroke="var(--st-grid)"/><text x="${xx}" y="${H-8}" text-anchor="middle">${a}</text>`; }
-    g+=`<line x1="${x(HOYD)}" x2="${x(HOYD)}" y1="${T}" y2="${H-26}" stroke="var(--muted)" stroke-dasharray="2 3"/><text x="${x(HOYD)+4}" y="${T+8}">hoy</text>`;
-    TL.forEach((f,i)=>{ const y=T+22+i*row, M=f.metricas;
-      g+=`<text x="0" y="${y+4}" class="ink" style="font-weight:600">${stEsc(f.nombre.length>22?f.nombre.slice(0,21)+'…':f.nombre)}</text><text x="0" y="${y+18}" style="font-size:10px">${f.manual?'manual · semilla':'radar · entrega '+nvEst[f.entrega_estado.estado][1]}</text>`;
-      [['c','var(--st-new)'],['m','var(--st-used)']].forEach(([o,col])=>{ const arr=todosPts(f).filter(p=>p.fuente===o).sort((a,b)=>nvF(a.fecha)-nvF(b.fecha));
-        for(let j=0;j+1<arr.length;j++){ const a=arr[j], b=arr[j+1]; if(a.fecha===b.fecha) continue;
-          g+=`<line x1="${x(a.fecha)}" x2="${x(b.fecha)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`;
-          if(x(b.fecha)-x(a.fecha)>50 && nvAnios(a.fecha,b.fecha)>=0.49 && Math.abs(b.area/a.area-1)<=0.1) g+=`<text x="${(x(a.fecha)+x(b.fecha))/2}" y="${y-9}" text-anchor="middle" class="ink">${nvP(Math.pow(nvM2(b)/nvM2(a),1/nvAnios(a.fecha,b.fecha))-1)}/año</text>`; }
-        arr.forEach(p=>g+=`<circle cx="${x(p.fecha)}" cy="${y}" r="6" fill="${col}" stroke="${p.estado==='verificar'?'var(--warn)':'var(--panel)'}" stroke-width="2.5" ${tipAttr(`<b>${f.nombre} · ${o==='c'?'constructora':'mercado'}</b>${nvM(nvM2(p))}/m² · ${p.area} m² · ${nvM(p.precio)}<br>${nvFecha(p.fecha)}${p.estado==='aprox'?' ≈':''} · ${p.origen||''}`)}/>`); });
-      if(f.entrega){ const e=nvF(f.entrega);
-        if(e>HOYD) g+=`<circle cx="${x(e)}" cy="${y}" r="6" fill="var(--panel)" stroke="var(--muted)" stroke-dasharray="2 2" stroke-width="1.5" ${tipAttr(`<b>${f.nombre}</b>Entrega esperada ${nvFecha(f.entrega)}`)}/><text x="${x(e)}" y="${y+20}" text-anchor="middle" style="font-size:10px">entrega</text>`;
-        else g+=`<line x1="${x(e)}" x2="${x(e)}" y1="${y-9}" y2="${y+9}" stroke="var(--muted)" stroke-width="2"/><text x="${x(e)}" y="${y+22}" text-anchor="middle" style="font-size:10px">entregado</text>`; }
-      if(M.prima) g+=`<text x="${W-R2+10}" y="${y+4}" class="ink">② ${nvP(M.prima.v,0)}${M.prima.verificar?' ?':''}</text>`; });
-    c1 = `<div class="nv-leg"><span><i class="dot" style="background:var(--st-new)"></i>Constructora</span><span><i class="dot" style="background:var(--st-used)"></i>Mercado (reventas)</span><span><i class="dot" style="background:var(--panel);outline:2px dashed var(--muted)"></i>Entrega esperada</span><span><i class="dot" style="background:var(--panel);outline:2px solid var(--warn)"></i>Por verificar</span></div><svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
-  }
+  const histo = arr => !arr.length ? '<span class="nv-na">N/A</span>' :
+    arr.map(p=>`<div class="nv-pp">${nvM(nvM2(p))}/m² <span class="nv-chip ${p.fuente}">${p.fuente==='c'?'constructora':'mercado'}</span> <small>${p.area.toLocaleString('es-CO')} m² · ${nvM(p.precio)} · ${nvFecha(p.fecha)}${p.estado==='aprox'?' ≈':''} · ${p.url?`<a href="${p.url}" target="_blank" rel="noopener">${stEsc(p.origen||'fuente')}</a>`:stEsc(p.origen||'')}</small> ${chipE(p.estado)}</div>`).join('');
+  const nvM2v = v => v==null ? '—' : nvM(v);
+  const info = f => [f.base,f.entrega_pts,f.lista,f.hoy].reduce((n,a)=>n+a.length,0) + (f.manual?100:0) + (f.entrega_estado.estado!=='estimada'?50:0);
+  const ORDEN = {info:(a,b)=>info(b)-info(a), var:(a,b)=>(b.variacion.cambio??-9)-(a.variacion.cambio??-9),
+                 m2:(a,b)=>nvM2(b.base.at(-1))-nvM2(a.base.at(-1)), ent:(a,b)=>String(a.entrega||'9999').localeCompare(String(b.entrega||'9999'))};
+  const orden = [...filas].sort(ORDEN[NV_ORDEN]||ORDEN.info);
+  const SUB = t => `<br><span class="nv-subh">${t}</span>`;
+  let t1 = `<tr class="g"><th class="stk"></th><th colspan="3" class="g1">Precio de lista hoy</th><th class="sep">Entrega</th><th colspan="3" class="sep g2">Tres momentos · $/m²</th><th colspan="3" class="sep g3">Cambio entre momentos · nominal / real (descontado el IPC)</th></tr>
+    <tr><th class="stk l">Proyecto</th><th class="g1">Área desde</th><th class="g1">Precio desde</th><th class="g1">$/m² base</th><th class="sep l">Fecha · estado</th>
+    <th class="sep g2" style="color:var(--st-new)">Base</th><th class="g2" style="color:var(--st-new)">Entrega</th><th class="g2" style="color:var(--st-used)">Hoy</th>
+    <th class="sep g3">① Base → Entrega${SUB('en obra')}</th><th class="g3">② Entrega → Hoy${SUB('prima de "nuevo"')}</th><th class="g3">③ Hoy → después${SUB('reventas')}</th></tr>`;
+  orden.forEach(f=>{ const b=f.base.at(-1), v=f.variacion, M=f.metricas, e=nvEst[f.entrega_estado.estado], av=f.entrega_estado.aviso;
+    const v1 = v.cambio==null ? '<span class="nv-dim">—</span>' : `<b>${nvP(v.cambio)}</b> / ${nvP(v.real)}${v.agotada?'<small class="nv-warn">ver nota</small>':`<small>desde ${nvFecha(v.desde)}</small>`}`;
+    const ent = f.entrega_pts.length ? nvM(nvM2(f.entrega_pts.at(-1))) : `<span class="nv-na">N/A</span>${f.entrega_estado.estado==='estimada'&&f.entrega?`<small>${nvFecha(f.entrega)}</small>`:''}`;
+    const hoyv = f.hoy.length ? `<b>${nvM(nvMed(f.hoy.map(nvM2)))}</b><small>${f.hoy.length} reventa${f.hoy.length>1?'s':''}</small>` : '<span class="nv-na">N/A</span>';
+    const v3 = M.post ? `<b>${nvP(M.post.acc)}</b> / ${nvP((1+M.post.acc)/Math.pow(1+IPC,M.post.anios)-1)}<small>desde ${nvFecha(M.post.desde)}</small>` : '<span class="nv-dim">—</span>';
+    const notas = [av?`⚠ ${stEsc(av[0].toUpperCase()+av.slice(1))}.`:'',
+      v.agotada?`⚠ Se agotó la tipología de ${v.agotada.toLocaleString('es-CO')} m²: la unidad base pasó a ${v.nueva.toLocaleString('es-CO')} m² en ${nvFecha(v.cambio_fecha)}. ${v.hasta===v.desde?'La variación vuelve a contar desde ese día.':`① muestra el cambio de la tipología anterior (${nvFecha(v.desde)} → ${nvFecha(v.hasta)}) hasta que la nueva tenga historia.`} Comparar el $/m² de una con la otra no sirve: los apartamentos más grandes siempre tienen menor $/m².`:'',
+      f.nota?stEsc(f.nota):''].filter(Boolean);
+    t1 += `<tr class="row ${f.manual?'man':''}" data-id="${f.id}" ${f.id===NV_ABIERTO?'data-open="1"':''}>
+      <td class="stk l"><b>${stEsc(f.nombre)}</b>${f.cotizado?' <span class="nv-chip ok">cotizado</span>':''}${f.manual?' <span class="nv-chip w">semilla</span>':''}<small>${stEsc(f.constructora||'—')} · ${nvZona(f.zona)}${f.fuera_m?` · ${f.fuera_m} m fuera de zona`:''}</small></td>
+      <td class="g1">${b.area.toLocaleString('es-CO')} m²</td><td class="g1">${nvM(b.precio)}</td><td class="g1"><b>${nvM(nvM2(b))}</b></td>
+      <td class="sep l">${f.entrega?nvFecha(f.entrega):'sin fecha'}<br>${av?`<span class="nv-chip w" ${tipAttr(av)}>revisar fecha</span>`:`<span class="nv-chip ${e[0]}" ${tipAttr(f.entrega_estado.senales.join('<br>')||'Sin señales de entrega todavía')}>${e[1]}</span>`}</td>
+      <td class="sep g2">${nvM(nvM2(f.base[0]))}<small>${nvFecha(f.base[0].fecha)}</small></td><td class="g2">${ent}</td><td class="g2">${hoyv}</td>
+      <td class="sep g3">${v1}</td>
+      <td class="g3">${M.prima?`<b>${nvP(M.prima.v,0)}</b>${M.prima.verificar?' <span class="nv-chip w">?</span>':''}`:'<span class="nv-dim">—</span>'}</td><td class="g3">${v3}</td></tr>
+    <tr class="det" data-det="${f.id}" ${f.id===NV_ABIERTO?'':'hidden'}><td colspan="11"><div class="dw">
+      ${notas.map(n=>`<div class="aviso">${n}</div>`).join('')}
+      <div class="ficha"><div><span>Contacto:</span> <b>${f.contacto?stEsc(f.contacto):'sin dato'}</b></div>${f.cotizado?`<div><span>Cotizado:</span> <b>${nvFecha(f.cotizado)}</b></div>`:''}${f.fase?`<div><span>Estado:</span> <b>${stEsc(f.fase)}</b></div>`:''}</div>
+      <div class="nv-pgrid"><div><div class="nv-ph">Historial de la constructora</div>${histo([...f.base,...f.entrega_pts,...f.lista])}</div><div><div class="nv-ph">Reventas en el edificio${f.hoy.length>5?` · las 5 más recientes de ${f.hoy.length}`:''}</div>${histo(f.hoy.slice(-5))}</div>
+      <div class="nv-calc"><span class="nv-chip c">① Base → Entrega (en obra)</span> ${v.cambio==null?'sin historia':`${nvP(v.cambio)} nominal / ${nvP(v.real)} real (descontado el IPC) entre ${nvFecha(v.desde)} y ${v.hasta===f.base.at(-1).fecha&&!v.agotada?'hoy':nvFecha(v.hasta)}`}${f.entrega_estado.estado==='estimada'?'; sigue corriendo hasta la entrega':''}
+        <br><span class="nv-chip m">② Entrega → Hoy (prima de "nuevo")</span> ${M.prima?`los dueños piden ${nvP(M.prima.v,0)} frente a la lista de la constructora para unidades parecidas (${M.prima.n} ${M.prima.n>1?'comparaciones':'comparación'})`:f.entrega_estado.estado!=='estimada'?'falta una reventa del edificio a menos de 9 meses de un precio de la constructora':'se mide cuando el edificio se entregue y aparezcan reventas'}
+        <br><span class="nv-chip m">③ Hoy → después</span> ${M.post?`${nvP(M.post.acc)} nominal / ${nvP((1+M.post.acc)/Math.pow(1+IPC,M.post.anios)-1)} real (descontado el IPC) entre ${nvFecha(M.post.desde)} y ${nvFecha(M.post.hasta)}`:'faltan reventas en dos fechas separadas 6+ meses'}</div></div>
+    </div></td></tr>`; });
   const completos = radar.filter(f=>f.base.length && f.entrega_pts.length).length;
   const proxEnt = radar.map(f=>f.entrega).filter(e=>e && nvF(e)>HOYD).sort()[0];
 
@@ -1457,10 +1460,10 @@ function renderNvr(){
   const posts = filas.filter(f=>f.metricas.post).map(f=>f.metricas.post.anual);
   const kp = [
     ['② Prima de "nuevo"', nvP(pm,0), `mediana · ${R.n_prima} edificio${R.n_prima===1?'':'s'}${R.n_prima<5?' · muestra pequeña':''}`],
-    ['① Lista durante la obra', R.obra_mediana!=null?nvP(R.obra_mediana):'—', R.n_obra?`${R.n_obra} proyecto${R.n_obra===1?'':'s'} con 6+ meses de historia`:'se mide al cumplir 6 meses de historia'],
+    ['① Base → Entrega (en obra)', R.obra_mediana!=null?`${nvP(R.obra_mediana)} <span class="nv-kr">/ ${nvP(R.obra_real_mediana)}</span>`:'—', `mediana nominal / real (descontado el IPC) · ${R.n_obra} proyecto${R.n_obra===1?'':'s'}`],
     ['Proyectos del radar con reventas', String(R.n_con_reventas), 'anuncios en su edificio, en Fincaraíz'],
-    ['Proyectos del radar seguidos', String(radar.length), `lista revisada cada día · ${R.entregas.probable+R.entregas.confirmada} con entrega detectada`],
-    ['③ Después de entregar', posts.length?nvP(nvMed(posts))+'/año':'pendiente', posts.length?`${posts.length} edificio${posts.length>1?'s':''}`:'requiere reventas en dos fechas 6+ meses'],
+    ['Proyectos seguidos', String(radar.length), `todos los del mapa · lista revisada cada día · ${R.entregas.probable+R.entregas.confirmada} con entrega detectada`],
+    ['③ Hoy → después', posts.length?nvP(nvMed(posts))+'/año':'pendiente', posts.length?`${posts.length} edificio${posts.length>1?'s':''}`:'requiere reventas en dos fechas 6+ meses'],
   ];
 
   el.innerHTML = `<div class="page nv">
@@ -1495,36 +1498,23 @@ function renderNvr(){
     <p class="nv-q">$/m² de la unidad base de cada proyecto (precio desde ÷ área desde), indexado a 100 el primer día visto. La línea punteada es el IPC: por encima, el proyecto sube en términos reales (descontado el IPC).</p>
     ${c4}<div class="nv-take">${k4||'—'}</div>
   </div>
-  <div class="nv-card">
-    <h3>Detalle por proyecto</h3>
-    <ul class="nv-exp">
-      <li><b>Unidad base:</b> el "área desde X · precio desde Y" que publica el proyecto. Y siempre va con X.</li>
-      <li><b>$/m² base:</b> precio desde ÷ área desde. Es la referencia que se sigue en el tiempo.</li>
-      <li><b>Cotización:</b> precio real de una unidad pedido a la sala de ventas (manual). Si existe, manda sobre la unidad base.</li>
-      <li><b>Variación del precio:</b> cuánto ha subido o bajado el $/m² base desde el primer día que vimos el proyecto. Si cambia el área desde, se marca "cambió la unidad base" y no cuenta como subida.</li>
-      <li><b>Variación anual:</b> lo mismo llevado a un año. Aparece al cumplir 180 días de historia; antes es ruido.</li>
-      <li><b>Entrega:</b> estimada (sin señales) · probable (pasó la fecha, "entrega inmediata" o reventas con administración en el edificio) · confirmada (dos señales, una de ellas una reventa). "Revisar fecha" = la fecha pasó pero el proyecto sigue "en construcción".</li>
-    </ul>
-    <div style="overflow:auto">${t5}</div>
-  </div>
 
-  <div class="nv-sec">3 · Largo plazo: tres momentos por proyecto</div>
-  <details class="nv-lp"><summary><b>Base → entrega → hoy</b> · ${filas.length} proyectos · ${completos} con base y entrega medidas <span class="muted">(clic para abrir)</span></summary>
+  <div class="nv-sec">3 · Proyecto por proyecto</div>
+  <details class="nv-lp" ${NV_LP_OPEN?'open':''} id="nv-lp"><summary><b>Todos los proyectos</b> · ${filas.length} proyectos (todos los del mapa) · ${completos} con entrega medida <span class="muted">(clic para abrir)</span></summary>
   <div class="nv-lpbody">
-    <ul class="nv-exp">
-      <li><b>Base (constructora):</b> la unidad base el primer día visto (o el precio más antiguo con fecha en la semilla).</li>
-      <li><b>Entrega (constructora):</b> la unidad base cuando la entrega pasa a probable o confirmada.</li>
-      <li><b>Hoy (mercado):</b> reventas en el mismo edificio (pin ≤ 40 m; "por verificar" si el anuncio no nombra el edificio).</li>
-      <li><b>Regla de cálculo:</b> una tasa solo se calcula entre precios de la <b>misma fuente</b>:
-        <span class="nv-chip c">① Lista en obra</span> constructora → constructora;
-        <span class="nv-chip m">② Prima de "nuevo"</span> mercado vs. constructora a menos de 9 meses (diferencia, no tasa anual);
-        <span class="nv-chip m">③ Después de entregar</span> mercado → mercado.</li>
-      <li><b>Regla de un precio:</b> metraje (construida o privada ÷ 0,88), fecha (≈ = estimada) y variación creíble; más de 25 % en un año para el mismo metraje → <span class="nv-chip w">por verificar</span>.</li>
-    </ul>
-    <div class="nv-hdr"><span>Proyecto · clic para ver el detalle</span><span>Base</span><span>Entrega</span><span>Hoy</span><span>① Lista en obra</span><span>② Prima de "nuevo"</span><span>③ Después</span></div>
-    ${t1}
-    <div class="nv-card" style="margin-top:14px"><h3>Línea de tiempo</h3>
-      <p class="nv-q">Precios en fechas reales, coloreados por fuente. Las líneas solo unen precios de la misma fuente; encima, su variación anual si el tramo dura 6+ meses con el mismo metraje (±10 %). A la derecha, la prima de "nuevo" cuando existe.</p>${c1}</div>
+    <details class="nv-leer"><summary>¿Cómo leer esta tabla? ▸</summary>
+      <ul class="nv-exp">
+        <li><b>Unidad base:</b> el "área desde X · precio desde Y" que publica el proyecto; $/m² = Y ÷ X.</li>
+        <li><b>Entrega:</b> estimada (sin señales) · probable (pasó la fecha, "entrega inmediata" o reventas con administración en el edificio) · confirmada (dos señales, una de ellas una reventa). "Revisar fecha" (en lugar de estimada) = pasó la fecha pero sigue en construcción.</li>
+        <li><b>Tres momentos ($/m²):</b> base y entrega vienen de la <span style="color:var(--st-new);font-weight:600">constructora</span>; hoy, del <span style="color:var(--st-used);font-weight:600">mercado</span> (reventas en el edificio, mediana).</li>
+        <li><b>① Base → Entrega (en obra):</b> cambio del $/m² de lista de <b>la misma tipología</b> desde el primer día visto hasta la entrega (o hasta hoy, si no se ha entregado), nominal / real (descontado el IPC del mismo período). Si la tipología se agota, la base pasa a la siguiente ("ver nota").</li>
+        <li><b>② Entrega → Hoy (prima de "nuevo"):</b> cuánto piden los dueños en reventa frente a la lista de la constructora, para unidades parecidas (±25 % de área, menos de 9 meses entre precios).</li>
+        <li><b>③ Hoy → después:</b> cómo cambian las reventas del edificio en el tiempo (6+ meses, mismo metraje), nominal / real (descontado el IPC).</li>
+        <li><b>Regla de un precio:</b> metraje (construida o privada ÷ 0,88), fecha (≈ = estimada) y cambio creíble; más de 25 % en un año para el mismo metraje → <span class="nv-chip w">por verificar</span>.</li>
+      </ul>
+    </details>
+    <div class="nv-ctrl">Ordenar por <select id="nv-orden">${[['info','Más información primero'],['var','① Base → Entrega'],['m2','$/m² base'],['ent','Entrega más próxima']].map(([k,t])=>`<option value="${k}" ${NV_ORDEN===k?'selected':''}>${t}</option>`).join('')}</select> · Clic en una fila para ver contacto, historial de precios y cálculo. La columna del proyecto queda fija al desplazar.</div>
+    <div class="nv-tw"><table class="nv-pt">${t1}</table></div>
     <div class="nv-lock">🔒 <b>Escenario a la entrega:</b> se activa cuando haya al menos 5 proyectos del radar con base y entrega medidas. Hoy: <b>${completos} de 5</b>.${proxEnt?` Próxima entrega estimada del radar: <b>${nvFecha(proxEnt)}</b>.`:''}</div>
   </div></details>
   <p class="muted" style="font-size:12px;margin-top:16px">Sesgos que no se corrigen: los precios son pedidos, no de cierre; la constructora puede mantener una lista que ya nadie paga; las reventas visibles se inclinan a dueños que quieren salir. Lo único manual es la semilla de Open C60 (config/nuevo_vs_reventa.toml), que se puede borrar cuando haya suficientes edificios automáticos.</p>
@@ -1533,6 +1523,10 @@ function renderNvr(){
   const tip = $('#st-tip');
   el.querySelectorAll('[data-tip]').forEach(n=>{ n.onmousemove=e=>{ tip.innerHTML=n.dataset.tip; tip.style.opacity=1; tip.style.left=Math.min(e.clientX+14,innerWidth-290)+'px'; tip.style.top=(e.clientY+14)+'px'; }; n.onmouseleave=()=>tip.style.opacity=0; });
   const sel = $('#nv-selp'); if(sel) sel.onchange = () => { NV_SEL = sel.value; renderNvr(); };
+  const lp = $('#nv-lp'); if(lp) lp.ontoggle = () => { NV_LP_OPEN = lp.open; };
+  const so = $('#nv-orden'); if(so) so.onchange = () => { NV_ORDEN = so.value; renderNvr(); };
+  el.querySelectorAll('.nv-pt tr.row').forEach(r=>{ if(r.dataset.open) r.classList.add('open');
+    r.onclick = () => { const d = el.querySelector(`tr[data-det="${CSS.escape(r.dataset.id)}"]`); d.hidden = !d.hidden; r.classList.toggle('open', !d.hidden); NV_ABIERTO = d.hidden ? null : r.dataset.id; }; });
 }
 
 /* ---------- KPIs y orquestación ---------- */
