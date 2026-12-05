@@ -44,12 +44,127 @@ tarifas = [[194.307,5.5],[207.062,5.6],[238.375,5.7],[269.690,5.8],[301.005,5.9]
            [394.946,6.2],[447.136,6.3],[499.330,6.4],[551.518,6.5],[603.709,6.6],[655.899,6.8],[708.090,7],
            [760.279,7.2],[812.470,7.4],[864.660,7.6],[937.727,7.8],[1010.794,8],[0,8.2]]
 
+# ---------------- Datos de cada proyecto (tabla "Todos los apartamentos") ----------------
+# Un [[proyecto]] por nombre (el mismo de proyecto = "..." en las unidades y del radar). Todo es opcional;
+# lo que falte sale como "—". renta_corta: "permitida" o "prohibida" (licencia tipo Airbnb). Este dato también
+# se aplica al proyecto del mismo nombre en el mapa (filtro "Excluir renta corta prohibida").
+
+[[proyecto]]
+nombre = "La Cité"
+constructora = "La Cité Apartamentos"
+pisos = "12"
+aptos = "86"
+estrato = "5"
+renta_corta = "permitida"   # dato del usuario (05-dic-2026)
+fuente = "laciteapartamentos.com · Ciencuadras · Sec. Hábitat"
+
+[[proyecto]]
+nombre = "Ciento5i"
+constructora = "Forjar Inversiones"
+pisos = "10"
+aptos = "46"
+estrato = "6"
+renta_corta = "permitida"   # dato del usuario (05-dic-2026)
+fuente = "Ciencuadras"
+
+[[proyecto]]
+nombre = "Albura Los Robles"
+constructora = "Ingeurbe"
+pisos = "26–28 (4 torres)"
+estrato = "4"
+renta_corta = "prohibida"   # dato del usuario (05-dic-2026)
+fuente = "proyectolosrobles.ingeurbe.com · Estrenar"
+
+[[proyecto]]
+nombre = "Legacy 116"
+constructora = "BUENVIVIR"
+pisos = "10"
+aptos = "270"
+estrato = "6"
+renta_corta = "permitida"   # dato del usuario (05-dic-2026)
+fuente = "Estrenar"
+
+[[proyecto]]
+nombre = "Kasa Polo"
+constructora = "Aranjuez (Grupo AF)"
+pisos = "8"
+aptos = "119"
+estrato = "4"
+renta_corta = "permitida"   # dato del usuario (05-dic-2026)
+fuente = "Sec. Hábitat · aranjuez.co · Mi Casa al Día"
+
+[[proyecto]]
+nombre = "NQS 101"
+constructora = "SASAS (por confirmar)"
+pisos = "9"
+aptos = "40"
+renta_corta = "prohibida"   # dato del usuario (05-dic-2026)
+fuente = "nqs101.com"
+
+[[proyecto]]
+nombre = "Novara 143"
+constructora = "Delta Proyectos"
+pisos = "6"
+estrato = "4"
+renta_corta = "prohibida"   # dato del usuario (05-dic-2026)
+fuente = "Fincaraíz · cotización"
+
+[[proyecto]]
+nombre = "Arezzo 124"
+constructora = "Epyca Ltda."
+pisos = "8"
+aptos = "134"
+estrato = "5"
+renta_corta = "permitida"   # dato del usuario (05-dic-2026)
+fuente = "arezzo124.com · Ciencuadras"
+
+[[proyecto]]
+nombre = "BE-122"
+constructora = "Axxus"
+pisos = "11"
+aptos = "100"
+renta_corta = "permitida"   # dato del usuario (05-dic-2026)
+fuente = "be-122.axxus.co"
+
+[[proyecto]]
+nombre = "Loto122"
+constructora = "EMV Constructora"
+renta_corta = "permitida"   # dato del usuario (05-dic-2026)
+fuente = "emvconstructora.com"
+
+[[proyecto]]
+nombre = "Altus 124"
+constructora = "Villas de Santa Bárbara Construcciones"
+pisos = "10"
+estrato = "5"
+renta_corta = "permitida"   # dato del usuario (05-dic-2026)
+fuente = "Metrocuadrado · Zonario · apartaestudiosaltus124.com"
+
+[[proyecto]]
+nombre = "Nidus 95"
+constructora = "Coandes"
+aptos = "88–104"
+renta_corta = "permitida"   # dato del usuario (05-dic-2026)
+fuente = "coandes.com · informeinmobiliario · Renovacity"
+
+[[proyecto]]
+nombre = "Area106"
+estrato = "6"
+renta_corta = "permitida"   # dato del usuario (05-dic-2026)
+fuente = "cotización del usuario"
+
+[[proyecto]]
+nombre = "Siento34 Living"
+estrato = "5"
+renta_corta = "prohibida"   # dato del usuario (05-dic-2026)
+fuente = "siento34.com · cotización del usuario"
+
 # ---------------- Unidades del borrador (oct-2026) ----------------
 
 [[unidad]]
 id = "la-cite-1201"
 proyecto = "La Cité"
-nombre = "La Cité 1201"
+nombre = "La Cité · 1201"
 chip = "1201"
 area_construida = 34.5
 area_privada = 32.0
@@ -66,7 +181,7 @@ distribucion = "Tipo B, con acabados: una alcoba separada, cocina lineal con bar
 [[unidad]]
 id = "ciento5i-501"
 proyecto = "Ciento5i"
-nombre = "Ciento5i 501"
+nombre = "Ciento5i · 501"
 chip = "501 (29 m²)"
 area_construida = 29.23
 area_privada = 26.11
@@ -83,7 +198,7 @@ distribucion = "Tipo A: una alcoba con baño, sala-comedor y cocina en L. Render
 [[unidad]]
 id = "ciento5i-306"
 proyecto = "Ciento5i"
-nombre = "Ciento5i tipo A (precio 306)"
+nombre = "Ciento5i · Tipo A a precio 306"
 chip = "Tipo A a precio 306"
 area_construida = 29.18
 area_privada = 26.11
@@ -100,7 +215,7 @@ distribucion = "Tipo A al precio pactado en la 306 (borrador de otro comprador).
 [[unidad]]
 id = "ciento5i-304"
 proyecto = "Ciento5i"
-nombre = "Ciento5i 304"
+nombre = "Ciento5i · 304"
 chip = "304 (34 m²)"
 area_construida = 34.42
 area_privada = 31.05
@@ -117,7 +232,7 @@ distribucion = "Tipo C: apartaestudio abierto, cama en la sala, nicho de escrito
 [[unidad]]
 id = "albura-0407"
 proyecto = "Albura Los Robles"
-nombre = "Albura 0407 (3F)"
+nombre = "Albura · 0407 (3F)"
 chip = "0407 · 3F (38 m²)"
 area_construida = 38
 area_privada = 33
@@ -133,7 +248,7 @@ distribucion = "Tipo 3F, obra gris: una alcoba separada por muro, nicho de estud
 [[unidad]]
 id = "albura-1503"
 proyecto = "Albura Los Robles"
-nombre = "Albura 1503 (4A)"
+nombre = "Albura · 1503 (4A)"
 chip = "1503 · 4A (42 m²)"
 area_construida = 42
 area_privada = 35
@@ -306,7 +421,7 @@ aviso = "Estrato 6. Administración $500.000 (~$20.000/m²), la más alta de la 
 [[unidad]]
 id = "siento34-b"
 proyecto = "Siento34 Living"
-nombre = "Siento34 · 22,26 m²"
+nombre = "Siento34 Living · 22,26 m²"
 chip = "22,26 m²"
 area_construida = 22.26
 area_privada = 20.05

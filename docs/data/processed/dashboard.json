@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-05T16:28:18-05:00",
+ "generado": "2026-12-05T17:07:17-05:00",
  "zonas": {
   "type": "FeatureCollection",
   "features": [
@@ -1555,7 +1555,7 @@
    "entrega": "2028-09",
    "acabados": "Obra gris",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "prohibida",
    "renta_corta_agregador": false,
    "categorias": [
     "CoWorking",
@@ -2310,7 +2310,7 @@
    "entrega": "2027-10",
    "acabados": "Full acabados",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "permitida",
    "renta_corta_agregador": false,
    "categorias": [],
    "admin_m2": 13000.0,
@@ -3135,7 +3135,7 @@
    "entrega": "2027-12",
    "acabados": "Obra gris",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "permitida",
    "renta_corta_agregador": false,
    "categorias": [],
    "admin_m2": null,
@@ -3376,7 +3376,7 @@
    "entrega": "2028-10",
    "acabados": "Sin dato",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "permitida",
    "renta_corta_agregador": false,
    "categorias": [],
    "admin_m2": null,
@@ -3882,7 +3882,7 @@
    "entrega": "2028-12",
    "acabados": "Sin dato",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "permitida",
    "renta_corta_agregador": false,
    "categorias": [],
    "admin_m2": null,
@@ -3936,7 +3936,7 @@
    "entrega": "2028-10",
    "acabados": "Sin dato",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "permitida",
    "renta_corta_agregador": false,
    "categorias": [],
    "admin_m2": null,
@@ -4026,7 +4026,7 @@
    "entrega": "2028-02",
    "acabados": "Obra gris",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "permitida",
    "renta_corta_agregador": false,
    "categorias": [],
    "admin_m2": null,
@@ -4080,7 +4080,7 @@
    "entrega": "2027-12",
    "acabados": "Sin dato",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "permitida",
    "renta_corta_agregador": false,
    "categorias": [],
    "admin_m2": null,
@@ -4278,7 +4278,7 @@
    "entrega": "2028-12",
    "acabados": "Sin dato",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "prohibida",
    "renta_corta_agregador": false,
    "categorias": [],
    "admin_m2": null,
@@ -4368,7 +4368,7 @@
    "entrega": "2028-06",
    "acabados": "Sin dato",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "prohibida",
    "renta_corta_agregador": false,
    "categorias": [],
    "admin_m2": null,
@@ -4422,7 +4422,7 @@
    "entrega": "2028-12",
    "acabados": "Full acabados",
    "area_tipo": "construida",
-   "renta_corta": "desconocida",
+   "renta_corta": "prohibida",
    "renta_corta_agregador": false,
    "categorias": [],
    "admin_m2": null,
@@ -344677,7 +344677,7 @@
    {
     "id": "la-cite-1201",
     "proyecto": "La Cité",
-    "nombre": "La Cité 1201",
+    "nombre": "La Cité · 1201",
     "chip": "1201",
     "area_construida": 34.5,
     "area_privada": 32.0,
@@ -344705,7 +344705,7 @@
    {
     "id": "ciento5i-501",
     "proyecto": "Ciento5i",
-    "nombre": "Ciento5i 501",
+    "nombre": "Ciento5i · 501",
     "chip": "501 (29 m²)",
     "area_construida": 29.23,
     "area_privada": 26.11,
@@ -344729,7 +344729,7 @@
    {
     "id": "ciento5i-306",
     "proyecto": "Ciento5i",
-    "nombre": "Ciento5i tipo A (precio 306)",
+    "nombre": "Ciento5i · Tipo A a precio 306",
     "chip": "Tipo A a precio 306",
     "area_construida": 29.18,
     "area_privada": 26.11,
@@ -344753,7 +344753,7 @@
    {
     "id": "ciento5i-304",
     "proyecto": "Ciento5i",
-    "nombre": "Ciento5i 304",
+    "nombre": "Ciento5i · 304",
     "chip": "304 (34 m²)",
     "area_construida": 34.42,
     "area_privada": 31.05,
@@ -344777,7 +344777,7 @@
    {
     "id": "albura-0407",
     "proyecto": "Albura Los Robles",
-    "nombre": "Albura 0407 (3F)",
+    "nombre": "Albura · 0407 (3F)",
     "chip": "0407 · 3F (38 m²)",
     "area_construida": 38.0,
     "area_privada": 33.0,
@@ -344801,7 +344801,7 @@
    {
     "id": "albura-1503",
     "proyecto": "Albura Los Robles",
-    "nombre": "Albura 1503 (4A)",
+    "nombre": "Albura · 1503 (4A)",
     "chip": "1503 · 4A (42 m²)",
     "area_construida": 42.0,
     "area_privada": 35.0,
@@ -345081,7 +345081,7 @@
    {
     "id": "siento34-b",
     "proyecto": "Siento34 Living",
-    "nombre": "Siento34 · 22,26 m²",
+    "nombre": "Siento34 Living · 22,26 m²",
     "chip": "22,26 m²",
     "area_construida": 22.26,
     "area_privada": 20.05,
@@ -345108,6 +345108,120 @@
    "ciento5i-501",
    "albura-0407"
   ],
-  "nota": "Arriendos: estimaciones de anuncios de oferta (oct-2026), no cierres; los de La Cité y Ciento5i están en el techo de sus zonas (con los comparables, cada rentabilidad baja ~0,5 puntos). La administración de Ciento5i ($263.000, dato de la asesora) es baja para las amenidades. Albura se entrega en obra gris y su precio puede bajar al tope VIS vigente al escriturar."
+  "nota": "Arriendos: estimaciones de anuncios de oferta (oct-2026), no cierres; los de La Cité y Ciento5i están en el techo de sus zonas (con los comparables, cada rentabilidad baja ~0,5 puntos). La administración de Ciento5i ($263.000, dato de la asesora) es baja para las amenidades. Albura se entrega en obra gris y su precio puede bajar al tope VIS vigente al escriturar.",
+  "detalles": {
+   "La Cité": {
+    "constructora": "La Cité Apartamentos",
+    "pisos": "12",
+    "aptos": "86",
+    "estrato": "5",
+    "fuente": "laciteapartamentos.com · Ciencuadras · Sec. Hábitat",
+    "renta_corta": "Permitida"
+   },
+   "Ciento5i": {
+    "constructora": "Forjar Inversiones",
+    "pisos": "10",
+    "aptos": "46",
+    "estrato": "6",
+    "fuente": "Ciencuadras",
+    "renta_corta": "Permitida"
+   },
+   "Albura Los Robles": {
+    "constructora": "Ingeurbe",
+    "pisos": "26–28 (4 torres)",
+    "aptos": null,
+    "estrato": "4",
+    "fuente": "proyectolosrobles.ingeurbe.com · Estrenar",
+    "renta_corta": "No permitida"
+   },
+   "Legacy 116": {
+    "constructora": "BUENVIVIR",
+    "pisos": "10",
+    "aptos": "270",
+    "estrato": "6",
+    "fuente": "Estrenar",
+    "renta_corta": "Permitida"
+   },
+   "Kasa Polo": {
+    "constructora": "Aranjuez (Grupo AF)",
+    "pisos": "8",
+    "aptos": "119",
+    "estrato": "4",
+    "fuente": "Sec. Hábitat · aranjuez.co · Mi Casa al Día",
+    "renta_corta": "Permitida"
+   },
+   "NQS 101": {
+    "constructora": "SASAS (por confirmar)",
+    "pisos": "9",
+    "aptos": "40",
+    "estrato": null,
+    "fuente": "nqs101.com",
+    "renta_corta": "No permitida"
+   },
+   "Novara 143": {
+    "constructora": "Delta Proyectos",
+    "pisos": "6",
+    "aptos": null,
+    "estrato": "4",
+    "fuente": "Fincaraíz · cotización",
+    "renta_corta": "No permitida"
+   },
+   "Arezzo 124": {
+    "constructora": "Epyca Ltda.",
+    "pisos": "8",
+    "aptos": "134",
+    "estrato": "5",
+    "fuente": "arezzo124.com · Ciencuadras",
+    "renta_corta": "Permitida"
+   },
+   "BE-122": {
+    "constructora": "Axxus",
+    "pisos": "11",
+    "aptos": "100",
+    "estrato": null,
+    "fuente": "be-122.axxus.co",
+    "renta_corta": "Permitida"
+   },
+   "Loto122": {
+    "constructora": "EMV Constructora",
+    "pisos": null,
+    "aptos": null,
+    "estrato": null,
+    "fuente": "emvconstructora.com",
+    "renta_corta": "Permitida"
+   },
+   "Altus 124": {
+    "constructora": "Villas de Santa Bárbara Construcciones",
+    "pisos": "10",
+    "aptos": null,
+    "estrato": "5",
+    "fuente": "Metrocuadrado · Zonario · apartaestudiosaltus124.com",
+    "renta_corta": "Permitida"
+   },
+   "Nidus 95": {
+    "constructora": "Coandes",
+    "pisos": null,
+    "aptos": "88–104",
+    "estrato": null,
+    "fuente": "coandes.com · informeinmobiliario · Renovacity",
+    "renta_corta": "Permitida"
+   },
+   "Area106": {
+    "constructora": null,
+    "pisos": null,
+    "aptos": null,
+    "estrato": "6",
+    "fuente": "cotización del usuario",
+    "renta_corta": "Permitida"
+   },
+   "Siento34 Living": {
+    "constructora": null,
+    "pisos": null,
+    "aptos": null,
+    "estrato": "5",
+    "fuente": "siento34.com · cotización del usuario",
+    "renta_corta": "No permitida"
+   }
+  }
  }
 }

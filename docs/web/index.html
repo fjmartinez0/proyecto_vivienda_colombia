@@ -336,6 +336,33 @@ table.rt-tab td.best{color:var(--rt-best);background:var(--rt-best-bg);font-weig
 .rt-dlg-img{height:calc(100% - 52px);overflow:auto;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px}
 .rt-dlg-img img{max-width:100%;max-height:100%;object-fit:contain}
 #rt-dlg.real .rt-dlg-img{display:block}#rt-dlg.real .rt-dlg-img img{max-width:none;max-height:none}
+/* v0.18.1: selector por columna + tabla resumen */
+.rt-rescard{padding:14px;margin-bottom:14px}.rt-rescard .rt-h3 .sub{font-size:12px;font-weight:400;margin-left:8px}
+table.rt-res{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+table.rt-res th{text-align:right;font-weight:600;font-size:11.5px;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+table.rt-res th:hover{color:var(--ink)}
+table.rt-res td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.rt-res .l{text-align:left}table.rt-res td.l{font-family:Inter}
+table.rt-res tr.en td{background:color-mix(in srgb,var(--accent) 8%,transparent)}table.rt-res tr.en td:first-child{font-weight:600}
+.rt-n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--panel);font:700 10.5px Inter;margin-right:7px;flex:none}
+.rt-n.vacio{background:transparent}
+.rt-est{font-family:Inter;font-size:11.5px}.rt-est.ok{color:var(--rt-best);font-weight:600}.rt-est.inc{color:var(--warn)}
+.rt-pick{display:flex;align-items:center;gap:0;margin-bottom:4px}
+.rt-dd{flex:1;min-width:0;font:600 14px Inter;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.rt-x{margin-left:6px;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:18px;cursor:pointer;flex:none}
+.rt-precio{font-size:13px;color:var(--muted);margin:0 0 8px 25px}.rt-precio span{font-family:Inter;font-size:11.5px}
+.rt-ley{align-items:center}.rt-add{margin-left:auto;font-weight:600}
+.rt-pan h3 .rt-n{margin-right:6px}
+
+table.rt-res tr.g th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;text-align:left;cursor:default;padding:6px 8px 2px;border-bottom:0}
+table.rt-res th.g1,table.rt-res td.g1{background:color-mix(in srgb,var(--st-new) 7%,transparent)}
+table.rt-res th.g2,table.rt-res td.g2{background:transparent}
+table.rt-res tr.g th.g1{color:var(--st-new)}table.rt-res tr.g th.g2{color:var(--muted)}
+table.rt-res td.g1.l{white-space:normal;min-width:120px;max-width:190px}
+table.rt-res tr.en td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.rt-sd{color:var(--muted);opacity:.6}
+.rt-fuentes{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.rt-rc{font:600 11.5px Inter;padding:2px 8px;border-radius:10px}.rt-rc.si{color:var(--rt-best);background:var(--rt-best-bg)}.rt-rc.no{color:var(--warn);background:var(--warn-soft)}
 </style>
 </head>
 <body>
@@ -1606,7 +1633,8 @@ function renderKPIs(){
    <div class="kpi"><b>${pct(median(pr))}</b><span>Sobreprecio real med.</span></div>
    <div class="kpi"><b>${hoy}</b><span>Detectados hoy</span></div>`;
 }
-/* ---------- Detalle Proyecto Nuevo (v0.18): rentabilidad por apartamento ----------
+/* ---------- Detalle Proyecto Nuevo (v0.18.1): rentabilidad por apartamento ----------
+   v0.18.1: desplegable por columna (hasta 4) + tabla resumen con datos del proyecto (RENT.detalles).
    Datos: config/rentabilidad.toml (+ planos en web/planos/) -> dashboard.json["rentabilidad"] (pipeline/rentabilidad.py).
    Cálculo: idéntico al handoff Borrador2 (sección 4); cifras de control en la sección 7. */
 let RENT = null;   // lo llena cargarDatos() con d.rentabilidad
@@ -1648,10 +1676,14 @@ const rtEsc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function rtInit(){
   if(RS.g) return;
   RS.g = {...RENT.supuestos};
-  let sel=null; try{ sel=JSON.parse(localStorage.getItem('rt-sel')||'null'); }catch(e){}
-  RS.sel = new Set((sel||RENT.seleccion_inicial).filter(id=>RENT.unidades.some(u=>u.id===id)));
+  let cols=null; try{ cols=JSON.parse(localStorage.getItem('rt-cols')||'null'); }catch(e){}
+  RS.cols = (cols||RENT.seleccion_inicial).filter(id=>RENT.unidades.some(u=>u.id===id)).slice(0,RT_MAXCOL);
+  if(!RS.cols.length) RS.cols=[RENT.unidades[0].id];
+  RS.sort = {k:null, dir:1};
   RENT.unidades.forEach(u=>RS.u[u.id]={precioIdx:0, arriendo:u.arriendo, administracion:u.administracion, seguro:u.seguro, acab:u.acab});
 }
+const RT_MAXCOL = 4;
+function rtGuardarCols(){ try{ localStorage.setItem('rt-cols',JSON.stringify(RS.cols)); }catch(e){} }
 function rtProy(id){ const i=RENT.proyectos.findIndex(p=>p.id===id); return {...RENT.proyectos[i], col:RT_COL[rtDark()?'dark':'light'][i%11]}; }
 function rtMarca(pid, s=12){ const p=rtProy(pid); return `<svg class="rt-mk" width="${s}" height="${s}" viewBox="0 0 12 12" fill="${p.col}">${RT_FORMAS[p.marca]||RT_FORMAS.circulo}</svg>`; }
 
@@ -1679,50 +1711,76 @@ function renderRent(){
   const el=$('#v-rent'); if(!el) return;
   if(!RENT){ el.innerHTML=`<div class="page rt"><h2>Detalle Proyecto Nuevo</h2><div class="empty">Sin cotizaciones cargadas. Agrega unidades en <code>config/rentabilidad.toml</code> y corre <code>vivienda exportar</code>.</div></div>`; return; }
   rtInit();
-  const g=RS.g, U=RENT.unidades, sel=U.filter(u=>RS.sel.has(u.id));
-  const C={}; sel.forEach(u=>C[u.id]=rtCalc(u,RS.u[u.id],g));
-  const okU=sel.filter(u=>C[u.id]);
-  // escala común de las cascadas: mín/máx de todas las elegidas, redondeado a decenas
+  const g=RS.g, U=RENT.unidades, porId=Object.fromEntries(U.map(u=>[u.id,u]));
+  const sel=RS.cols.map(id=>porId[id]);
+  const CA={}; U.forEach(u=>CA[u.id]=rtCalc(u,RS.u[u.id],g));       // cálculo de TODAS (para la tabla resumen)
+  const C=CA, okU=sel.filter(u=>C[u.id]);
   let lo=0, hi=10; okU.forEach(u=>{ const c=C[u.id]; lo=Math.min(lo,c.flujo,c.noi-c.hipoteca); hi=Math.max(hi,c.bruto); });
   const dom=[Math.floor(lo/10)*10, Math.ceil(hi/10)*10];
+  const precioDe=u=>u.precios[RS.u[u.id].precioIdx][1];
 
-  // chips agrupados por proyecto (orden de la lista de unidades)
-  const grupos=RENT.proyectos.map(p=>({p,us:U.filter(u=>u.proyecto===p.id)})).filter(x=>x.us.length);
-  const chips=grupos.map(({p,us})=>`<span class="rt-grp">${rtMarca(p.id)}<b>${rtEsc(p.nombre)}</b>${us.map(u=>{
-      const f=rtFaltan(u,RS.u[u.id]);
-      return `<button class="chip rt-chip${RS.sel.has(u.id)?' on':''}" data-u="${u.id}" title="${f.length?'Falta: '+f.join(', '):'Completa'}">${rtEsc(u.chip)}${f.length?'<i class="rt-inc" aria-label="incompleta"></i>':''}</button>`;}).join('')}</span>`).join('');
+  // ---- 1. tabla resumen: todos los apartamentos de la pestaña ----
+  const D=u=>(RENT.detalles||{})[u.proyecto]||{};
+  const sd=v=>v==null||v===''?'<span class="rt-sd" title="Sin dato publicado">—</span>':rtEsc(v);
+  const RES=[   // [encabezado, celda, valor para ordenar, tipo, grupo]
+    ['Proyecto · unidad', u=>u.nombre, u=>u.nombre, 'txt', 0],
+    ['Constructora', u=>sd(D(u).constructora), u=>D(u).constructora||'~', 'txt', 1],
+    ['Pisos', u=>sd(D(u).pisos), u=>parseFloat(D(u).pisos)||0, '', 1],
+    ['Aptos', u=>sd(D(u).aptos), u=>parseFloat(D(u).aptos)||0, '', 1],
+    ['Estrato', u=>sd(D(u).estrato), u=>parseFloat(D(u).estrato)||0, '', 1],
+    ['Renta corta', u=>{ const r=D(u).renta_corta; return r==null?sd(r):`<span class="rt-rc ${r==='Permitida'?'si':'no'}">${rtEsc(r)}</span>`; }, u=>D(u).renta_corta||'~', 'txt', 1],
+    ['Área constr.', u=>rtA(u.area_construida)+' m²', u=>u.area_construida, '', 2],
+    ['Precio', u=>rtM(precioDe(u)), u=>precioDe(u), '', 2],
+    ['$/m²', u=>rtM(precioDe(u)/u.area_construida,2), u=>precioDe(u)/u.area_construida, '', 2],
+    ['Cuota inicial', u=>Math.round(u.ci*100)+' %', u=>u.ci, '', 2],
+    ['Entrega', u=>rtEsc(u.entrega||'—'), u=>u.entrega||'', 'txt', 2],
+    ['Arriendo/mes', u=>rtM(RS.u[u.id].arriendo,2), u=>RS.u[u.id].arriendo??-1, '', 2],
+  ];
+  let filas=[...U];
+  if(RS.sort.k!=null){ const f=RES[RS.sort.k][2]; filas.sort((a,b)=>{ const x=f(a),y=f(b); return (x<y?-1:x>y?1:0)*RS.sort.dir; }); }
+  const resumen=`<table class="rt-res"><thead>
+      <tr class="g"><th></th><th colspan="5" class="g1">El proyecto</th><th colspan="6" class="g2">El apartamento cotizado</th></tr>
+      <tr>${RES.map(([l,,,t,gr],i)=>`<th data-sort="${i}" class="${t==='txt'?'l ':''}g${gr}">${l}${RS.sort.k===i?(RS.sort.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead>
+    <tbody>${filas.map(u=>{ const n=RS.cols.indexOf(u.id);
+      return `<tr class="${n>=0?'en':''}">${RES.map(([,fn,,t,gr],i)=>`<td class="${t==='txt'?'l':'mono'} g${gr}">${i===0?`${n>=0?`<b class="rt-n">${n+1}</b>`:'<b class="rt-n vacio"></b>'}${rtMarca(u.proyecto)}${rtEsc(fn(u))}`:fn(u)}</td>`).join('')}</tr>`;}).join('')}</tbody></table>
+    <p class="rt-fuentes">— = sin dato publicado. Datos del proyecto: <code>config/rentabilidad.toml</code> (fichas de Estrenar Vivienda, Ciencuadras, Fincaraíz, webs de cada proyecto y Secretaría del Hábitat, dic-2026). Renta corta (licencia tipo Airbnb) y estrato de Area106 y Siento34: dato del usuario.</p>`;
 
+  // ---- 2. columnas: una lista desplegable encima de cada una ----
+  // un renglón por apartamento cotizado (proyecto + apartamento); si ya está en otra columna, se desactiva
+  const opciones=(actual)=>U.map(u=>{ const otra=RS.cols.includes(u.id)&&u.id!==actual;
+      return `<option value="${u.id}"${u.id===actual?' selected':''}${otra?' disabled':''}>${rtEsc(u.nombre)}</option>`; }).join('');
   const fld=(uid,k,lab,step,val)=>`<label class="rt-f"><span>${lab}</span><input type="number" step="${step}" data-uid="${uid}" data-k="${k}" value="${val??''}" placeholder="falta"></label>`;
   const gfld=(k,lab,step)=>`<label class="rt-f"><span>${lab}</span><input type="number" step="${step}" data-g="${k}" value="${g[k]}"></label>`;
   const gsel=(k,lab,opts)=>`<label class="rt-f"><span>${lab}</span><select data-g="${k}">${opts.map(o=>`<option${o==g[k]?' selected':''} value="${o}">${rtN(o,o%1?1:0)}</option>`).join('')}</select></label>`;
   const val=(lab,v)=>`<div class="rt-v"><span>${lab}</span><b class="mono">${v}</b></div>`;
-
-  const panelesU=sel.map(u=>{ const s=RS.u[u.id], c=C[u.id], p=u.precios[s.precioIdx][1];
-    return `<div class="card rt-pan"><h3>${rtMarca(u.proyecto)}${rtEsc(u.nombre)}</h3>
+  const panelesU=sel.map((u,ix)=>{ const s=RS.u[u.id];
+    return `<div class="card rt-pan"><h3><b class="rt-n">${ix+1}</b>${rtMarca(u.proyecto)}${rtEsc(u.nombre)}</h3>
       ${u.precios.length>1?`<label class="rt-f"><span>Precio</span><select data-uid="${u.id}" data-k="precioIdx">${u.precios.map(([l,v],i)=>`<option value="${i}"${i===s.precioIdx?' selected':''}>${rtEsc(l)} · ${rtM(v)}</option>`).join('')}</select></label>`:''}
       ${fld(u.id,'arriendo','Arriendo todo incluido (mes)',0.05,s.arriendo)}
       ${fld(u.id,'administracion','Administración (mes)',0.01,s.administracion)}
       ${fld(u.id,'seguro','Seguro (año)',0.05,s.seguro)}
       ${(u.acab!==0)?fld(u.id,'acab','Acabados por tu cuenta',1,s.acab):''}
-      ${val('Precio',rtM(p))}${val('Cuota inicial / crédito',`${Math.round(u.ci*100)} % / ${Math.round((1-u.ci)*100)} %`)}
+      ${val('Precio',rtM(precioDe(u)))}${val('Cuota inicial / crédito',`${Math.round(u.ci*100)} % / ${Math.round((1-u.ci)*100)} %`)}
       ${u.cotizacion?val('Cotización',u.cotizacion):''}</div>`; }).join('');
   const comunes=`
     <div class="card rt-pan"><h3>Compra</h3>${gfld('esc','Gastos de escritura (% del precio)',0.1)}<p class="rt-h">Cuota inicial según la cotización de cada proyecto; el resto es crédito.</p></div>
     <div class="card rt-pan"><h3>Operación</h3>${gsel('vac','Meses vacíos al año',[0,0.5,1,1.5,2,3])}${gfld('com','Comisión inmobiliaria (% del canon)',1)}${gfld('man','Mantenimiento (% del arriendo)',0.5)}${gfld('ren','Impuesto de renta (% del ingreso neto)',1)}</div>
     <div class="card rt-pan"><h3>Predial</h3>${gfld('ava','Avalúo catastral (% del precio)',5)}
       <label class="rt-f"><span>Descuento pronto pago (10 %)</span><input type="checkbox" data-g="pp"${g.pp?' checked':''}></label>
-      ${sel.map(u=>val(rtEsc(u.nombre),rtM(rtPredial(u.precios[RS.u[u.id].precioIdx][1],g),2)+'/año')).join('')}
+      ${sel.map(u=>val(rtEsc(u.nombre),rtM(rtPredial(precioDe(u),g),2)+'/año')).join('')}
       <p class="rt-h">Tarifas residenciales de Bogotá ${RENT.tarifas_anio} (Res. SDH-000194 de 2025), por rango de avalúo.</p></div>
     <div class="card rt-pan"><h3>Crédito</h3>${gfld('rate','Tasa (% E.A.)',0.25)}${gsel('years','Plazo (años)',[15,20,25,30])}
-      ${sel.map(u=>val(`${rtEsc(u.nombre)} (${Math.round((1-u.ci)*100)} %)`,rtM(rtPmt((1-u.ci)*u.precios[RS.u[u.id].precioIdx][1],g.rate,g.years),2)+'/mes')).join('')}</div>`;
+      ${sel.map(u=>val(`${rtEsc(u.nombre)} (${Math.round((1-u.ci)*100)} %)`,rtM(rtPmt((1-u.ci)*precioDe(u),g.rate,g.years),2)+'/mes')).join('')}</div>`;
 
   const kpi=(l,v,neg)=>`<div class="rt-k"><span>${l}</span><b class="mono${neg?' neg':''}">${v}</b></div>`;
-  const cols=sel.map(u=>{ const s=RS.u[u.id], c=C[u.id], f=rtFaltan(u,s), p=u.precios[s.precioIdx][1];
+  const cols=sel.map((u,ix)=>{ const s=RS.u[u.id], c=C[u.id], f=rtFaltan(u,s), p=precioDe(u);
     const plano = u.plano
       ? `<div class="rt-plano" data-zoom="${u.id}"><img src="${rtEsc(u.plano)}" alt="Plano de ${rtEsc(u.nombre)}" loading="lazy">`
       : `<div class="rt-plano vacio"><div class="rt-sinplano">Falta el plano amoblado<small>vivienda plano ARCHIVO ${rtEsc(u.id)}</small></div>`;
     return `<div class="rt-col">
-      <h4>${rtMarca(u.proyecto)}${rtEsc(u.nombre)} <span class="mono">${rtM(p)}</span></h4>
+      <div class="rt-pick"><b class="rt-n">${ix+1}</b>${rtMarca(u.proyecto,14)}<select class="rt-dd" data-col="${ix}" aria-label="Apartamento de la columna ${ix+1}">${opciones(u.id)}</select>
+        ${sel.length>1?`<button class="rt-x" data-quitar="${ix}" title="Quitar esta columna" aria-label="Quitar columna ${ix+1}">×</button>`:''}</div>
+      <div class="rt-precio mono">${rtM(p)}${u.precios.length>1?` <span>${rtEsc(u.precios[s.precioIdx][0])}</span>`:''}</div>
       ${plano}<div class="rt-area"><b class="mono">${rtA(u.area_construida)}<small>m²</small></b><span>construida</span>${u.area_privada?`<em class="mono">${rtA(u.area_privada)} m² <span>privada</span></em>`:''}</div>
         ${u.plano?`<button class="rt-lupa" data-zoom="${u.id}" aria-label="Ampliar plano">⌕</button>`:''}</div>
       <p class="rt-dist">${rtEsc(u.distribucion||'')}${u.aviso?` <b>${rtEsc(u.aviso)}</b>`:''}</p>
@@ -1730,10 +1788,11 @@ function renderRent(){
           : `<div class="rt-kpis">${kpi('Precio por m²',rtM(p/u.area_construida,2))}${kpi('Cuota inicial',rtM(u.ci*p))}</div>
              <div class="rt-falta"><b>Sin cálculo de rentabilidad.</b> Falta: ${f.filter(x=>x!=='plano amoblado').join(', ')||'—'}.<br>Complétalo en el panel de la izquierda (temporal) o en <code>config/rentabilidad.toml</code>.</div>`}
     </div>`; }).join('');
+  const libre=U.find(u=>!RS.cols.includes(u.id));
+  const agregar = RS.cols.length<RT_MAXCOL && libre ? `<button class="chip rt-add" id="rt-add" title="Hasta ${RT_MAXCOL} columnas">+ Agregar columna</button>` : '';
 
-  // tabla lado a lado
-  const filas=[['Precio',u=>rtM(C[u.id]?.precio??u.precios[RS.u[u.id].precioIdx][1]),null],
-    ['Precio por m² construido',u=>{const p=u.precios[RS.u[u.id].precioIdx][1]/u.area_construida; return [rtM(p,2),p];},'min'],
+  const filasLado=[['Precio',u=>rtM(precioDe(u)),null],
+    ['Precio por m² construido',u=>{const v=precioDe(u)/u.area_construida; return [rtM(v,2),v];},'min'],
     ['Arriendo todo incluido (mes)',u=>rtM(RS.u[u.id].arriendo,2),null],
     ['Rentabilidad bruta',u=>C[u.id]?[rtP(C[u.id].rentBruta),C[u.id].rentBruta]:'—','max'],
     ['Ingreso neto operativo (año)',u=>rtM(C[u.id]?.noi),null],
@@ -1743,38 +1802,43 @@ function renderRent(){
     ['Capital propio',u=>rtM(C[u.id]?.capital),null],
     ['Sobre tu capital',u=>C[u.id]?[rtP(C[u.id].sobreCapital),C[u.id].sobreCapital]:'—','max',1],
     ['Entrega',u=>rtEsc(u.entrega||'—'),null]];
-  const tabla=`<table class="rt-tab"><thead><tr><th></th>${sel.map(u=>`<th>${rtMarca(u.proyecto)}${rtEsc(u.nombre)}</th>`).join('')}</tr></thead><tbody>${filas.map(([l,fn,crit,bold])=>{
+  const tabla=`<table class="rt-tab"><thead><tr><th></th>${sel.map((u,ix)=>`<th><b class="rt-n">${ix+1}</b>${rtMarca(u.proyecto)}${rtEsc(u.nombre)}</th>`).join('')}</tr></thead><tbody>${filasLado.map(([l,fn,crit,bold])=>{
       const cel=sel.map(fn), nums=cel.map(c=>Array.isArray(c)?c[1]:null), cand=nums.filter(v=>v!=null);
       const best= crit && cand.length>=2 ? (crit==='min'?Math.min(...cand):Math.max(...cand)) : null;
       return `<tr class="${bold?'b':''}"><td>${l}</td>${cel.map((c,i)=>`<td class="mono${best!=null&&nums[i]===best?' best':''}">${Array.isArray(c)?c[0]:c}</td>`).join('')}</tr>`;}).join('')}</tbody></table>`;
 
+  const nComp=U.filter(u=>C[u.id]).length;
   el.innerHTML=`<div class="page rt">
-    <div class="rt-head"><div><h2>Detalle Proyecto Nuevo</h2><p class="sub">Rentabilidad por apartamento: un año típico con el apartamento arrendado. Cifras en millones de pesos. Elige los apartamentos a comparar y ajusta los supuestos a la izquierda.</p></div>
+    <div class="rt-head"><div><h2>Detalle Proyecto Nuevo</h2><p class="sub">Rentabilidad por apartamento: un año típico con el apartamento arrendado. Cifras en millones de pesos.</p></div>
       <button class="chip" id="rt-reset">Restablecer supuestos</button></div>
-    <div class="card rt-sel"><span class="rt-lab">Comparar</span>${chips}<span class="rt-leyinc"><i class="rt-inc"></i> incompleta: falta plano, arriendo o administración</span></div>
-    ${sel.length?`<div class="rt-grid"><aside class="rt-izq">${panelesU}${comunes}</aside>
-      <div class="rt-der"><div class="card"><div class="rt-ley"><span><i style="background:var(--rt-in)"></i>Arriendo</span><span><i style="background:var(--rt-gasto)"></i>Gastos de operación</span><span><i style="background:var(--rt-sub)"></i>Ingreso neto operativo</span><span><i style="background:var(--rt-neg)"></i>Hipoteca y flujo negativo</span></div>
+    <div class="card rt-rescard"><h3 class="rt-h3">Todos los apartamentos <span class="sub">${U.length} cotizados · el número indica en qué columna se está comparando · clic en un encabezado para ordenar</span></h3>
+      <div class="scroll">${resumen}</div></div>
+    <div class="rt-grid"><aside class="rt-izq">${panelesU}${comunes}</aside>
+      <div class="rt-der"><div class="card"><div class="rt-ley"><span><i style="background:var(--rt-in)"></i>Arriendo</span><span><i style="background:var(--rt-gasto)"></i>Gastos de operación</span><span><i style="background:var(--rt-sub)"></i>Ingreso neto operativo</span><span><i style="background:var(--rt-neg)"></i>Hipoteca y flujo negativo</span>${agregar}</div>
         <div class="rt-cols">${cols}</div></div>
         <div class="card"><h3 class="rt-h3">Lado a lado</h3><p class="sub">En verde, el mejor valor de cada fila entre los apartamentos con cálculo.</p><div class="scroll">${tabla}</div></div>
         <p class="rt-nota">En la cascada, “Ingreso neto” es el ingreso neto operativo, antes de la hipoteca. Rentabilidad neta = ingreso neto operativo ÷ precio. Sobre tu capital = flujo neto anual ÷ (cuota inicial + gastos de escritura + acabados que pagues tú). La vacancia resta meses completos de arriendo; la administración se paga los 12 meses. La comisión se calcula sobre el canon sin administración. No incluye valorización ni el tiempo hasta la entrega. ${rtEsc(RENT.nota||'')}</p>
-      </div></div>`:`<div class="empty">Elige al menos un apartamento arriba.</div>`}
+      </div></div>
     <dialog id="rt-dlg"><div class="rt-dlg-top"><b id="rt-dlg-t"></b><span><button class="chip" id="rt-dlg-fit">Tamaño real</button><button class="chip" id="rt-dlg-x">Cerrar</button></span></div><div class="rt-dlg-img"><img id="rt-dlg-img" alt=""></div></dialog>
   </div>`;
 
   // eventos
-  el.querySelectorAll('.rt-chip').forEach(b=>b.onclick=()=>{ const id=b.dataset.u; RS.sel.has(id)?RS.sel.delete(id):RS.sel.add(id);
-    try{ localStorage.setItem('rt-sel',JSON.stringify([...RS.sel])); }catch(e){} renderRent(); });
+  el.querySelectorAll('.rt-dd').forEach(s=>s.onchange=()=>{ RS.cols[+s.dataset.col]=s.value; rtGuardarCols(); rtLater(); });
+  el.querySelectorAll('[data-quitar]').forEach(b=>b.onclick=()=>{ RS.cols.splice(+b.dataset.quitar,1); rtGuardarCols(); renderRent(); });
+  const add=$('#rt-add'); if(add) add.onclick=()=>{ RS.cols.push(U.find(u=>!RS.cols.includes(u.id)).id); rtGuardarCols(); renderRent(); };
+  el.querySelectorAll('.rt-res th[data-sort]').forEach(th=>th.onclick=()=>{ const k=+th.dataset.sort; RS.sort = RS.sort.k===k ? {k, dir:-RS.sort.dir} : {k, dir:1}; renderRent(); });
   el.querySelectorAll('[data-uid]').forEach(i=>i.onchange=()=>{ const s=RS.u[i.dataset.uid], k=i.dataset.k;
     s[k] = k==='precioIdx' ? +i.value : (i.value===''?null:+i.value); rtLater(); });
   el.querySelectorAll('[data-g]').forEach(i=>i.onchange=()=>{ RS.g[i.dataset.g] = i.type==='checkbox' ? i.checked : +i.value; rtLater(); });
   $('#rt-reset').onclick=()=>{ RS.g={...RENT.supuestos}; RENT.unidades.forEach(u=>RS.u[u.id]={precioIdx:0,arriendo:u.arriendo,administracion:u.administracion,seguro:u.seguro,acab:u.acab}); renderRent(); };
   const dlg=$('#rt-dlg');
-  el.querySelectorAll('[data-zoom]').forEach(z=>z.onclick=()=>{ const u=U.find(x=>x.id===z.dataset.zoom);
+  el.querySelectorAll('[data-zoom]').forEach(z=>z.onclick=()=>{ const u=porId[z.dataset.zoom];
     $('#rt-dlg-t').textContent=`${u.nombre} · ${rtA(u.area_construida)} m² construida`; $('#rt-dlg-img').src=u.plano; dlg.classList.remove('real'); $('#rt-dlg-fit').textContent='Tamaño real'; dlg.showModal(); });
   $('#rt-dlg-x').onclick=()=>dlg.close();
   $('#rt-dlg-fit').onclick=()=>{ const r=dlg.classList.toggle('real'); $('#rt-dlg-fit').textContent=r?'Ajustar a pantalla':'Tamaño real'; };
   dlg.onclick=e=>{ if(e.target===dlg || e.target.classList.contains('rt-dlg-img')) dlg.close(); };
 }
+
 function renderAll(withSup=true){
   renderKPIs(); renderFiltros(); renderMapa(); renderDetalle(); renderTabla(); renderUsados(); renderFeed(); renderEst(); renderNvr(); renderRent(); if(withSup) renderSup();
 }

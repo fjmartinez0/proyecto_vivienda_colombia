@@ -56,6 +56,32 @@ class TestRentabilidad(unittest.TestCase):
         self.assertEqual([p["marca"] for p in b["proyectos"]], ["circulo", "cuadrado"])
         self.assertEqual(b["seleccion_inicial"], ["x-1"])   # sin selección inicial: la primera
 
+    def test_detalles_del_proyecto(self):
+        b, _ = r.construir(r.cargar())
+        d = b["detalles"]
+        self.assertEqual(len(d), 14)
+        self.assertEqual(d["Ciento5i"]["constructora"], "Forjar Inversiones")
+        self.assertEqual((d["Kasa Polo"]["pisos"], d["Kasa Polo"]["aptos"]), ("8", "119"))
+        self.assertEqual(d["Novara 143"]["renta_corta"], "No permitida")
+        self.assertEqual(d["Loto122"]["renta_corta"], "Permitida")
+        self.assertIsNone(d["Area106"]["constructora"])                   # sin dato -> "—" en el visor
+        with self.assertRaisesRegex(ValueError, "permitida"):
+            r.construir({"unidad": [unidad()], "predial": PREDIAL, "proyecto": [{"nombre": "X", "renta_corta": "si"}]})
+
+    def test_renta_corta_al_radar(self):
+        from datetime import date
+        prys = {"P1": {"id": "P1", "nombre": "NQS 101", "enriquecimiento": {"renta_corta": {"valor": "permitida"}}},
+                "P2": {"id": "P2", "nombre": "CIENTO5I"},                   # Estrenar: mismo nombre, otra grafía
+                "P3": {"id": "P3", "nombre": "Otro"}}
+        datos = {"proyecto": [{"nombre": "NQS 101", "renta_corta": "prohibida"},
+                              {"nombre": "Ciento5i", "renta_corta": "permitida"}]}
+        cambios = r.aplicar_renta_corta(prys, datos, date(2026, 12, 5))
+        self.assertEqual(prys["P1"]["enriquecimiento"]["renta_corta"]["valor"], "prohibida")   # manda el usuario
+        self.assertEqual(prys["P2"]["enriquecimiento"]["renta_corta"]["valor"], "permitida")
+        self.assertNotIn("enriquecimiento", prys["P3"])
+        self.assertEqual(len(cambios), 2)
+        self.assertEqual(r.aplicar_renta_corta(prys, datos, date(2026, 12, 6)), [])          # idempotente
+
     def test_convertir_plano(self):
         try:
             from PIL import Image

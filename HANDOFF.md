@@ -1,4 +1,4 @@
-# HANDOFF — Proyecto Vivienda Colombia (v0.18.0, 05-dic-2026)
+# HANDOFF — Proyecto Vivienda Colombia (v0.18.1, 05-dic-2026)
 
 Documento para retomar el proyecto en una conversación nueva con Claude. Contiene el contexto, las
 decisiones tomadas (y por qué), el estado real, lo que falta y cómo trabajar con el usuario.
@@ -407,6 +407,20 @@ Solo `ubicar` y la lectura asistida de brochures consumen Claude (haiku); el res
   - Legacy 116: administración $12.000/m² × 23 m² privados = $276.000 (si es sobre construida, $307.000).
   - NQS 101: el plano muestra 2 baños en 35,67 m² "1 alcoba": confirmar.
   - Solara 93 se quitó de la matriz de seguimiento del usuario (sigue en el mapa como manual).
+- **v0.18.1 (05-dic): rediseño de Detalle Proyecto Nuevo** (mockup aprobado por el usuario):
+  - Se quitaron los chips "Comparar". Cada columna (máx. 4) tiene un desplegable encima: un renglón por
+    apartamento cotizado ("Proyecto · apto"), sin agrupar ni "incompleta"; el que ya está en otra columna sale
+    desactivado. Columnas en localStorage `rt-cols`; botón "+ columna" y ✕ por columna.
+  - Tabla resumen arriba con los 17 apartamentos: proyecto, constructora, pisos, aptos, estrato, renta corta |
+    área constr., precio, $/m², cuota inicial, entrega, arriendo/mes. Ordenable por encabezado. Sin dato = "—".
+  - Datos de proyecto: bloques `[[proyecto]]` en `config/rentabilidad.toml` (constructora, pisos, aptos, estrato,
+    renta_corta, fuente) -> `dashboard.json["rentabilidad"]["detalles"]`. Investigados en web (dic-2026);
+    renta corta = dato del usuario: permitida en La Cité, Ciento5i, Legacy 116, Kasa Polo, Arezzo 124, BE-122,
+    Loto122, Altus 124, Nidus 95, Area106; prohibida en Albura Los Robles, NQS 101, Novara 143, Siento34 Living.
+  - `rentabilidad.aplicar_renta_corta` (llamado en `_proyectos_al_dia`) copia ese dato al proyecto del radar con el
+    mismo nombre (manuales y Estrenar), y manda sobre el enriquecimiento -> el filtro de renta corta del mapa lo usa.
+  - Nombres de unidad normalizados a "Proyecto · apto". 125 pruebas OK; render claro/oscuro sin errores y las
+    cifras de control del borrador iguales.
 - **Instagram (pendiente, solo plan):** ver respuesta del 30-oct; camino legal = Graph API Business Discovery, no scraping.
 - Street 52: cotización apto 303 $365,5 M; entrega 2028-01 INFERIDA (cuota inicial termina ~dic-2027).
 - Estado de obra: Estrenar no lo publica; el tooltip muestra la fecha de entrega cuando no hay estado.

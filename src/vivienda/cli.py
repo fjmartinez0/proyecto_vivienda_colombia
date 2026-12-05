@@ -219,6 +219,11 @@ def _proyectos_al_dia(registros: dict[str, dict] | None = None) -> dict[str, dic
     manual.aplicar_a_proyectos(prys, manuales, date.today())
     for c in ajustes.aplicar(prys, ajustes.cargar(), date.today()):
         log.info("Ajuste: %s", c)
+    try:                                                    # v0.18.1: renta corta del usuario (rentabilidad.toml)
+        for c in rentabilidad.aplicar_renta_corta(prys, rentabilidad.cargar(), date.today()):
+            log.info("Renta corta: %s", c)
+    except ValueError as e:
+        log.warning("rentabilidad.toml: %s", e)
     proyectos.rezonificar(prys, cfgmod.cargar_zonas())
     proyectos.guardar(prys)
     return prys

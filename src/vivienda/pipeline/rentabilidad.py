@@ -23,6 +23,7 @@ LADO_MAX = 1200
 CALIDAD = 85
 MARCAS = ("circulo", "cuadrado", "rombo", "triangulo", "hexagono")
 _OBLIGATORIOS = ("id", "proyecto", "nombre", "area_construida", "precios", "cuota_inicial")
+RENTA_CORTA = {"permitida": "Permitida", "prohibida": "No permitida"}
 
 
 def cargar(path: Path = ARCHIVO) -> dict:
@@ -84,13 +85,46 @@ def construir(datos: dict, planos: Path = PLANOS) -> tuple[dict | None, list[str
     tarifas = [[None if float(lim) == 0 else float(lim), float(t)] for lim, t in pred.get("tarifas", [])]
     if not tarifas or tarifas[-1][0] is not None:
         raise ValueError("rentabilidad.toml: [predial] tarifas debe terminar en un tramo sin límite (límite 0)")
+    detalles = {}
+    for pr in datos.get("proyecto", []):
+        nombre = pr.get("nombre")
+        if not nombre:
+            raise ValueError("rentabilidad.toml: [[proyecto]] sin nombre")
+        rc = pr.get("renta_corta")
+        if rc is not None and rc not in RENTA_CORTA:
+            raise ValueError(f"rentabilidad.toml, proyecto {nombre}: renta_corta debe ser 'permitida' o 'prohibida'")
+        detalles[nombre] = {k: (None if pr.get(k) in (None, "") else str(pr[k]))
+                            for k in ("constructora", "pisos", "aptos", "estrato", "fuente")}
+        detalles[nombre]["renta_corta"] = RENTA_CORTA.get(rc)
+        if nombre not in proyectos:
+            avisos.append(f"proyecto '{nombre}' sin unidades en rentabilidad.toml")
     sel = [s for s in datos.get("seleccion_inicial", []) if s in vistos] or [salida[0]["id"]]
     return {
         "supuestos": datos.get("supuestos", {}),
         "tarifas_predial": tarifas, "tarifas_anio": pred.get("anio"),
         "proyectos": [{"id": p, "nombre": p, "marca": MARCAS[i % len(MARCAS)]} for i, p in enumerate(proyectos)],
-        "unidades": salida, "seleccion_inicial": sel, "nota": datos.get("nota", ""),
+        "unidades": salida, "seleccion_inicial": sel, "nota": datos.get("nota", ""), "detalles": detalles,
     }, avisos
+
+
+def aplicar_renta_corta(prys: dict[str, dict], datos: dict, hoy) -> list[str]:
+    """renta_corta de cada [[proyecto]] -> enriquecimiento del proyecto del radar con el mismo nombre (manda)."""
+    from vivienda.texto import normalizar
+    por_nombre: dict[str, list[dict]] = {}
+    for p in prys.values():
+        por_nombre.setdefault(normalizar(p.get("nombre")), []).append(p)
+    cambios = []
+    for pr in datos.get("proyecto", []):
+        rc = pr.get("renta_corta")
+        if rc not in RENTA_CORTA:
+            continue
+        for p in por_nombre.get(normalizar(pr.get("nombre")), []):
+            enr = p.setdefault("enriquecimiento", {})
+            if (enr.get("renta_corta") or {}).get("valor") != rc:
+                enr["renta_corta"] = {"valor": rc, "fuente": "file://rentabilidad.toml (dato del usuario)",
+                                      "verificado": hoy.isoformat()}
+                cambios.append(f"{p['id']} {p.get('nombre')}: renta corta {rc}")
+    return cambios
 
 
 def completas(bloque: dict) -> int:
