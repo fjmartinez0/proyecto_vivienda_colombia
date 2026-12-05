@@ -106,3 +106,29 @@ ciudad = "Bogotá"
 descripcion = "Al norte de Navarra, de la Autopista Norte hacia la Cra. 7 (Santa Bárbara Occidental y Central)"
 centro = [4.7004, -74.0448]
 radio_m = 1320
+
+# --- Zonas v4 (05-dic-2026), dibujadas por el usuario. Nombres provisionales (deducidos de la ubicación). ---
+
+[[zona]]
+id = "usa"
+nombre = "Usaquén – Santa Bárbara Oriental"
+ciudad = "Bogotá"
+descripcion = "Cl. 116–124 a lado y lado de la Cra. 7 (Usaquén, Santa Bárbara Oriental). Nombre provisional."
+centro = [4.6986, -74.0328]
+radio_m = 620
+
+[[zona]]
+id = "pra"
+nombre = "Prado Veraniego – Spring"
+ciudad = "Bogotá"
+descripcion = "Cl. 127–147 al occidente de la Autopista Norte (Prado Veraniego, Spring). Nombre provisional."
+centro = [4.7157, -74.0573]
+radio_m = 1090
+
+[[zona]]
+id = "ced"
+nombre = "Cedritos – Los Cedros – Contador"
+ciudad = "Bogotá"
+descripcion = "Cl. 127–155 entre la Autopista Norte y la Cra. 7/9 (Cedritos, Los Cedros, Contador, La Calleja). Nombre provisional."
+centro = [4.7232, -74.0399]
+radio_m = 2320

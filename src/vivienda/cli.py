@@ -13,6 +13,7 @@
     vivienda zonas                        # OPCIONAL, de noche: polígonos de zona por esquinas (OSM)
     vivienda diario                       # rutina: nuevos, geocodificar, usados, exportar, publicar, alertas
     vivienda publicar                     # docs/ (dashboard sin texto de anuncios) + git commit/push
+    vivienda plano ARCHIVO ID             # plano amoblado -> web/planos/ID.jpg (Detalle Proyecto Nuevo)
     vivienda programar [--hora 06:30]     # deja `diario` en launchd (macOS); --quitar la desinstala
     vivienda estado                       # qué proyectos están ubicados / pendientes
     vivienda exportar                     # regenera data/processed/dashboard.json
@@ -22,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import subprocess
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -33,7 +35,7 @@ from vivienda.checks import Bitacora
 from vivienda.models import Tipologia
 from vivienda.pipeline import aplicar as merger
 from vivienda.pipeline import brochures as brpipe
-from vivienda.pipeline import exportar, filtros, geocodificar, historial, proyectos, valorizacion
+from vivienda.pipeline import exportar, filtros, geocodificar, historial, proyectos, rentabilidad, valorizacion
 from vivienda.pipeline import usados as usados_mod
 from vivienda.pipeline import zonas as zonas_mod
 from vivienda.sources import estrenar
@@ -180,6 +182,14 @@ def _exportar(prys=None, registros=None) -> None:
         datos["nuevo_vs_reventa"] = valorizacion.construir(datos, date.today())
     except (ValueError, KeyError, TypeError, ZeroDivisionError) as e:   # un error aquí no tumba el dashboard
         log.warning("Nuevo vs Reventa: %s", e)
+    try:
+        bloque, avisos = rentabilidad.construir(rentabilidad.cargar())
+        if bloque:
+            datos["rentabilidad"] = bloque
+            print(f"Detalle Proyecto Nuevo: {len(bloque['unidades'])} unidades, {rentabilidad.completas(bloque)} completas"
+                  + (f" · {len(avisos)} sin plano" if avisos else ""))
+    except ValueError as e:                     # un error en rentabilidad.toml no tumba el dashboard
+        print(f"⚠ Detalle Proyecto Nuevo: {e}")
     exportar.guardar(datos)
     print(f"Dashboard: {len(datos['proyectos'])} proyectos en el mapa, {len(datos['sin_ubicar'])} sin ubicar, "
           f"{len(datos['fuera_de_zonas'])} fuera de zonas, {len(datos['usados'])} usados vigentes "
@@ -675,6 +685,22 @@ def cmd_diario(args) -> None:
                   f"({(datetime.now() - inicio).seconds // 60} min) -> {log_path.relative_to(cfgmod.ROOT)}")
 
 
+def cmd_plano(args) -> None:
+    """Plano amoblado de una unidad de config/rentabilidad.toml -> web/planos/<id>.jpg (formato estándar)."""
+    origen = Path(args.archivo).expanduser()
+    if not origen.exists():
+        sys.exit(f"No existe: {origen}")
+    ids = {u.get("id") for u in rentabilidad.cargar().get("unidad", [])}
+    if args.id not in ids:
+        print(f"⚠ '{args.id}' no está en config/rentabilidad.toml (se guarda igual; agrégale su [[unidad]])")
+    try:
+        destino = rentabilidad.convertir_plano(origen, args.id)
+    except (RuntimeError, OSError, subprocess.CalledProcessError) as e:
+        sys.exit(f"No se pudo convertir: {e}")
+    print(f"Plano listo: {destino.relative_to(cfgmod.ROOT)} ({destino.stat().st_size // 1024} KB). "
+          f"Luego: vivienda exportar && vivienda publicar")
+
+
 def cmd_publicar(args) -> None:
     """Regenera docs/ (dashboard saneado) y hace commit + push si hubo cambios."""
     from vivienda.pipeline import diario
@@ -828,6 +854,10 @@ def main(argv: list[str] | None = None) -> None:
     di.set_defaults(func=cmd_diario)
 
     sub.add_parser("publicar", help="docs/ saneado + git commit/push").set_defaults(func=cmd_publicar)
+    pl = sub.add_parser("plano", help="plano amoblado (PNG/JPG) -> web/planos/<id>.jpg para Detalle Proyecto Nuevo")
+    pl.add_argument("archivo", help="imagen del plano (PNG o JPG)")
+    pl.add_argument("id", help="id de la unidad en config/rentabilidad.toml")
+    pl.set_defaults(func=cmd_plano)
 
     pr = sub.add_parser("programar", help="instalar la corrida diaria en launchd (macOS)")
     pr.add_argument("--hora", help='HH:MM; por defecto [diario] hora de config.toml')

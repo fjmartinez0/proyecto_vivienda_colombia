@@ -1084,6 +1084,163 @@
      ]
     ]
    }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "usa",
+    "nombre": "Usaquén – Santa Bárbara Oriental",
+    "descripcion": "Cl. 116–124 a lado y lado de la Cra. 7 (Usaquén, Santa Bárbara Oriental). Nombre provisional."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.034205,
+       4.700363
+      ],
+      [
+       -74.037036,
+       4.695088
+      ],
+      [
+       -74.033428,
+       4.693834
+      ],
+      [
+       -74.031077,
+       4.697815
+      ],
+      [
+       -74.029319,
+       4.699125
+      ],
+      [
+       -74.028709,
+       4.701818
+      ],
+      [
+       -74.032909,
+       4.703258
+      ],
+      [
+       -74.034205,
+       4.700363
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pra",
+    "nombre": "Prado Veraniego – Spring",
+    "descripcion": "Cl. 127–147 al occidente de la Autopista Norte (Prado Veraniego, Spring). Nombre provisional."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.057056,
+       4.725489
+      ],
+      [
+       -74.061377,
+       4.718146
+      ],
+      [
+       -74.064425,
+       4.709495
+      ],
+      [
+       -74.062187,
+       4.70861
+      ],
+      [
+       -74.059564,
+       4.708072
+      ],
+      [
+       -74.054317,
+       4.706957
+      ],
+      [
+       -74.051385,
+       4.723413
+      ],
+      [
+       -74.057056,
+       4.725489
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ced",
+    "nombre": "Cedritos – Los Cedros – Contador",
+    "descripcion": "Cl. 127–155 entre la Autopista Norte y la Cra. 7/9 (Cedritos, Los Cedros, Contador, La Calleja). Nombre provisional."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.048318,
+       4.737375
+      ],
+      [
+       -74.051146,
+       4.719297
+      ],
+      [
+       -74.053238,
+       4.707008
+      ],
+      [
+       -74.048757,
+       4.705652
+      ],
+      [
+       -74.047116,
+       4.717895
+      ],
+      [
+       -74.040662,
+       4.715652
+      ],
+      [
+       -74.029349,
+       4.711862
+      ],
+      [
+       -74.027448,
+       4.719929
+      ],
+      [
+       -74.024863,
+       4.727704
+      ],
+      [
+       -74.037297,
+       4.733682
+      ],
+      [
+       -74.043442,
+       4.736452
+      ],
+      [
+       -74.048318,
+       4.737375
+      ]
+     ]
+    ]
+   }
   }
  ]
 }

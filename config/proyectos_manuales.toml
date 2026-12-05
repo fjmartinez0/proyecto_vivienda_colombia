@@ -443,20 +443,22 @@ id = "loto-122"
 nombre = "Loto122"
 constructora = "EMV Constructora"
 ciudad = "Bogotá"
-sector = "Santa Bárbara"
-zonas = ["sba"]
+sector = "Usaquén"
+zonas = ["usa"]                        # v4: Cl. 122 con Cra. 7A cae en Usaquén – Santa Bárbara Oriental
 direccion = "Calle 122 # 7A-29"
 direccion_origen = "manual"
 fuente = "https://emvconstructora.com/loto122/"
 seguimiento = true
-entrega = "2027-06"                 # "primer semestre de 2027"
-notas = "Apartaestudios de 21,93 m² con balcón, parqueaderos comunales. Precio 150 SMMLV."
+entrega = "2028-10"                 # cotización 23-nov-2026: escrituración prevista último trimestre de 2028 (antes decía 1S-2027)
+cotizado = "2026-11-23"
+contacto = "Julián Londoño (sala de ventas)"
+notas = "Apartaestudios con balcón, parqueaderos comunales. VIS: precio = 150 SMMLV a la escrituración, tope $297,8 M (la cotización liquida con SMMLV 2026: $245 M). Cuota inicial 35 % ($85,75 M) en 22 cuotas de ~$3,76 M; crédito 65 %."
 
   [[proyecto.tipologia]]
-  nombre = "21,93 m²"
+  nombre = "Apto 407 Sidney 20,21 m² (cotizado)"
   habs = 1
   banos = 1
-  area = 21.93
+  area = 20.21
   precio = 245_000_000
 
 [[proyecto]]
@@ -487,20 +489,22 @@ notas = "Monoespacios; la descripción también menciona 25, 34 y 39,6 m² (no c
 id = "altus-124"
 nombre = "Altus 124"
 ciudad = "Bogotá"
-sector = "Santa Bárbara"
-zonas = ["sba"]
-direccion = "Carrera 7A # 124-76"   # dirección de contacto; el lote no está publicado
-direccion_origen = "agregador"
+sector = "Usaquén"
+zonas = ["usa"]                        # v4: la Cra. 7A con Cl. 124 cae en Usaquén – Santa Bárbara Oriental
+direccion = "Carrera 7A # 124-26"   # cotización 21-nov-2026 (antes 124-76, dirección de contacto)
+direccion_origen = "manual"
 fuente = "https://apartaestudiosaltus124.com/"
 seguimiento = true
 acabados = "obra gris"
-notas = "VIS (150 SMMLV), entrega en obra gris, 10 niveles. Cuota inicial 30 %."
+entrega = "2027-12"                  # INFERIDA: precio congelado hasta dic-2027; cuota inicial termina nov-2027
+cotizado = "2026-11-21"
+notas = "VIS (150 SMMLV), entrega en obra gris, 10 niveles. Precio congelado hasta dic-2027; si se escritura en ene-2028 sube a 150 SMMLV. Cuota inicial 30 % en 12 cuotas de $6,16 M."
 
   [[proyecto.tipologia]]
-  nombre = "Desde 18 m²"
+  nombre = "Apto 206 18,3 m² (cotizado)"
   habs = 1
   banos = 1
-  area = 18.0
+  area = 18.3
   precio = 249_900_000
 
 # --- Shortlist Estrenar (escaneo 30-oct, agregados 01-nov-2026). Fuera de zonas salvo Kobe 50 (teu).
@@ -623,3 +627,316 @@ notas = "Casi entregado (menor riesgo de obra), caro por m² (14,2 M). Precios d
   banos = 1
   area = 36.76
   precio = 522_000_000
+
+# --- Lote del 05-dic-2026 (pedido del usuario). Datos de portales y webs de constructoras; sin pin verificado
+# salvo Legacy 116 (Waze de la ficha de Estrenar). Direcciones como cruce para que `geocodificar` las ubique;
+# varias son la SALA DE VENTAS porque el lote no está publicado (precision baja hasta confirmar).
+# Area106: no se encontró en ningún portal ni web (pendiente: enlace o dirección del usuario).
+
+[[proyecto]]
+id = "kasa-polo"
+nombre = "Kasa Polo"
+constructora = "Aranjuez (Grupo AF)"
+ciudad = "Bogotá"
+sector = "Polo Club (frente al Virrey)"
+direccion = "Carrera 20 con Calle 87"          # Av. Cra. 20 # 87-29 (radicación Secretaría del Hábitat)
+direccion_origen = "manual"
+fuente = "https://inmobiliariotu360.bancolombia.com/proyecto-de-vivienda-kasa-el-polo-virrey/p"
+seguimiento = true
+estado_obra = "en construcción"
+entrega = "2027-12"                            # "segundo semestre de 2027"
+cotizado = "2026-11-18"
+notas = "Apartaestudios doble altura, ~50 % vendido. Cotización 18-nov-2026: sin parqueadero ni depósito; cuota inicial 30 % ($142,8 M) en 10 cuotas de $13,8 M (dic-26 a sep-27). Portales con otros precios (Bancolombia desde $363,4 M por 25,9 m²; Mi Casa al Día K2B 27,8 m² $511 M): manda la cotización."
+
+  [[proyecto.tipologia]]
+  nombre = "Unidad 217 K2B 32,28 m² (cotizado)"
+  habs = 1
+  banos = 1
+  area = 32.28
+  area_privada = 28.38
+  precio = 476_094_503
+
+[[proyecto]]
+id = "legacy-116"
+nombre = "Legacy 116"
+constructora = "BUENVIVIR"
+ciudad = "Bogotá"
+sector = "Santa Bárbara Occidental"
+zonas = ["sba"]
+direccion = "Calle 116 # 15B-80"
+direccion_origen = "agregador"
+fuente = "https://www.estrenarvivienda.com/legacy-116/52618"
+seguimiento = true
+lat = 4.697256                                 # Waze/Maps de la ficha de Estrenar
+lng = -74.044772
+estrato = 6
+ascensor = true                                # 10 pisos, 2 ascensores
+renta_corta = "permitida"                      # según el portal (sujeto al reglamento de PH)
+estado_obra = "sobre planos"
+entrega = "2029-09"                            # 3T-2029
+cotizado = "2026-11-21"
+contacto = "Camilo Díaz 320 215 8545"
+notas = "Misma constructora de Heritage 97 y Signature Virrey. 270 unidades, 1 torre. El pin cae a ~1 m del borde de Santa Bárbara. Cotización 21-nov-2026 (precio fijo): apto 509 interior-medianero; cuota inicial 30 % ($100,7 M) en 34 cuotas de $2,8 M hasta sep-2029; crédito 70 %. Estrenar lo lista a $329 M."
+
+  [[proyecto.tipologia]]
+  nombre = "Tipo C apto 509 25,61 m² (cotizado)"
+  habs = 1
+  banos = 1
+  area = 25.61
+  area_privada = 23.0
+  precio = 335_720_000
+
+  [[proyecto.tipologia]]
+  nombre = "28,31 m²"
+  habs = 1
+  banos = 1
+  area = 28.31
+  precio = 397_610_000
+
+  [[proyecto.tipologia]]
+  nombre = "2 alcobas 60,06 m²"
+  habs = 2
+  banos = 2
+  area = 60.06
+  precio = 828_940_000
+
+[[proyecto]]
+id = "nqs-101"
+nombre = "NQS 101"
+ciudad = "Bogotá"
+sector = "Chicó (Av. Cra. 9 con Cl. 101)"
+direccion = "Carrera 9 con Calle 101"
+direccion_origen = "agregador"
+fuente = "https://www.nqs101.com/"
+seguimiento = true
+precision = "baja"
+estado_obra = "sobre planos"
+entrega = "2028-06"                            # INFERIDA: la cuota inicial termina ~jun-2028 (19 cuotas desde dic-2026)
+cotizado = "2026-11-22"
+contacto = "Andrea Cifuentes S. 300 244 3502"
+notas = "40 apartamentos (apartaestudios y 1–3 alcobas), 9 pisos, desde ~26 m². Cotización 22-nov-2026: apto 301 + garaje 24 ($42 M) = $487,9 M; cuota inicial 40 % ($195,2 M) en 19 cuotas de $9,7 M. Precio absoluto (no cambia si el área final difiere). Política de renta corta sin definir (la web lo pregunta)."
+
+  [[proyecto.tipologia]]
+  nombre = "Tipo 3 apto 301 35,67 m² (cotizado)"
+  habs = 1
+  banos = 1
+  area = 35.67
+  area_privada = 32.8
+  precio = 445_900_000
+
+[[proyecto]]
+id = "siento34"
+nombre = "Siento34 Living"
+ciudad = "Bogotá"
+sector = "Cedritos"
+zonas = ["ced"]
+direccion = "Carrera 13 con Calle 134"         # Cra. 13 # 134-10 (la web también dice 134-22)
+direccion_origen = "agregador"
+fuente = "https://www.siento34.com/"
+seguimiento = true
+estrato = 5
+acabados = "full"
+entrega = "2028-12"                            # SUPUESTO del usuario (cuota inicial a 24 meses)
+cotizado = "2026-12-05"
+notas = "Sin constructora publicada. Cotización (05-dic-2026, dato del usuario): 22,26 m² $260 M con acabados, cuota inicial a 24 meses. El Tipo A (36,51 m²) sigue sin precio."
+
+  [[proyecto.tipologia]]
+  nombre = "22,26 m² (cotizado)"
+  habs = 1
+  banos = 1
+  area = 22.26
+  area_privada = 20.05
+  precio = 260_000_000
+
+  [[proyecto.tipologia]]
+  nombre = "Tipo A 36,51 m²"
+  habs = 1
+  banos = 1
+  area = 36.51
+  area_privada = 32.62
+
+[[proyecto]]
+id = "novara-143"
+nombre = "Novara 143"
+constructora = "Delta Proyectos"
+ciudad = "Bogotá"
+sector = "Los Cedros"
+zonas = ["ced"]
+direccion = "Calle 143 con Carrera 16A"        # sala de ventas Cl. 143 # 16A-07; el lote no está publicado
+direccion_origen = "agregador"
+fuente = "https://www.fincaraiz.com.co/novara-143-apartamento-en-venta-en-los-cedros-bogota/194067142"
+seguimiento = true
+precision = "baja"
+estrato = 4
+estado_obra = "sobre planos"
+entrega = "2028-12"                            # "segundo semestre 2028"
+cotizado = "2026-11-19"
+contacto = "Adriana Cardona 318 516 6428"
+notas = "6 pisos, loft a 3 alcobas. Cotización 19-nov-2026: apto 506 interior + parqueadero descubierto ($30 M) + depósito = $513,4 M; cuota inicial 40 % en 25 cuotas de $8,0 M hasta nov-2028; saldo 60 % dic-2028. Resto de precios: Fincaraíz."
+
+  [[proyecto.tipologia]]
+  nombre = "Apto 506 41,28 m² (cotizado)"
+  habs = 1
+  banos = 1
+  area = 41.28
+  area_privada = 39.21
+  precio = 483_404_796
+
+  [[proyecto.tipologia]]
+  nombre = "31,19 m²"
+  habs = 1
+  banos = 1
+  area = 31.19
+  precio = 352_199_120
+
+  [[proyecto.tipologia]]
+  nombre = "36,88 m²"
+  habs = 1
+  banos = 1
+  area = 36.88
+  precio = 404_149_480
+
+  [[proyecto.tipologia]]
+  nombre = "3 alcobas 84 m²"
+  habs = 3
+  banos = 2
+  area = 84.0
+  precio = 950_470_166
+
+[[proyecto]]
+id = "arezzo-124"
+nombre = "Arezzo 124"
+constructora = "Epyca Ltda."
+ciudad = "Bogotá"
+sector = "Usaquén"
+zonas = ["usa"]
+direccion = "Carrera 7 Bis con Calle 124"      # sala de ventas Cra. 7 Bis # 124-19
+direccion_origen = "agregador"
+fuente = "https://www.ciencuadras.com/proyecto-de-vivienda/epyca-ltda-arezzo-124-bogota-2736"
+seguimiento = true
+estrato = 5
+estado_obra = "sobre planos"
+entrega = "2028-10"                            # Ciencuadras 24/10/2028; web: 3T-2028
+cotizado = "2026-12-05"                        # la cotización no trae fecha impresa: fecha en que llegó
+notas = "NO VIS, 8 niveles, 134 apartaestudios 19–31 m². Cotización apto 216: cuota inicial 30 % ($96,3 M, separación $10 M + 24 cuotas de $3,6 M), saldo 70 % contra escritura. La de 23,7 m² figura VENDIDA en la web; 19,25 y 31,4 m² son precios de Ciencuadras sin confirmar."
+
+  [[proyecto.tipologia]]
+  nombre = "19,25 m²"
+  habs = 1
+  banos = 1
+  area = 19.25
+  precio = 250_250_000
+
+  [[proyecto.tipologia]]
+  nombre = "Apto 216 25,15 m² (cotizado)"
+  habs = 1
+  banos = 1
+  area = 25.15
+  precio = 321_000_000
+
+  [[proyecto.tipologia]]
+  nombre = "31,4 m²"
+  habs = 1
+  banos = 1
+  area = 31.4
+  precio = 423_900_000
+
+[[proyecto]]
+id = "nidus-95"
+nombre = "Nidus 95"
+constructora = "Coandes"
+ciudad = "Bogotá"
+sector = "Chicó Norte"
+direccion = "Calle 95 con Carrera 11A"         # Cl. 95 # 11A-63/65
+direccion_origen = "agregador"
+fuente = "https://www.coandes.com/nidus-95/"
+seguimiento = true
+renta_corta = "permitida"                      # "con aprobación para este modelo" (coliving / rentas cortas)
+estado_obra = "sobre planos"
+entrega = "2028-11"
+cotizado = "2026-11-18"
+notas = "88–104 apartaestudios loft / doble altura, a 2 cuadras del Parque de la 93. Cotización 18-nov-2026: APT-601 Tipo C sin dotación (con dotación +$12 M); cuota inicial 30 % en 24 pagos de $6,8 M hasta oct-2028; crédito 70 % nov-2028. Fincaraíz decía desde $384,3 M por 22,07 m² (era el área PRIVADA de esta unidad)."
+
+  [[proyecto.tipologia]]
+  nombre = "APT-601 Tipo C 24,75 m² (cotizado)"
+  habs = 1
+  banos = 1
+  area = 24.75
+  area_privada = 22.07
+  precio = 539_108_376
+
+  [[proyecto.tipologia]]
+  nombre = "27 m²"
+  habs = 1
+  banos = 1
+  area = 27.0
+  precio = 501_946_700
+
+[[proyecto]]
+id = "solara-93"
+nombre = "Solara 93"
+constructora = "Campos Saab"
+ciudad = "Bogotá"
+sector = "El Chicó"
+direccion = "Calle 93B con Carrera 15"
+direccion_origen = "agregador"
+fuente = "https://campossaab.com/proyectos/solara-93/"
+seguimiento = true
+estado_obra = "sobre planos"
+notas = "10 pisos, 147 apartasuites desde 20 m² (vivir, temporadas o renta). Estrenar: desde $395,1 M; el área de esa unidad no está confirmada (se asume la menor)."
+
+  [[proyecto.tipologia]]
+  nombre = "Desde ~20,8 m²"
+  habs = 1
+  banos = 1
+  area = 20.8
+  precio = 395_113_550
+
+[[proyecto]]
+id = "be-122"
+nombre = "BE-122"
+constructora = "Axxus"
+ciudad = "Bogotá"
+sector = "Usaquén / Santa Bárbara"
+zonas = ["usa"]
+direccion = "Carrera 7C # 122-15"
+direccion_origen = "manual"
+fuente = "https://be-122.axxus.co/"
+seguimiento = true
+ascensor = true                                # 11 pisos
+acabados = "obra gris"
+estado_obra = "en construcción"
+entrega = "2028-02"
+cotizado = "2026-11-05"
+contacto = "Jefe sala de ventas 301 633 3333"
+notas = "VIS: $330 M o 175 SMMLV del año de escrituración, el menor (la cotización dice 175 SMMLV del año de escrituración, 2027). 11 pisos, 100 unidades de 1 alcoba (36–42 m²). Cuota inicial 45 % ($148,5 M) en 14 cuotas hasta dic-2027. Admin. aprox. $250.000."
+
+  [[proyecto.tipologia]]
+  nombre = "1 alcoba 37 m² (cotizado)"
+  habs = 1
+  banos = 1
+  area = 37.0
+  area_privada = 35.32
+  precio = 330_000_000
+
+[[proyecto]]
+id = "area106"
+nombre = "Area106"
+ciudad = "Bogotá"
+sector = "Santa Paula / Chicó Norte"
+direccion = "Calle 106 # 14B-11"               # dato del usuario (05-dic-2026)
+direccion_origen = "manual"
+fuente = "cotización del usuario (05-dic-2026)"
+seguimiento = true
+estrato = 6
+entrega = "2028-12"                            # INFERIDA: la cuota inicial termina dic-2028
+cotizado = "2026-12-05"
+notas = "No aparece en portales. Cotización: 25 m² $336 M; cuota inicial 30 % (separación 2 % + 28 % en cuotas hasta dic-2028). Administración $500.000/mes (~$20.000/m²: muy alta)."
+
+  [[proyecto.tipologia]]
+  nombre = "25 m² (cotizado)"
+  habs = 1
+  banos = 1
+  area = 25.0
+  precio = 336_000_000
+

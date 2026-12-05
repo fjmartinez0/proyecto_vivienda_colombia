@@ -1,0 +1,321 @@
+# Pestaña "Detalle Proyecto Nuevo": rentabilidad por apartamento (v0.18, handoff Borrador2).
+#
+# Dos piezas por apartamento:
+#   1. un bloque [[unidad]] con los datos de la cotización (este archivo)
+#   2. su plano amoblado, siempre en el mismo estilo, en web/planos/<id>.jpg
+#      (`vivienda plano <archivo PNG o JPG> <id>` lo deja en el formato: JPG, 1200 px de lado mayor, fondo blanco)
+# Luego: vivienda exportar && vivienda publicar.
+#
+# Montos en MILLONES de pesos (3.2 = $3.200.000). Áreas en m².
+# Campos de [[unidad]]:
+#   id               único, sin espacios (también es el nombre del plano por defecto)
+#   proyecto         nombre del proyecto (agrupa las unidades; mismo nombre que en el radar)
+#   nombre, chip     título de la columna y texto corto del botón
+#   area_construida, area_privada (opcional)
+#   precios          [["etiqueta", valor], ...]; el primero es el de por defecto (si hay más, sale un selector)
+#   cuota_inicial    fracción (0.30 = 30 %); el crédito es el resto
+#   arriendo         todo incluido, al mes. Estimarlo con >= 5 anuncios de la zona, tamaño similar, sin amoblar
+#   administracion   al mes (de la cotización o una cuenta de cobro)
+#   seguro           al año
+#   acabados         lo que pagas tú (0 si vienen incluidos; en obra gris, el costo estimado)
+#   Si falta arriendo, administración o acabados (obra gris), la unidad sale "incompleta": sin cálculo.
+#   opcionales: plano (archivo en web/planos/; por defecto <id>.jpg), entrega, cotizacion (AAAA-MM-DD),
+#               distribucion (una línea), aviso (texto en ámbar)
+
+seleccion_inicial = ["la-cite-1201", "ciento5i-501", "albura-0407"]
+nota = "Arriendos: estimaciones de anuncios de oferta (oct-2026), no cierres; los de La Cité y Ciento5i están en el techo de sus zonas (con los comparables, cada rentabilidad baja ~0,5 puntos). La administración de Ciento5i ($263.000, dato de la asesora) es baja para las amenidades. Albura se entrega en obra gris y su precio puede bajar al tope VIS vigente al escriturar."
+
+[supuestos]
+esc = 2.5          # gastos de escritura (% del precio)
+vac = 1            # meses vacíos al año
+com = 8            # comisión inmobiliaria (% del canon sin administración)
+man = 5            # mantenimiento (% del arriendo bruto)
+ren = 0            # impuesto de renta (% del ingreso neto)
+ava = 70           # avalúo catastral (% del precio), para el predial
+pp = false         # 10 % de descuento por pronto pago del predial
+rate = 11          # tasa del crédito (% E.A.)
+years = 20         # plazo del crédito (años)
+
+[predial]
+# Bogotá, residencial. Resolución SDH-000194 de 2025. [límite superior del avalúo en $ M, tarifa por mil];
+# el último no tiene límite (se escribe 0). Actualizar cada año.
+anio = 2026
+tarifas = [[194.307,5.5],[207.062,5.6],[238.375,5.7],[269.690,5.8],[301.005,5.9],[332.318,6],[363.632,6.1],
+           [394.946,6.2],[447.136,6.3],[499.330,6.4],[551.518,6.5],[603.709,6.6],[655.899,6.8],[708.090,7],
+           [760.279,7.2],[812.470,7.4],[864.660,7.6],[937.727,7.8],[1010.794,8],[0,8.2]]
+
+# ---------------- Unidades del borrador (oct-2026) ----------------
+
+[[unidad]]
+id = "la-cite-1201"
+proyecto = "La Cité"
+nombre = "La Cité 1201"
+chip = "1201"
+area_construida = 34.5
+area_privada = 32.0
+precios = [["Con bono", 416.04], ["Lista", 436.04]]
+cuota_inicial = 0.20
+arriendo = 3.2
+administracion = 0.4485
+seguro = 0.4
+acabados = 0
+entrega = "~sep-2027"
+cotizacion = "2026-10-13"
+distribucion = "Tipo B, con acabados: una alcoba separada, cocina lineal con barra y zona de ropas. Render ilustrativo sobre el plano oficial."
+
+[[unidad]]
+id = "ciento5i-501"
+proyecto = "Ciento5i"
+nombre = "Ciento5i 501"
+chip = "501 (29 m²)"
+area_construida = 29.23
+area_privada = 26.11
+precios = [["Cotización", 376.976]]
+cuota_inicial = 0.30
+arriendo = 3.0
+administracion = 0.263
+seguro = 0.4
+acabados = 0
+entrega = "mar-2029"
+plano = "ciento5i-tipo-a.jpg"
+distribucion = "Tipo A: una alcoba con baño, sala-comedor y cocina en L. Render del 506, misma tipología."
+
+[[unidad]]
+id = "ciento5i-306"
+proyecto = "Ciento5i"
+nombre = "Ciento5i tipo A (precio 306)"
+chip = "Tipo A a precio 306"
+area_construida = 29.18
+area_privada = 26.11
+precios = [["Precio 306", 363.411]]
+cuota_inicial = 0.30
+arriendo = 3.0
+administracion = 0.263
+seguro = 0.4
+acabados = 0
+entrega = "mar-2029"
+plano = "ciento5i-tipo-a.jpg"
+distribucion = "Tipo A al precio pactado en la 306 (borrador de otro comprador)."
+
+[[unidad]]
+id = "ciento5i-304"
+proyecto = "Ciento5i"
+nombre = "Ciento5i 304"
+chip = "304 (34 m²)"
+area_construida = 34.42
+area_privada = 31.05
+precios = [["Cotización", 445.434]]
+cuota_inicial = 0.30
+arriendo = 3.2
+administracion = 0.3098
+seguro = 0.4
+acabados = 0
+entrega = "mar-2029"
+plano = "ciento5i-tipo-c.jpg"
+distribucion = "Tipo C: apartaestudio abierto, cama en la sala, nicho de escritorio y cocina con barra."
+
+[[unidad]]
+id = "albura-0407"
+proyecto = "Albura Los Robles"
+nombre = "Albura 0407 (3F)"
+chip = "0407 · 3F (38 m²)"
+area_construida = 38
+area_privada = 33
+precios = [["Cotización", 361.1]]
+cuota_inicial = 0.32
+arriendo = 2.5
+administracion = 0.38
+seguro = 0.4
+acabados = 35
+entrega = "2S-2029"
+distribucion = "Tipo 3F, obra gris: una alcoba separada por muro, nicho de estudio y cocina lineal."
+
+[[unidad]]
+id = "albura-1503"
+proyecto = "Albura Los Robles"
+nombre = "Albura 1503 (4A)"
+chip = "1503 · 4A (42 m²)"
+area_construida = 42
+area_privada = 35
+precios = [["Cotización", 391.0]]
+cuota_inicial = 0.30
+arriendo = 2.65
+administracion = 0.42
+seguro = 0.4
+acabados = 38
+entrega = "2S-2029"
+distribucion = "Tipo 4A, obra gris: apartaestudio abierto, cama en el mismo ambiente de la sala."
+
+# ---------------- Cotizaciones de nov-2026 ----------------
+# Falta en todas: plano amoblado y arriendo; en casi todas, administración. Hasta entonces salen "incompletas".
+
+[[unidad]]
+id = "legacy-116-509"
+proyecto = "Legacy 116"
+nombre = "Legacy 116 · 509"
+chip = "509 · Tipo C (25,6 m²)"
+area_construida = 25.61
+area_privada = 23.0
+precios = [["Cotización", 335.72]]
+cuota_inicial = 0.30
+administracion = 0.276                   # $12.000/m² sobre área privada (23 m²); sobre construida serían $307.000
+seguro = 0.4
+acabados = 0
+entrega = "3T-2029"
+cotizacion = "2026-11-21"
+distribucion = "Tipo C, con acabados: interior-medianero."
+
+[[unidad]]
+id = "kasa-polo-217"
+proyecto = "Kasa Polo"
+nombre = "Kasa Polo · 217"
+chip = "217 · K2B (32,3 m²)"
+area_construida = 32.28
+area_privada = 28.38
+precios = [["Cotización", 476.094503]]
+cuota_inicial = 0.30
+seguro = 0.4
+acabados = 0
+entrega = "2S-2027"
+cotizacion = "2026-11-18"
+distribucion = "Tipo K2B, apartaestudio doble altura, sin parqueadero ni depósito."
+
+[[unidad]]
+id = "nqs-101-301"
+proyecto = "NQS 101"
+nombre = "NQS 101 · 301"
+chip = "301 · Tipo 3 (35,7 m²)"
+area_construida = 35.67
+area_privada = 32.8
+precios = [["Apto", 445.9], ["Apto + garaje", 487.9]]
+cuota_inicial = 0.40
+seguro = 0.4
+acabados = 0
+entrega = "~jun-2028"
+cotizacion = "2026-11-22"
+distribucion = "Tipo 3: una alcoba separada, dos baños (uno social), cocina lineal y sala en L. Confirmar los dos baños con la sala de ventas."
+
+[[unidad]]
+id = "novara-143-506"
+proyecto = "Novara 143"
+nombre = "Novara 143 · 506"
+chip = "506 (41,3 m²)"
+area_construida = 41.28
+area_privada = 39.21
+precios = [["Apto", 483.404796], ["Apto + parqueadero", 513.404796]]
+cuota_inicial = 0.40
+seguro = 0.4
+acabados = 0
+entrega = "dic-2028"
+cotizacion = "2026-11-19"
+distribucion = "Apartaestudio abierto: cama en el mismo ambiente, cocina con isla, nicho de escritorio y balcón de 1,22 m². Interior."
+
+[[unidad]]
+id = "arezzo-124-216"
+proyecto = "Arezzo 124"
+nombre = "Arezzo 124 · 216"
+chip = "216 (25,2 m²)"
+area_construida = 25.15
+precios = [["Cotización", 321.0]]
+cuota_inicial = 0.30
+seguro = 0.4
+acabados = 0
+entrega = "oct-2028"
+distribucion = "Apartaestudio."
+
+[[unidad]]
+id = "be-122"
+proyecto = "BE-122"
+nombre = "BE-122 · 1 alcoba"
+chip = "1 alcoba (37 m²)"
+area_construida = 37
+area_privada = 35.32
+precios = [["Cotización", 330.0]]
+cuota_inicial = 0.45
+administracion = 0.25
+seguro = 0.4
+entrega = "feb-2028"
+cotizacion = "2026-11-05"
+distribucion = "Una alcoba separada con clóset, baño central, cocina con isla y sala-comedor; balcón corrido. Obra gris (el render muestra acabados)."
+aviso = "VIS: 175 SMMLV del año de escrituración (la web promete tope $330 M). Falta el costo de acabados."
+
+[[unidad]]
+id = "loto-122-407"
+proyecto = "Loto122"
+nombre = "Loto122 · 407"
+chip = "407 Sidney (20,2 m²)"
+area_construida = 20.21
+precios = [["Cotización (SMMLV 2026)", 245.0], ["Tope VIS", 297.829]]
+cuota_inicial = 0.35
+seguro = 0.4
+acabados = 0
+entrega = "4T-2028"
+cotizacion = "2026-11-23"
+distribucion = "Apartaestudio con balcón."
+aviso = "VIS: 150 SMMLV a la escrituración, tope $297,8 M."
+
+[[unidad]]
+id = "altus-124-206"
+proyecto = "Altus 124"
+nombre = "Altus 124 · 206"
+chip = "206 (18,3 m²)"
+area_construida = 18.3
+precios = [["Cotización", 249.9]]
+cuota_inicial = 0.30
+seguro = 0.4
+entrega = "dic-2027"
+cotizacion = "2026-11-21"
+distribucion = "Apartaestudio abierto: cama y sala en el mismo ambiente, barra-comedor, cocina lineal, nicho de clóset y baño con ducha. Obra gris (el render muestra acabados)."
+aviso = "Precio congelado hasta dic-2027; después, 150 SMMLV. Falta el costo de acabados."
+
+# ---------------- Cotizaciones de dic-2026 ----------------
+
+[[unidad]]
+id = "nidus-95-601"
+proyecto = "Nidus 95"
+nombre = "Nidus 95 · 601"
+chip = "601 · Tipo C (24,8 m²)"
+area_construida = 24.75
+area_privada = 22.07
+precios = [["Sin dotación", 539.108376], ["Con dotación", 551.108376]]
+cuota_inicial = 0.30
+seguro = 0.4
+acabados = 0
+entrega = "nov-2028"
+cotizacion = "2026-11-18"
+plano = "nidus-95.jpg"
+distribucion = "Loft de doble altura: sala, comedor, cocina y baño abajo; alcoba en mezanine. Confirmar que el plano es del Tipo C."
+aviso = "$21,8 M por m² construido: el más caro de la lista. Fincaraíz lo anunciaba desde $384 M."
+
+[[unidad]]
+id = "area106-25"
+proyecto = "Area106"
+nombre = "Area106 · 25 m²"
+chip = "25 m²"
+area_construida = 25
+precios = [["Cotización", 336.0]]
+cuota_inicial = 0.30
+administracion = 0.5
+seguro = 0.4
+acabados = 0
+entrega = "~dic-2028"
+plano = "area106.jpg"
+distribucion = "Apartaestudio: cama junto al ventanal, cocina lineal, barra-escritorio y baño con ducha."
+aviso = "Estrato 6. Administración $500.000 (~$20.000/m²), la más alta de la lista. Separación 2 % + 28 % en cuotas hasta dic-2028. Calle 106 # 14B-11."
+
+[[unidad]]
+id = "siento34-b"
+proyecto = "Siento34 Living"
+nombre = "Siento34 · 22,26 m²"
+chip = "22,26 m²"
+area_construida = 22.26
+area_privada = 20.05
+precios = [["Cotización", 260.0]]
+cuota_inicial = 0.30                     # SUPUESTO: no se informó el %; cuota inicial a 24 meses
+administracion = 0.23                    # SUPUESTO: ~$10.000/m², intermedio entre las cotizaciones
+seguro = 0.4
+acabados = 0                             # se entrega con acabados
+entrega = "~dic-2028"                    # SUPUESTO del usuario
+distribucion = "Apartaestudio: alcoba al fondo, baño intermedio, cocina lineal y barra-escritorio a la entrada."
+aviso = "Estrato 5. Cuota inicial (30 %) y administración supuestas."
+

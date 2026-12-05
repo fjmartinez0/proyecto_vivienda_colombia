@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-05T07:07:00-05:00",
+ "generado": "2026-12-05T16:28:18-05:00",
  "zonas": {
   "type": "FeatureCollection",
   "features": [
@@ -1166,6 +1166,184 @@
        [
         -74.04839,
         4.698221
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "id": "usa",
+     "nombre": "Usaquén – Santa Bárbara Oriental",
+     "ciudad": "Bogotá",
+     "descripcion": "Cl. 116–124 a lado y lado de la Cra. 7 (Usaquén, Santa Bárbara Oriental). Nombre provisional.",
+     "centro": [
+      4.6986,
+      -74.0328
+     ],
+     "radio_m": 620,
+     "forma": "dibujada"
+    },
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -74.034205,
+        4.700363
+       ],
+       [
+        -74.037036,
+        4.695088
+       ],
+       [
+        -74.033428,
+        4.693834
+       ],
+       [
+        -74.031077,
+        4.697815
+       ],
+       [
+        -74.029319,
+        4.699125
+       ],
+       [
+        -74.028709,
+        4.701818
+       ],
+       [
+        -74.032909,
+        4.703258
+       ],
+       [
+        -74.034205,
+        4.700363
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "id": "pra",
+     "nombre": "Prado Veraniego – Spring",
+     "ciudad": "Bogotá",
+     "descripcion": "Cl. 127–147 al occidente de la Autopista Norte (Prado Veraniego, Spring). Nombre provisional.",
+     "centro": [
+      4.7157,
+      -74.0573
+     ],
+     "radio_m": 1090,
+     "forma": "dibujada"
+    },
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -74.057056,
+        4.725489
+       ],
+       [
+        -74.061377,
+        4.718146
+       ],
+       [
+        -74.064425,
+        4.709495
+       ],
+       [
+        -74.062187,
+        4.70861
+       ],
+       [
+        -74.059564,
+        4.708072
+       ],
+       [
+        -74.054317,
+        4.706957
+       ],
+       [
+        -74.051385,
+        4.723413
+       ],
+       [
+        -74.057056,
+        4.725489
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "id": "ced",
+     "nombre": "Cedritos – Los Cedros – Contador",
+     "ciudad": "Bogotá",
+     "descripcion": "Cl. 127–155 entre la Autopista Norte y la Cra. 7/9 (Cedritos, Los Cedros, Contador, La Calleja). Nombre provisional.",
+     "centro": [
+      4.7232,
+      -74.0399
+     ],
+     "radio_m": 2320,
+     "forma": "dibujada"
+    },
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -74.048318,
+        4.737375
+       ],
+       [
+        -74.051146,
+        4.719297
+       ],
+       [
+        -74.053238,
+        4.707008
+       ],
+       [
+        -74.048757,
+        4.705652
+       ],
+       [
+        -74.047116,
+        4.717895
+       ],
+       [
+        -74.040662,
+        4.715652
+       ],
+       [
+        -74.029349,
+        4.711862
+       ],
+       [
+        -74.027448,
+        4.719929
+       ],
+       [
+        -74.024863,
+        4.727704
+       ],
+       [
+        -74.037297,
+        4.733682
+       ],
+       [
+        -74.043442,
+        4.736452
+       ],
+       [
+        -74.048318,
+        4.737375
        ]
       ]
      ]
@@ -2943,18 +3121,18 @@
    "id": "PRY-0028",
    "nombre": "Altus 124",
    "constructora": null,
-   "zona": "sba",
-   "fuera_de_zona": true,
-   "distancia_zona_m": 414,
+   "zona": "usa",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
    "lat": 4.700022,
    "lng": -74.030653,
-   "direccion": "Carrera 7A # 124-76",
-   "precision": "baja",
+   "direccion": "Carrera 7A # 124-26",
+   "precision": "media",
    "ubicacion_agregador": false,
    "ubicacion_metodo": "cruce Carrera 7A × Calle 124 (separación 0 m)",
    "zona_nota": null,
    "estado": "Sin dato",
-   "entrega": null,
+   "entrega": "2027-12",
    "acabados": "Obra gris",
    "area_tipo": "construida",
    "renta_corta": "desconocida",
@@ -2965,9 +3143,9 @@
    "ascensor": null,
    "brochure": null,
    "fuente": "Manual",
-   "notas": "VIS (150 SMMLV), entrega en obra gris, 10 niveles. Cuota inicial 30 %.",
+   "notas": "VIS (150 SMMLV), entrega en obra gris, 10 niveles. Precio congelado hasta dic-2027; si se escritura en ene-2028 sube a 150 SMMLV. Cuota inicial 30 % en 12 cuotas de $6,16 M.",
    "contacto": null,
-   "cotizado": null,
+   "cotizado": "2026-11-21",
    "url": "https://apartaestudiosaltus124.com/",
    "detectado": "2026-11-01",
    "vigente": true,
@@ -2977,7 +3155,7 @@
      "id": "altus-124-1",
      "habs": 1,
      "banos": 1,
-     "area": 18.0,
+     "area": 18.3,
      "parq": 0,
      "precio": 249900000,
      "url": "https://apartaestudiosaltus124.com/",
@@ -3184,9 +3362,9 @@
    "id": "PRY-0032",
    "nombre": "Loto122",
    "constructora": "EMV Constructora",
-   "zona": "sba",
-   "fuera_de_zona": true,
-   "distancia_zona_m": 435,
+   "zona": "usa",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
    "lat": 4.698462,
    "lng": -74.031169,
    "direccion": "Calle 122 # 7A-29",
@@ -3195,7 +3373,7 @@
    "ubicacion_metodo": "cruce Calle 122 × Carrera 7A (separación 0 m)",
    "zona_nota": null,
    "estado": "Sin dato",
-   "entrega": "2027-06",
+   "entrega": "2028-10",
    "acabados": "Sin dato",
    "area_tipo": "construida",
    "renta_corta": "desconocida",
@@ -3206,9 +3384,9 @@
    "ascensor": null,
    "brochure": null,
    "fuente": "Manual",
-   "notas": "Apartaestudios de 21,93 m² con balcón, parqueaderos comunales. Precio 150 SMMLV.",
-   "contacto": null,
-   "cotizado": null,
+   "notas": "Apartaestudios con balcón, parqueaderos comunales. VIS: precio = 150 SMMLV a la escrituración, tope $297,8 M (la cotización liquida con SMMLV 2026: $245 M). Cuota inicial 35 % ($85,75 M) en 22 cuotas de ~$3,76 M; crédito 65 %.",
+   "contacto": "Julián Londoño (sala de ventas)",
+   "cotizado": "2026-11-23",
    "url": "https://emvconstructora.com/loto122/",
    "detectado": "2026-11-01",
    "vigente": true,
@@ -3218,7 +3396,7 @@
      "id": "loto-122-1",
      "habs": 1,
      "banos": 1,
-     "area": 21.93,
+     "area": 20.21,
      "parq": 0,
      "precio": 245000000,
      "url": "https://emvconstructora.com/loto122/",
@@ -3679,6 +3857,667 @@
       {
        "fecha": "2026-11-03",
        "precio": 224116000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0040",
+   "nombre": "Area106",
+   "constructora": null,
+   "zona": "nav",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.690037,
+   "lng": -74.045031,
+   "direccion": "Calle 106 # 14B-11",
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Calle 106 × Carrera 14B (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2028-12",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": 6,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "No aparece en portales. Cotización: 25 m² $336 M; cuota inicial 30 % (separación 2 % + 28 % en cuotas hasta dic-2028). Administración $500.000/mes (~$20.000/m²: muy alta).",
+   "contacto": null,
+   "cotizado": "2026-12-05",
+   "url": null,
+   "detectado": "2026-12-05",
+   "vigente": true,
+   "ultimo_visto": "2026-12-05",
+   "tipologias": [
+    {
+     "id": "area106-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 25.0,
+     "parq": 0,
+     "precio": 336000000,
+     "url": "",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 336000000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0041",
+   "nombre": "Arezzo 124",
+   "constructora": "Epyca Ltda.",
+   "zona": "usa",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.699872,
+   "lng": -74.030208,
+   "direccion": "Carrera 7 Bis con Calle 124",
+   "precision": "baja",
+   "ubicacion_agregador": true,
+   "ubicacion_metodo": "cruce Carrera 7 × Calle 124 (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sobre planos",
+   "entrega": "2028-10",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": 5,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "NO VIS, 8 niveles, 134 apartaestudios 19–31 m². Cotización apto 216: cuota inicial 30 % ($96,3 M, separación $10 M + 24 cuotas de $3,6 M), saldo 70 % contra escritura. La de 23,7 m² figura VENDIDA en la web; 19,25 y 31,4 m² son precios de Ciencuadras sin confirmar.",
+   "contacto": null,
+   "cotizado": "2026-12-05",
+   "url": "https://www.ciencuadras.com/proyecto-de-vivienda/epyca-ltda-arezzo-124-bogota-2736",
+   "detectado": "2026-12-05",
+   "vigente": true,
+   "ultimo_visto": "2026-12-05",
+   "tipologias": [
+    {
+     "id": "arezzo-124-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 19.25,
+     "parq": 0,
+     "precio": 250250000,
+     "url": "https://www.ciencuadras.com/proyecto-de-vivienda/epyca-ltda-arezzo-124-bogota-2736",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 250250000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    },
+    {
+     "id": "arezzo-124-2",
+     "habs": 1,
+     "banos": 1,
+     "area": 25.15,
+     "parq": 0,
+     "precio": 321000000,
+     "url": "https://www.ciencuadras.com/proyecto-de-vivienda/epyca-ltda-arezzo-124-bogota-2736",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 321000000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    },
+    {
+     "id": "arezzo-124-3",
+     "habs": 1,
+     "banos": 1,
+     "area": 31.4,
+     "parq": 0,
+     "precio": 423900000,
+     "url": "https://www.ciencuadras.com/proyecto-de-vivienda/epyca-ltda-arezzo-124-bogota-2736",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 423900000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0042",
+   "nombre": "BE-122",
+   "constructora": "Axxus",
+   "zona": "usa",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.698892,
+   "lng": -74.032427,
+   "direccion": "Carrera 7C # 122-15",
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Carrera 7C × Calle 122 (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2028-02",
+   "acabados": "Obra gris",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": true,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "VIS: $330 M o 175 SMMLV del año de escrituración, el menor (la cotización dice 175 SMMLV del año de escrituración, 2027). 11 pisos, 100 unidades de 1 alcoba (36–42 m²). Cuota inicial 45 % ($148,5 M) en 14 cuotas hasta dic-2027. Admin. aprox. $250.000.",
+   "contacto": "Jefe sala de ventas 301 633 3333",
+   "cotizado": "2026-11-05",
+   "url": "https://be-122.axxus.co/",
+   "detectado": "2026-12-05",
+   "vigente": true,
+   "ultimo_visto": "2026-12-05",
+   "tipologias": [
+    {
+     "id": "be-122-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 37.0,
+     "parq": 0,
+     "precio": 330000000,
+     "url": "https://be-122.axxus.co/",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 330000000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": 35.32
+    }
+   ]
+  },
+  {
+   "id": "PRY-0043",
+   "nombre": "Kasa Polo",
+   "constructora": "Aranjuez (Grupo AF)",
+   "zona": "lag",
+   "fuera_de_zona": true,
+   "distancia_zona_m": 339,
+   "lat": 4.675014,
+   "lng": -74.059545,
+   "direccion": "Carrera 20 con Calle 87",
+   "precision": "media",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Carrera 20 × Calle 87 (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sin dato",
+   "entrega": "2027-12",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "Apartaestudios doble altura, ~50 % vendido. Cotización 18-nov-2026: sin parqueadero ni depósito; cuota inicial 30 % ($142,8 M) en 10 cuotas de $13,8 M (dic-26 a sep-27). Portales con otros precios (Bancolombia desde $363,4 M por 25,9 m²; Mi Casa al Día K2B 27,8 m² $511 M): manda la cotización.",
+   "contacto": null,
+   "cotizado": "2026-11-18",
+   "url": "https://inmobiliariotu360.bancolombia.com/proyecto-de-vivienda-kasa-el-polo-virrey/p",
+   "detectado": "2026-12-05",
+   "vigente": true,
+   "ultimo_visto": "2026-12-05",
+   "tipologias": [
+    {
+     "id": "kasa-polo-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 32.28,
+     "parq": 0,
+     "precio": 476094503,
+     "url": "https://inmobiliariotu360.bancolombia.com/proyecto-de-vivienda-kasa-el-polo-virrey/p",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 476094503
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": 28.38
+    }
+   ]
+  },
+  {
+   "id": "PRY-0044",
+   "nombre": "Legacy 116",
+   "constructora": "BUENVIVIR",
+   "zona": "sba",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.697256,
+   "lng": -74.044772,
+   "direccion": "Calle 116 # 15B-80",
+   "precision": "media",
+   "ubicacion_agregador": true,
+   "ubicacion_metodo": "coordenadas manuales",
+   "zona_nota": "a 1 m del borde de la zona",
+   "estado": "Sobre planos",
+   "entrega": "2029-09",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "permitida",
+   "renta_corta_agregador": true,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": 6,
+   "ascensor": true,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "Misma constructora de Heritage 97 y Signature Virrey. 270 unidades, 1 torre. El pin cae a ~1 m del borde de Santa Bárbara. Cotización 21-nov-2026 (precio fijo): apto 509 interior-medianero; cuota inicial 30 % ($100,7 M) en 34 cuotas de $2,8 M hasta sep-2029; crédito 70 %. Estrenar lo lista a $329 M.",
+   "contacto": "Camilo Díaz 320 215 8545",
+   "cotizado": "2026-11-21",
+   "url": "https://www.estrenarvivienda.com/legacy-116/52618",
+   "detectado": "2026-12-05",
+   "vigente": true,
+   "ultimo_visto": "2026-12-05",
+   "tipologias": [
+    {
+     "id": "legacy-116-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 25.61,
+     "parq": 0,
+     "precio": 335720000,
+     "url": "https://www.estrenarvivienda.com/legacy-116/52618",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 335720000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": 23.0
+    },
+    {
+     "id": "legacy-116-2",
+     "habs": 1,
+     "banos": 1,
+     "area": 28.31,
+     "parq": 0,
+     "precio": 397610000,
+     "url": "https://www.estrenarvivienda.com/legacy-116/52618",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 397610000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    }
+   ]
+  },
+  {
+   "id": "PRY-0045",
+   "nombre": "Nidus 95",
+   "constructora": "Coandes",
+   "zona": "nav",
+   "fuera_de_zona": true,
+   "distancia_zona_m": 718,
+   "lat": 4.679027,
+   "lng": -74.046196,
+   "direccion": "Calle 95 con Carrera 11A",
+   "precision": "baja",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Calle 95 × Carrera 11A (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sobre planos",
+   "entrega": "2028-11",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "permitida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "88–104 apartaestudios loft / doble altura, a 2 cuadras del Parque de la 93. Cotización 18-nov-2026: APT-601 Tipo C sin dotación (con dotación +$12 M); cuota inicial 30 % en 24 pagos de $6,8 M hasta oct-2028; crédito 70 % nov-2028. Fincaraíz decía desde $384,3 M por 22,07 m² (era el área PRIVADA de esta unidad).",
+   "contacto": null,
+   "cotizado": "2026-11-18",
+   "url": "https://www.coandes.com/nidus-95/",
+   "detectado": "2026-12-05",
+   "vigente": true,
+   "ultimo_visto": "2026-12-05",
+   "tipologias": [
+    {
+     "id": "nidus-95-2",
+     "habs": 1,
+     "banos": 1,
+     "area": 27.0,
+     "parq": 0,
+     "precio": 501946700,
+     "url": "https://www.coandes.com/nidus-95/",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 501946700
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": null
+    },
+    {
+     "id": "nidus-95-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 24.75,
+     "parq": 0,
+     "precio": 539108376,
+     "url": "https://www.coandes.com/nidus-95/",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 539108376
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": 22.07
+    }
+   ]
+  },
+  {
+   "id": "PRY-0046",
+   "nombre": "Novara 143",
+   "constructora": "Delta Proyectos",
+   "zona": "ced",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.724501,
+   "lng": -74.042758,
+   "direccion": "Calle 143 con Carrera 16A",
+   "precision": "baja",
+   "ubicacion_agregador": true,
+   "ubicacion_metodo": "cruce Calle 143 × Carrera 16A (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sobre planos",
+   "entrega": "2028-12",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": 4,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "6 pisos, loft a 3 alcobas. Cotización 19-nov-2026: apto 506 interior + parqueadero descubierto ($30 M) + depósito = $513,4 M; cuota inicial 40 % en 25 cuotas de $8,0 M hasta nov-2028; saldo 60 % dic-2028. Resto de precios: Fincaraíz.",
+   "contacto": "Adriana Cardona 318 516 6428",
+   "cotizado": "2026-11-19",
+   "url": "https://www.fincaraiz.com.co/novara-143-apartamento-en-venta-en-los-cedros-bogota/194067142",
+   "detectado": "2026-12-05",
+   "vigente": true,
+   "ultimo_visto": "2026-12-05",
+   "tipologias": [
+    {
+     "id": "novara-143-2",
+     "habs": 1,
+     "banos": 1,
+     "area": 31.19,
+     "parq": 0,
+     "precio": 352199120,
+     "url": "https://www.fincaraiz.com.co/novara-143-apartamento-en-venta-en-los-cedros-bogota/194067142",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 352199120
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "novara-143-3",
+     "habs": 1,
+     "banos": 1,
+     "area": 36.88,
+     "parq": 0,
+     "precio": 404149480,
+     "url": "https://www.fincaraiz.com.co/novara-143-apartamento-en-venta-en-los-cedros-bogota/194067142",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 404149480
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": null
+    },
+    {
+     "id": "novara-143-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 41.28,
+     "parq": 0,
+     "precio": 483404796,
+     "url": "https://www.fincaraiz.com.co/novara-143-apartamento-en-venta-en-los-cedros-bogota/194067142",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 483404796
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": 39.21
+    }
+   ]
+  },
+  {
+   "id": "PRY-0047",
+   "nombre": "NQS 101",
+   "constructora": null,
+   "zona": "nav",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.685531,
+   "lng": -74.046721,
+   "direccion": "Carrera 9 con Calle 101",
+   "precision": "baja",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Carrera 9 × Calle 101 (separación 42 m)",
+   "zona_nota": "a 53 m del borde de la zona",
+   "estado": "Sobre planos",
+   "entrega": "2028-06",
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "40 apartamentos (apartaestudios y 1–3 alcobas), 9 pisos, desde ~26 m². Cotización 22-nov-2026: apto 301 + garaje 24 ($42 M) = $487,9 M; cuota inicial 40 % ($195,2 M) en 19 cuotas de $9,7 M. Precio absoluto (no cambia si el área final difiere). Política de renta corta sin definir (la web lo pregunta).",
+   "contacto": "Andrea Cifuentes S. 300 244 3502",
+   "cotizado": "2026-11-22",
+   "url": "https://www.nqs101.com/",
+   "detectado": "2026-12-05",
+   "vigente": true,
+   "ultimo_visto": "2026-12-05",
+   "tipologias": [
+    {
+     "id": "nqs-101-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 35.67,
+     "parq": 0,
+     "precio": 445900000,
+     "url": "https://www.nqs101.com/",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 445900000
+      }
+     ],
+     "segmento": "estandar",
+     "area_privada": 32.8
+    }
+   ]
+  },
+  {
+   "id": "PRY-0048",
+   "nombre": "Siento34 Living",
+   "constructora": null,
+   "zona": "ced",
+   "fuera_de_zona": false,
+   "distancia_zona_m": null,
+   "lat": 4.71596,
+   "lng": -74.041799,
+   "direccion": "Carrera 13 con Calle 134",
+   "precision": "baja",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Carrera 13 × Calle 134 (separación 0 m)",
+   "zona_nota": "a 9 m del borde de la zona",
+   "estado": "Sin dato",
+   "entrega": "2028-12",
+   "acabados": "Full acabados",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": 5,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "Sin constructora publicada. Cotización (05-dic-2026, dato del usuario): 22,26 m² $260 M con acabados, cuota inicial a 24 meses. El Tipo A (36,51 m²) sigue sin precio.",
+   "contacto": null,
+   "cotizado": "2026-12-05",
+   "url": "https://www.siento34.com/",
+   "detectado": "2026-12-05",
+   "vigente": true,
+   "ultimo_visto": "2026-12-05",
+   "tipologias": [
+    {
+     "id": "siento34-2",
+     "habs": 1,
+     "banos": 1,
+     "area": 36.51,
+     "parq": 0,
+     "precio": null,
+     "url": "https://www.siento34.com/",
+     "primer_visto": "2026-12-05",
+     "precios": [],
+     "segmento": "estandar",
+     "area_privada": 32.62
+    },
+    {
+     "id": "siento34-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 22.26,
+     "parq": 0,
+     "precio": 260000000,
+     "url": "https://www.siento34.com/",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 260000000
+      }
+     ],
+     "segmento": "micro",
+     "area_privada": 20.05
+    }
+   ]
+  },
+  {
+   "id": "PRY-0049",
+   "nombre": "Solara 93",
+   "constructora": "Campos Saab",
+   "zona": "nav",
+   "fuera_de_zona": true,
+   "distancia_zona_m": 776,
+   "lat": 4.678624,
+   "lng": -74.050976,
+   "direccion": "Calle 93B con Carrera 15",
+   "precision": "baja",
+   "ubicacion_agregador": false,
+   "ubicacion_metodo": "cruce Calle 93B × Carrera 15 (separación 0 m)",
+   "zona_nota": null,
+   "estado": "Sobre planos",
+   "entrega": null,
+   "acabados": "Sin dato",
+   "area_tipo": "construida",
+   "renta_corta": "desconocida",
+   "renta_corta_agregador": false,
+   "categorias": [],
+   "admin_m2": null,
+   "estrato": null,
+   "ascensor": null,
+   "brochure": null,
+   "fuente": "Manual",
+   "notas": "10 pisos, 147 apartasuites desde 20 m² (vivir, temporadas o renta). Estrenar: desde $395,1 M; el área de esa unidad no está confirmada (se asume la menor).",
+   "contacto": null,
+   "cotizado": null,
+   "url": "https://campossaab.com/proyectos/solara-93/",
+   "detectado": "2026-12-05",
+   "vigente": true,
+   "ultimo_visto": "2026-12-05",
+   "tipologias": [
+    {
+     "id": "solara-93-1",
+     "habs": 1,
+     "banos": 1,
+     "area": 20.8,
+     "parq": 0,
+     "precio": 395113550,
+     "url": "https://campossaab.com/proyectos/solara-93/",
+     "primer_visto": "2026-12-05",
+     "precios": [
+      {
+       "fecha": "2026-12-05",
+       "precio": 395113550
       }
      ],
      "segmento": "micro",
@@ -5909,7 +6748,7 @@
   },
   {
    "id": "FR-194712117",
-   "zona": null,
+   "zona": "pra",
    "lat": 4.7084277,
    "lng": -74.05902,
    "estrato": 5,
@@ -5979,7 +6818,7 @@
   },
   {
    "id": "FR-194712091",
-   "zona": null,
+   "zona": "pra",
    "lat": 4.7084277,
    "lng": -74.05902,
    "estrato": 5,
@@ -6355,7 +7194,7 @@
   },
   {
    "id": "FR-194708748",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7022408,
    "lng": -74.0320886,
    "estrato": 5,
@@ -6423,7 +7262,7 @@
   },
   {
    "id": "FR-194706545",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7017557,
    "lng": -74.0335386,
    "estrato": 6,
@@ -9164,7 +10003,7 @@
   },
   {
    "id": "FR-194701451",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.700355676329,
    "lng": -74.030594599447,
    "estrato": 6,
@@ -9223,7 +10062,7 @@
   },
   {
    "id": "FR-194640427",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7018498,
    "lng": -74.0319608,
    "estrato": 5,
@@ -9289,7 +10128,7 @@
   },
   {
    "id": "FR-194640401",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7018498,
    "lng": -74.0319608,
    "estrato": 5,
@@ -15677,7 +16516,7 @@
   },
   {
    "id": "FR-194690272",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6950731,
    "lng": -74.0366649,
    "estrato": 5,
@@ -16380,7 +17219,7 @@
   },
   {
    "id": "FR-194691928",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699205218209,
    "lng": -74.030479180641,
    "estrato": 6,
@@ -16425,7 +17264,7 @@
   },
   {
    "id": "FR-194691934",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699205218209,
    "lng": -74.030479180641,
    "estrato": 6,
@@ -16470,7 +17309,7 @@
   },
   {
    "id": "FR-194691948",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699205218209,
    "lng": -74.030479180641,
    "estrato": 6,
@@ -19737,7 +20576,7 @@
   },
   {
    "id": "FR-194685774",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6967057593354,
    "lng": -74.035616488613,
    "estrato": 6,
@@ -19970,7 +20809,7 @@
   },
   {
    "id": "FR-194683737",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.698576,
    "lng": -74.03382,
    "estrato": 6,
@@ -21092,7 +21931,7 @@
   },
   {
    "id": "FR-194680625",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701188093,
    "lng": -74.0322711,
    "estrato": 5,
@@ -21195,7 +22034,7 @@
   },
   {
    "id": "FR-194680589",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7026773,
    "lng": -74.0324221,
    "estrato": 5,
@@ -23209,7 +24048,7 @@
   },
   {
    "id": "FR-194677988",
-   "zona": null,
+   "zona": "pra",
    "lat": 4.709355702954,
    "lng": -74.061443104437,
    "estrato": 5,
@@ -23260,7 +24099,7 @@
   },
   {
    "id": "FR-194553620",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6987535,
    "lng": -74.0322155,
    "estrato": 6,
@@ -25978,7 +26817,7 @@
   },
   {
    "id": "FR-194674009",
-   "zona": null,
+   "zona": "pra",
    "lat": 4.708644,
    "lng": -74.0613903,
    "estrato": 5,
@@ -26096,7 +26935,7 @@
   },
   {
    "id": "FR-194673101",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6948244,
    "lng": -74.0354539,
    "estrato": 6,
@@ -26232,7 +27071,7 @@
   },
   {
    "id": "FR-194672651",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.69503509565,
    "lng": -74.03645153811,
    "estrato": 5,
@@ -26291,7 +27130,7 @@
   },
   {
    "id": "FR-194673614",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699728416605,
    "lng": -74.034270315447,
    "estrato": 6,
@@ -26348,7 +27187,7 @@
   },
   {
    "id": "FR-194669012",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699602,
    "lng": -74.0344519,
    "estrato": 6,
@@ -26500,7 +27339,7 @@
   },
   {
    "id": "FR-194674766",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7021658,
    "lng": -74.0311173,
    "estrato": 6,
@@ -30100,7 +30939,7 @@
   },
   {
    "id": "FR-194667674",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7022408,
    "lng": -74.0320886,
    "estrato": 5,
@@ -30270,7 +31109,7 @@
   },
   {
    "id": "FR-194670370",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.695223688472,
    "lng": -74.034815809706,
    "estrato": 6,
@@ -32891,7 +33730,7 @@
   },
   {
    "id": "FR-194659335",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6982936946176,
    "lng": -74.034316350354,
    "estrato": 6,
@@ -33141,7 +33980,7 @@
   },
   {
    "id": "FR-194662462",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6950731,
    "lng": -74.0366649,
    "estrato": 6,
@@ -33200,7 +34039,7 @@
   },
   {
    "id": "FR-194660987",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6950731,
    "lng": -74.0366649,
    "estrato": 6,
@@ -33647,7 +34486,7 @@
   },
   {
    "id": "FR-194658834",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.70212,
    "lng": -74.03039,
    "estrato": 5,
@@ -36140,7 +36979,7 @@
   },
   {
    "id": "FR-194657292",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.696639,
    "lng": -74.034106,
    "estrato": 6,
@@ -36203,7 +37042,7 @@
   },
   {
    "id": "FR-194651915",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7010444,
    "lng": -74.03226,
    "estrato": 5,
@@ -36406,7 +37245,7 @@
   },
   {
    "id": "FR-194651917",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701945,
    "lng": -74.0320575,
    "estrato": 6,
@@ -36526,7 +37365,7 @@
   },
   {
    "id": "FR-194655505",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699175,
    "lng": -74.033128,
    "estrato": 5,
@@ -36699,7 +37538,7 @@
   },
   {
    "id": "FR-194655504",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699175,
    "lng": -74.033128,
    "estrato": 5,
@@ -37040,7 +37879,7 @@
   },
   {
    "id": "FR-194651127",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7022096,
    "lng": -74.0303423,
    "estrato": null,
@@ -37154,7 +37993,7 @@
   },
   {
    "id": "FR-194655598",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.69938,
    "lng": -74.03026,
    "estrato": 5,
@@ -37273,7 +38112,7 @@
   },
   {
    "id": "FR-194655713",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.69938,
    "lng": -74.03026,
    "estrato": 5,
@@ -40823,7 +41662,7 @@
   },
   {
    "id": "FR-194648791",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6995667,
    "lng": -74.0332513,
    "estrato": 6,
@@ -40880,7 +41719,7 @@
   },
   {
    "id": "FR-194647264",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7017557,
    "lng": -74.0335386,
    "estrato": 6,
@@ -41673,7 +42512,7 @@
   },
   {
    "id": "FR-194647292",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.698668315401,
    "lng": -74.031637894936,
    "estrato": 5,
@@ -42331,7 +43170,7 @@
   },
   {
    "id": "FR-194644288",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7014666645632,
    "lng": -74.030061990073,
    "estrato": 5,
@@ -44502,7 +45341,7 @@
   },
   {
    "id": "FR-194641777",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7003648732404,
    "lng": -74.030470848083,
    "estrato": 5,
@@ -44549,7 +45388,7 @@
   },
   {
    "id": "FR-194635063",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.70221,
    "lng": -74.030342,
    "estrato": 5,
@@ -47638,7 +48477,7 @@
   },
   {
    "id": "FR-194634716",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6966641,
    "lng": -74.0343328,
    "estrato": 6,
@@ -51185,7 +52024,7 @@
   },
   {
    "id": "FR-194631941",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.698576,
    "lng": -74.03382,
    "estrato": 6,
@@ -52135,7 +52974,7 @@
   },
   {
    "id": "FR-194630295",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699205218209,
    "lng": -74.030479180641,
    "estrato": 6,
@@ -52198,7 +53037,7 @@
   },
   {
    "id": "FR-194630268",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699205218209,
    "lng": -74.030479180641,
    "estrato": 6,
@@ -55729,7 +56568,7 @@
   },
   {
    "id": "FR-194627786",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6949558,
    "lng": -74.0358208,
    "estrato": 6,
@@ -56002,7 +56841,7 @@
   },
   {
    "id": "FR-194627498",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.70230649001,
    "lng": -74.03268635273,
    "estrato": 6,
@@ -56079,7 +56918,7 @@
   },
   {
    "id": "FR-194581088",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701945,
    "lng": -74.0320575,
    "estrato": 5,
@@ -66990,7 +67829,7 @@
   },
   {
    "id": "FR-194568642",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.69718,
    "lng": -74.03227,
    "estrato": 5,
@@ -67454,7 +68293,7 @@
   },
   {
    "id": "FR-194557549",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7016501,
    "lng": -74.0334449,
    "estrato": 6,
@@ -67731,7 +68570,7 @@
   },
   {
    "id": "FR-194543048",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6962000332961,
    "lng": -74.034875035286,
    "estrato": 6,
@@ -68250,7 +69089,7 @@
   },
   {
    "id": "FR-194570634",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.70091,
    "lng": -74.02984,
    "estrato": 6,
@@ -68364,7 +69203,7 @@
   },
   {
    "id": "FR-194571102",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7003376,
    "lng": -74.0318586,
    "estrato": 5,
@@ -69437,7 +70276,7 @@
   },
   {
    "id": "FR-194564311",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7017323,
    "lng": -74.0314195,
    "estrato": 5,
@@ -73751,7 +74590,7 @@
   },
   {
    "id": "FR-194221569",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7022408,
    "lng": -74.0320886,
    "estrato": 5,
@@ -78723,7 +79562,7 @@
   },
   {
    "id": "FR-194547433",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6980767952871,
    "lng": -74.034484304974,
    "estrato": 6,
@@ -81800,7 +82639,7 @@
   },
   {
    "id": "FR-194536520",
-   "zona": null,
+   "zona": "pra",
    "lat": 4.7085691468869,
    "lng": -74.061519049971,
    "estrato": 3,
@@ -85625,7 +86464,7 @@
   },
   {
    "id": "FR-194527256",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7019711071538,
    "lng": -74.033043070941,
    "estrato": 6,
@@ -85698,7 +86537,7 @@
   },
   {
    "id": "FR-194527120",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7019715712247,
    "lng": -74.033112925965,
    "estrato": 6,
@@ -85764,7 +86603,7 @@
   },
   {
    "id": "FR-194526487",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6976054,
    "lng": -74.0334958,
    "estrato": 5,
@@ -85820,7 +86659,7 @@
   },
   {
    "id": "FR-194525491",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6963460283335,
    "lng": -74.036114215851,
    "estrato": 6,
@@ -86009,7 +86848,7 @@
   },
   {
    "id": "FR-194527142",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7019746705083,
    "lng": -74.03311477263,
    "estrato": 6,
@@ -86329,7 +87168,7 @@
   },
   {
    "id": "FR-194527961",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6961284738691,
    "lng": -74.035818372476,
    "estrato": 6,
@@ -86685,7 +87524,7 @@
   },
   {
    "id": "FR-194524760",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7017054290409,
    "lng": -74.030768618094,
    "estrato": 5,
@@ -87837,7 +88676,7 @@
   },
   {
    "id": "FR-194519479",
-   "zona": null,
+   "zona": "ced",
    "lat": 4.720668,
    "lng": -74.050412,
    "estrato": 5,
@@ -89167,7 +90006,7 @@
   },
   {
    "id": "FR-194518234",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6971674171985,
    "lng": -74.034401519965,
    "estrato": 6,
@@ -91881,7 +92720,7 @@
   },
   {
    "id": "FR-194516956",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6995522234979,
    "lng": -74.033989906311,
    "estrato": 4,
@@ -91986,7 +92825,7 @@
   },
   {
    "id": "FR-194514376",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7011443,
    "lng": -74.0323188,
    "estrato": 5,
@@ -92275,7 +93114,7 @@
   },
   {
    "id": "FR-194517212",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.696639,
    "lng": -74.034106,
    "estrato": 5,
@@ -94800,7 +95639,7 @@
   },
   {
    "id": "FR-194512602",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7001510181369,
    "lng": -74.034075737,
    "estrato": 4,
@@ -94907,7 +95746,7 @@
   },
   {
    "id": "FR-194511648",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7012844494377,
    "lng": -74.03205871582,
    "estrato": 5,
@@ -95080,7 +95919,7 @@
   },
   {
    "id": "FR-194509984",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6949558,
    "lng": -74.0358208,
    "estrato": 6,
@@ -95518,7 +96357,7 @@
   },
   {
    "id": "FR-194512469",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7009476280644,
    "lng": -74.030197262764,
    "estrato": 4,
@@ -95569,7 +96408,7 @@
   },
   {
    "id": "FR-194512582",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6982904759674,
    "lng": -74.032015800476,
    "estrato": 4,
@@ -95623,7 +96462,7 @@
   },
   {
    "id": "FR-194512552",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699723307733,
    "lng": -74.031307697296,
    "estrato": 4,
@@ -95677,7 +96516,7 @@
   },
   {
    "id": "FR-194512592",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701797700741,
    "lng": -74.031436443329,
    "estrato": 4,
@@ -95735,7 +96574,7 @@
   },
   {
    "id": "FR-194510120",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7003376,
    "lng": -74.0318586,
    "estrato": 6,
@@ -100045,7 +100884,7 @@
   },
   {
    "id": "FR-194506207",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7017323,
    "lng": -74.0314195,
    "estrato": 5,
@@ -102140,7 +102979,7 @@
   },
   {
    "id": "FR-194497159",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.698034433973,
    "lng": -74.034330832788,
    "estrato": 6,
@@ -102296,7 +103135,7 @@
   },
   {
    "id": "FR-194497107",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.695274105619,
    "lng": -74.035149241814,
    "estrato": 6,
@@ -102888,7 +103727,7 @@
   },
   {
    "id": "FR-194494965",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701772,
    "lng": -74.030524,
    "estrato": 5,
@@ -104887,7 +105726,7 @@
   },
   {
    "id": "FR-194488889",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7014586907942,
    "lng": -74.031411050777,
    "estrato": 5,
@@ -104952,7 +105791,7 @@
   },
   {
    "id": "FR-194487776",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7017323,
    "lng": -74.0314195,
    "estrato": 5,
@@ -105571,7 +106410,7 @@
   },
   {
    "id": "FR-194486337",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6975947,
    "lng": -74.0356447,
    "estrato": 6,
@@ -121804,7 +122643,7 @@
   },
   {
    "id": "FR-10657624",
-   "zona": null,
+   "zona": "ced",
    "lat": 4.7276542,
    "lng": -74.0364576,
    "estrato": 5,
@@ -132073,7 +132912,7 @@
   },
   {
    "id": "FR-194317756",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6999570834465,
    "lng": -74.033381267559,
    "estrato": 6,
@@ -136286,7 +137125,7 @@
   },
   {
    "id": "FR-194372175",
-   "zona": null,
+   "zona": "pra",
    "lat": 4.708644,
    "lng": -74.0613903,
    "estrato": 5,
@@ -139191,7 +140030,7 @@
   },
   {
    "id": "FR-194158993",
-   "zona": null,
+   "zona": "pra",
    "lat": 4.708775465707,
    "lng": -74.061571515194,
    "estrato": 5,
@@ -142236,7 +143075,7 @@
   },
   {
    "id": "FR-193631693",
-   "zona": null,
+   "zona": "pra",
    "lat": 4.7091048228385,
    "lng": -74.063099930408,
    "estrato": 4,
@@ -147001,7 +147840,7 @@
   },
   {
    "id": "FR-194482984",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.695642280716,
    "lng": -74.03591744324,
    "estrato": 6,
@@ -147109,7 +147948,7 @@
   },
   {
    "id": "FR-194469632",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6995522234979,
    "lng": -74.03336763382,
    "estrato": 6,
@@ -147162,7 +148001,7 @@
   },
   {
    "id": "FR-194469934",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6985332241597,
    "lng": -74.033819903953,
    "estrato": 5,
@@ -147856,7 +148695,7 @@
   },
   {
    "id": "FR-194458307",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.695642280716,
    "lng": -74.03591744324,
    "estrato": 5,
@@ -148358,7 +149197,7 @@
   },
   {
    "id": "FR-194442660",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6953892,
    "lng": -74.0359496,
    "estrato": 6,
@@ -149134,7 +149973,7 @@
   },
   {
    "id": "FR-194417812",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6993669,
    "lng": -74.0324035,
    "estrato": 6,
@@ -149265,7 +150104,7 @@
   },
   {
    "id": "FR-194409867",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7002365601862,
    "lng": -74.032176733017,
    "estrato": 5,
@@ -149819,7 +150658,7 @@
   },
   {
    "id": "FR-194405964",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6987535,
    "lng": -74.0322155,
    "estrato": 6,
@@ -149971,7 +150810,7 @@
   },
   {
    "id": "FR-194398943",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6996685073185,
    "lng": -74.032761119306,
    "estrato": 6,
@@ -150548,7 +151387,7 @@
   },
   {
    "id": "FR-194389865",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6959152,
    "lng": -74.0360948,
    "estrato": 6,
@@ -150641,7 +151480,7 @@
   },
   {
    "id": "FR-194390856",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7022408,
    "lng": -74.0320886,
    "estrato": 5,
@@ -150712,7 +151551,7 @@
   },
   {
    "id": "FR-194386509",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6960556,
    "lng": -74.0363596,
    "estrato": 6,
@@ -150757,7 +151596,7 @@
   },
   {
    "id": "FR-194384417",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6960556,
    "lng": -74.0363596,
    "estrato": 6,
@@ -150866,7 +151705,7 @@
   },
   {
    "id": "FR-194378852",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699602,
    "lng": -74.0344519,
    "estrato": 6,
@@ -150918,7 +151757,7 @@
   },
   {
    "id": "FR-194383333",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7022408,
    "lng": -74.0320886,
    "estrato": 5,
@@ -151188,7 +152027,7 @@
   },
   {
    "id": "FR-194375117",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6994016285,
    "lng": -74.033394621269,
    "estrato": 6,
@@ -151230,7 +152069,7 @@
   },
   {
    "id": "FR-194377809",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7017557,
    "lng": -74.0335386,
    "estrato": 6,
@@ -151524,7 +152363,7 @@
   },
   {
    "id": "FR-194370576",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699400223186,
    "lng": -74.033527762645,
    "estrato": 6,
@@ -151574,7 +152413,7 @@
   },
   {
    "id": "FR-194369277",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.697271,
    "lng": -74.035305,
    "estrato": 6,
@@ -151619,7 +152458,7 @@
   },
   {
    "id": "FR-194371076",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.696290243741,
    "lng": -74.036294125969,
    "estrato": 6,
@@ -151907,7 +152746,7 @@
   },
   {
    "id": "FR-194368339",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699602,
    "lng": -74.0344519,
    "estrato": 6,
@@ -152942,7 +153781,7 @@
   },
   {
    "id": "FR-194348435",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6987535,
    "lng": -74.0322155,
    "estrato": 6,
@@ -153067,7 +153906,7 @@
   },
   {
    "id": "FR-194348297",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701121866,
    "lng": -74.03348275,
    "estrato": 6,
@@ -153143,7 +153982,7 @@
   },
   {
    "id": "FR-194345036",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7018589,
    "lng": -74.0326577,
    "estrato": 6,
@@ -153480,7 +154319,7 @@
   },
   {
    "id": "FR-194335302",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6957309427533,
    "lng": -74.034628409679,
    "estrato": 6,
@@ -153579,7 +154418,7 @@
   },
   {
    "id": "FR-194336386",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7007745,
    "lng": -74.0323985,
    "estrato": 5,
@@ -153911,7 +154750,7 @@
   },
   {
    "id": "FR-194326076",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6974495,
    "lng": -74.0352747,
    "estrato": 6,
@@ -154262,7 +155101,7 @@
   },
   {
    "id": "FR-194313074",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6962626168597,
    "lng": -74.035578470361,
    "estrato": 6,
@@ -154797,7 +155636,7 @@
   },
   {
    "id": "FR-194291284",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6976844241085,
    "lng": -74.032643846283,
    "estrato": 5,
@@ -155158,7 +155997,7 @@
   },
   {
    "id": "FR-194288133",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6999763999924,
    "lng": -74.033788369998,
    "estrato": 6,
@@ -155442,7 +156281,7 @@
   },
   {
    "id": "FR-194269221",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.70191,
    "lng": -74.0321839,
    "estrato": 5,
@@ -155807,7 +156646,7 @@
   },
   {
    "id": "FR-194261496",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7018431448486,
    "lng": -74.032170572318,
    "estrato": 5,
@@ -156058,7 +156897,7 @@
   },
   {
    "id": "FR-194252566",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6960721,
    "lng": -74.0358225,
    "estrato": 6,
@@ -156788,7 +157627,7 @@
   },
   {
    "id": "FR-194230290",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6967374390815,
    "lng": -74.035897821289,
    "estrato": 6,
@@ -156865,7 +157704,7 @@
   },
   {
    "id": "FR-194233747",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7010444,
    "lng": -74.03226,
    "estrato": 5,
@@ -157079,7 +157918,7 @@
   },
   {
    "id": "FR-194225168",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6972707,
    "lng": -74.0353052,
    "estrato": 6,
@@ -157178,7 +158017,7 @@
   },
   {
    "id": "FR-194220894",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701219096175,
    "lng": -74.033439249747,
    "estrato": 5,
@@ -157399,7 +158238,7 @@
   },
   {
    "id": "FR-194213244",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6971837,
    "lng": -74.0345147,
    "estrato": 6,
@@ -157444,7 +158283,7 @@
   },
   {
    "id": "FR-194211694",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6978917,
    "lng": -74.0321731,
    "estrato": 5,
@@ -157801,7 +158640,7 @@
   },
   {
    "id": "FR-194200751",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7013128,
    "lng": -74.0332713,
    "estrato": 4,
@@ -157864,7 +158703,7 @@
   },
   {
    "id": "FR-194202323",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6956903,
    "lng": -74.0363238,
    "estrato": 6,
@@ -158020,7 +158859,7 @@
   },
   {
    "id": "FR-194193723",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6975016,
    "lng": -74.0343047,
    "estrato": 6,
@@ -158709,7 +159548,7 @@
   },
   {
    "id": "FR-194174201",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6950181,
    "lng": -74.0347513,
    "estrato": 6,
@@ -158768,7 +159607,7 @@
   },
   {
    "id": "FR-194166590",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7016501,
    "lng": -74.0334448,
    "estrato": 6,
@@ -158843,7 +159682,7 @@
   },
   {
    "id": "FR-194167716",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.695642280716,
    "lng": -74.03591744324,
    "estrato": 6,
@@ -159184,7 +160023,7 @@
   },
   {
    "id": "FR-194152470",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6955250437502,
    "lng": -74.03660089298,
    "estrato": 6,
@@ -159488,7 +160327,7 @@
   },
   {
    "id": "FR-194141294",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6970512028633,
    "lng": -74.033944879135,
    "estrato": 6,
@@ -159629,7 +160468,7 @@
   },
   {
    "id": "FR-194136216",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6988812,
    "lng": -74.0345202,
    "estrato": 6,
@@ -160409,7 +161248,7 @@
   },
   {
    "id": "FR-194116937",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6967221988002,
    "lng": -74.03367558069,
    "estrato": 6,
@@ -160530,7 +161369,7 @@
   },
   {
    "id": "FR-194112719",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6956477,
    "lng": -74.0365097,
    "estrato": 6,
@@ -160661,7 +161500,7 @@
   },
   {
    "id": "FR-194110273",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6974246,
    "lng": -74.0350248,
    "estrato": 6,
@@ -160831,7 +161670,7 @@
   },
   {
    "id": "FR-194098686",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7007958807756,
    "lng": -74.032377046122,
    "estrato": 5,
@@ -160972,7 +161811,7 @@
   },
   {
    "id": "FR-194100828",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7013475937901,
    "lng": -74.033322033453,
    "estrato": 6,
@@ -161114,7 +161953,7 @@
   },
   {
    "id": "FR-194100957",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7008935952863,
    "lng": -74.033560105933,
    "estrato": 6,
@@ -161495,7 +162334,7 @@
   },
   {
    "id": "FR-194099789",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6988705025122,
    "lng": -74.034520205934,
    "estrato": 6,
@@ -161639,7 +162478,7 @@
   },
   {
    "id": "FR-194100403",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7003783880401,
    "lng": -74.032311034769,
    "estrato": 5,
@@ -161681,7 +162520,7 @@
   },
   {
    "id": "FR-194099907",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7009990429332,
    "lng": -74.032387774729,
    "estrato": 5,
@@ -162012,7 +162851,7 @@
   },
   {
    "id": "FR-194100844",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6989606994458,
    "lng": -74.032234326817,
    "estrato": 5,
@@ -162054,7 +162893,7 @@
   },
   {
    "id": "FR-194099586",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.697922,
    "lng": -74.034146,
    "estrato": 6,
@@ -163191,7 +164030,7 @@
   },
   {
    "id": "FR-194060454",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6989566,
    "lng": -74.0348165,
    "estrato": 6,
@@ -163467,7 +164306,7 @@
   },
   {
    "id": "FR-194054592",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7021986,
    "lng": -74.0332684,
    "estrato": 6,
@@ -163697,7 +164536,7 @@
   },
   {
    "id": "FR-194044484",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701174,
    "lng": -74.032146,
    "estrato": 5,
@@ -163843,7 +164682,7 @@
   },
   {
    "id": "FR-194038739",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6995479952831,
    "lng": -74.033291561464,
    "estrato": 6,
@@ -163890,7 +164729,7 @@
   },
   {
    "id": "FR-194039730",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6960721,
    "lng": -74.0358225,
    "estrato": 6,
@@ -164052,7 +164891,7 @@
   },
   {
    "id": "FR-194024520",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6960556,
    "lng": -74.0363596,
    "estrato": 6,
@@ -164420,7 +165259,7 @@
   },
   {
    "id": "FR-194015441",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.69942,
    "lng": -74.03365,
    "estrato": 6,
@@ -164629,7 +165468,7 @@
   },
   {
    "id": "FR-194007924",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6955949,
    "lng": -74.0359506,
    "estrato": 6,
@@ -164846,7 +165685,7 @@
   },
   {
    "id": "FR-193997439",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7003677,
    "lng": -74.0323003,
    "estrato": 5,
@@ -165015,7 +165854,7 @@
   },
   {
    "id": "FR-193994629",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.697169,
    "lng": -74.0338809,
    "estrato": 6,
@@ -165258,7 +166097,7 @@
   },
   {
    "id": "FR-193966584",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6960556,
    "lng": -74.0363596,
    "estrato": 6,
@@ -165617,7 +166456,7 @@
   },
   {
    "id": "FR-193951602",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.695509631741,
    "lng": -74.035587481165,
    "estrato": 5,
@@ -165669,7 +166508,7 @@
   },
   {
    "id": "FR-193951883",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7001316,
    "lng": -74.0336082,
    "estrato": 6,
@@ -167438,7 +168277,7 @@
   },
   {
    "id": "FR-193831440",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7029525147907,
    "lng": -74.03265953064,
    "estrato": 5,
@@ -168228,7 +169067,7 @@
   },
   {
    "id": "FR-193784362",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6972099899767,
    "lng": -74.035219985077,
    "estrato": 6,
@@ -168283,7 +169122,7 @@
   },
   {
    "id": "FR-193776091",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6980257141033,
    "lng": -74.034278188807,
    "estrato": 6,
@@ -168434,7 +169273,7 @@
   },
   {
    "id": "FR-193774326",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6958006829461,
    "lng": -74.035331278296,
    "estrato": null,
@@ -168490,7 +169329,7 @@
   },
   {
    "id": "FR-193758960",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7000653,
    "lng": -74.0334603,
    "estrato": 6,
@@ -169216,7 +170055,7 @@
   },
   {
    "id": "FR-193508999",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6972727,
    "lng": -74.0357666,
    "estrato": 6,
@@ -171753,7 +172592,7 @@
   },
   {
    "id": "FR-194427691",
-   "zona": null,
+   "zona": "ced",
    "lat": 4.7190642,
    "lng": -74.047219,
    "estrato": 5,
@@ -172429,7 +173268,7 @@
   },
   {
    "id": "FR-194401072",
-   "zona": null,
+   "zona": "ced",
    "lat": 4.7064763532355,
    "lng": -74.049890294968,
    "estrato": 5,
@@ -175357,7 +176196,7 @@
   },
   {
    "id": "FR-194195537",
-   "zona": null,
+   "zona": "ced",
    "lat": 4.7065442,
    "lng": -74.0508933,
    "estrato": 5,
@@ -183940,7 +184779,7 @@
   },
   {
    "id": "FR-193363870",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.69718,
    "lng": -74.03227,
    "estrato": 5,
@@ -184818,7 +185657,7 @@
   },
   {
    "id": "FR-193296664",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7008781252211,
    "lng": -74.033732414246,
    "estrato": 5,
@@ -185309,7 +186148,7 @@
   },
   {
    "id": "FR-193193602",
-   "zona": null,
+   "zona": "ced",
    "lat": 4.7062090101661,
    "lng": -74.050501799449,
    "estrato": 5,
@@ -187656,7 +188495,7 @@
   },
   {
    "id": "FR-194458398",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701742755576,
    "lng": -74.030514216996,
    "estrato": 5,
@@ -187724,7 +188563,7 @@
   },
   {
    "id": "FR-194460753",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7014475,
    "lng": -74.0313296,
    "estrato": 5,
@@ -187797,7 +188636,7 @@
   },
   {
    "id": "FR-194458615",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701742755576,
    "lng": -74.030514216996,
    "estrato": 5,
@@ -187845,7 +188684,7 @@
   },
   {
    "id": "FR-194454399",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701671,
    "lng": -74.029551,
    "estrato": 5,
@@ -188066,7 +188905,7 @@
   },
   {
    "id": "FR-194440229",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6993501,
    "lng": -74.0302726,
    "estrato": 5,
@@ -188192,7 +189031,7 @@
   },
   {
    "id": "FR-194440113",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.702097,
    "lng": -74.031552,
    "estrato": 5,
@@ -188463,7 +189302,7 @@
   },
   {
    "id": "FR-194430243",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6987623,
    "lng": -74.0305743,
    "estrato": 6,
@@ -188568,7 +189407,7 @@
   },
   {
    "id": "FR-194430177",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7000652,
    "lng": -74.0302532,
    "estrato": 6,
@@ -188629,7 +189468,7 @@
   },
   {
    "id": "FR-194430324",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6987623,
    "lng": -74.0305743,
    "estrato": 6,
@@ -188689,7 +189528,7 @@
   },
   {
    "id": "FR-194431184",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.702209595285,
    "lng": -74.030331577098,
    "estrato": 5,
@@ -188802,7 +189641,7 @@
   },
   {
    "id": "FR-194426966",
-   "zona": null,
+   "zona": "ced",
    "lat": 4.7323354712421,
    "lng": -74.043474197388,
    "estrato": 5,
@@ -188993,7 +189832,7 @@
   },
   {
    "id": "FR-194427582",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701772,
    "lng": -74.030524,
    "estrato": 5,
@@ -189059,7 +189898,7 @@
   },
   {
    "id": "FR-194417203",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7016496098141,
    "lng": -74.029572461623,
    "estrato": 5,
@@ -189105,7 +189944,7 @@
   },
   {
    "id": "FR-194416090",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6985224,
    "lng": -74.0311732,
    "estrato": 5,
@@ -189459,7 +190298,7 @@
   },
   {
    "id": "FR-194396584",
-   "zona": null,
+   "zona": "ced",
    "lat": 4.7173372,
    "lng": -74.0340647,
    "estrato": 6,
@@ -189581,7 +190420,7 @@
   },
   {
    "id": "FR-194387054",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6997664,
    "lng": -74.0319521,
    "estrato": 5,
@@ -189714,7 +190553,7 @@
   },
   {
    "id": "FR-194382633",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7017122231758,
    "lng": -74.030535423913,
    "estrato": 6,
@@ -189816,7 +190655,7 @@
   },
   {
    "id": "FR-194377859",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7006979,
    "lng": -74.0296013,
    "estrato": 5,
@@ -190320,7 +191159,7 @@
   },
   {
    "id": "FR-194370795",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7013368,
    "lng": -74.0303223,
    "estrato": 5,
@@ -190454,7 +191293,7 @@
   },
   {
    "id": "FR-194366211",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6996989,
    "lng": -74.0301268,
    "estrato": 2,
@@ -191071,7 +191910,7 @@
   },
   {
    "id": "FR-194330502",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699205218209,
    "lng": -74.030479180641,
    "estrato": 6,
@@ -191308,7 +192147,7 @@
   },
   {
    "id": "FR-194319356",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7022086,
    "lng": -74.0304224,
    "estrato": 6,
@@ -191439,7 +192278,7 @@
   },
   {
    "id": "FR-194263177",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7008139687442,
    "lng": -74.02911901474,
    "estrato": 5,
@@ -191554,7 +192393,7 @@
   },
   {
    "id": "FR-194225765",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.698887585988,
    "lng": -74.03068529164,
    "estrato": 5,
@@ -191600,7 +192439,7 @@
   },
   {
    "id": "FR-194225768",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.698887585988,
    "lng": -74.03068529164,
    "estrato": 5,
@@ -191646,7 +192485,7 @@
   },
   {
    "id": "FR-194213245",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6992958952859,
    "lng": -74.030517091481,
    "estrato": 5,
@@ -191819,7 +192658,7 @@
   },
   {
    "id": "FR-194118679",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7007596,
    "lng": -74.0298034,
    "estrato": 5,
@@ -191926,7 +192765,7 @@
   },
   {
    "id": "FR-194098487",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7001829170148,
    "lng": -74.029714919134,
    "estrato": 5,
@@ -191973,7 +192812,7 @@
   },
   {
    "id": "FR-193930383",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6989072,
    "lng": -74.0306442,
    "estrato": 5,
@@ -192031,7 +192870,7 @@
   },
   {
    "id": "FR-193915894",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.699205218209,
    "lng": -74.030479180641,
    "estrato": 5,
@@ -192143,7 +192982,7 @@
   },
   {
    "id": "FR-193780095",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.6987155,
    "lng": -74.0316728,
    "estrato": 5,
@@ -192203,7 +193042,7 @@
   },
   {
    "id": "FR-193690768",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7005855955703,
    "lng": -74.029580551088,
    "estrato": 5,
@@ -192399,7 +193238,7 @@
   },
   {
    "id": "FR-192987967",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.7013416877586,
    "lng": -74.029755591473,
    "estrato": 5,
@@ -192603,7 +193442,7 @@
   },
   {
    "id": "FR-191383917",
-   "zona": null,
+   "zona": "usa",
    "lat": 4.701649,
    "lng": -74.0293463,
    "estrato": 5,
@@ -195605,7 +196444,7 @@
   },
   {
    "id": "FR-194321212",
-   "zona": null,
+   "zona": "pra",
    "lat": 4.7111769,
    "lng": -74.0569139,
    "estrato": 5,
@@ -342567,11 +343406,11 @@
     "id": "PRY-0028",
     "nombre": "Altus 124",
     "constructora": null,
-    "zona": "sba",
-    "fuera_de_zona": true,
+    "zona": "usa",
+    "fuera_de_zona": false,
     "lat": 4.700022,
     "lng": -74.030653,
-    "entrega": null,
+    "entrega": "2027-12",
     "entrega_estado": {
      "estado": "estimada",
      "senales": [],
@@ -342580,7 +343419,7 @@
     "base": [
      {
       "fecha": "2026-11-01",
-      "area": 18.0,
+      "area": 18.3,
       "precio": 249900000,
       "fuente": "c",
       "estado": "ok",
@@ -342604,8 +343443,8 @@
     },
     "manual": false,
     "contacto": null,
-    "cotizado": null,
-    "fuera_m": 414
+    "cotizado": "2026-11-21",
+    "fuera_m": null
    },
    {
     "id": "PRY-0029",
@@ -342751,11 +343590,11 @@
     "id": "PRY-0032",
     "nombre": "Loto122",
     "constructora": "EMV Constructora",
-    "zona": "sba",
-    "fuera_de_zona": true,
+    "zona": "usa",
+    "fuera_de_zona": false,
     "lat": 4.698462,
     "lng": -74.031169,
-    "entrega": "2027-06",
+    "entrega": "2028-10",
     "entrega_estado": {
      "estado": "estimada",
      "senales": [],
@@ -342764,7 +343603,7 @@
     "base": [
      {
       "fecha": "2026-11-01",
-      "area": 21.93,
+      "area": 20.21,
       "precio": 245000000,
       "fuente": "c",
       "estado": "ok",
@@ -342787,9 +343626,9 @@
      "dias": 34
     },
     "manual": false,
-    "contacto": null,
-    "cotizado": null,
-    "fuera_m": 435
+    "contacto": "Julián Londoño (sala de ventas)",
+    "cotizado": "2026-11-23",
+    "fuera_m": null
    },
    {
     "id": "PRY-0033",
@@ -343111,6 +343950,446 @@
     "fuera_m": null
    },
    {
+    "id": "PRY-0040",
+    "nombre": "Area106",
+    "constructora": null,
+    "zona": "nav",
+    "fuera_de_zona": false,
+    "lat": 4.690037,
+    "lng": -74.045031,
+    "entrega": "2028-12",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-12-05",
+      "area": 25.0,
+      "precio": 336000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": 0.0,
+     "desde": "2026-12-05",
+     "hasta": "2026-12-05",
+     "dias": 0
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": "2026-12-05",
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0041",
+    "nombre": "Arezzo 124",
+    "constructora": "Epyca Ltda.",
+    "zona": "usa",
+    "fuera_de_zona": false,
+    "lat": 4.699872,
+    "lng": -74.030208,
+    "entrega": "2028-10",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-12-05",
+      "area": 19.25,
+      "precio": 250250000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": 0.0,
+     "desde": "2026-12-05",
+     "hasta": "2026-12-05",
+     "dias": 0
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": "2026-12-05",
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0042",
+    "nombre": "BE-122",
+    "constructora": "Axxus",
+    "zona": "usa",
+    "fuera_de_zona": false,
+    "lat": 4.698892,
+    "lng": -74.032427,
+    "entrega": "2028-02",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-12-05",
+      "area": 37.0,
+      "precio": 330000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": 0.0,
+     "desde": "2026-12-05",
+     "hasta": "2026-12-05",
+     "dias": 0
+    },
+    "manual": false,
+    "contacto": "Jefe sala de ventas 301 633 3333",
+    "cotizado": "2026-11-05",
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0043",
+    "nombre": "Kasa Polo",
+    "constructora": "Aranjuez (Grupo AF)",
+    "zona": "lag",
+    "fuera_de_zona": true,
+    "lat": 4.675014,
+    "lng": -74.059545,
+    "entrega": "2027-12",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-12-05",
+      "area": 32.28,
+      "precio": 476094503,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": 0.0,
+     "desde": "2026-12-05",
+     "hasta": "2026-12-05",
+     "dias": 0
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": "2026-11-18",
+    "fuera_m": 339
+   },
+   {
+    "id": "PRY-0044",
+    "nombre": "Legacy 116",
+    "constructora": "BUENVIVIR",
+    "zona": "sba",
+    "fuera_de_zona": false,
+    "lat": 4.697256,
+    "lng": -74.044772,
+    "entrega": "2029-09",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-12-05",
+      "area": 25.61,
+      "precio": 335720000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": 0.0,
+     "desde": "2026-12-05",
+     "hasta": "2026-12-05",
+     "dias": 0
+    },
+    "manual": false,
+    "contacto": "Camilo Díaz 320 215 8545",
+    "cotizado": "2026-11-21",
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0045",
+    "nombre": "Nidus 95",
+    "constructora": "Coandes",
+    "zona": "nav",
+    "fuera_de_zona": true,
+    "lat": 4.679027,
+    "lng": -74.046196,
+    "entrega": "2028-11",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-12-05",
+      "area": 27.0,
+      "precio": 501946700,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": 0.0,
+     "desde": "2026-12-05",
+     "hasta": "2026-12-05",
+     "dias": 0
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": "2026-11-18",
+    "fuera_m": 718
+   },
+   {
+    "id": "PRY-0046",
+    "nombre": "Novara 143",
+    "constructora": "Delta Proyectos",
+    "zona": "ced",
+    "fuera_de_zona": false,
+    "lat": 4.724501,
+    "lng": -74.042758,
+    "entrega": "2028-12",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-12-05",
+      "area": 31.19,
+      "precio": 352199120,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": 0.0,
+     "desde": "2026-12-05",
+     "hasta": "2026-12-05",
+     "dias": 0
+    },
+    "manual": false,
+    "contacto": "Adriana Cardona 318 516 6428",
+    "cotizado": "2026-11-19",
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0047",
+    "nombre": "NQS 101",
+    "constructora": null,
+    "zona": "nav",
+    "fuera_de_zona": false,
+    "lat": 4.685531,
+    "lng": -74.046721,
+    "entrega": "2028-06",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-12-05",
+      "area": 35.67,
+      "precio": 445900000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": 0.0,
+     "desde": "2026-12-05",
+     "hasta": "2026-12-05",
+     "dias": 0
+    },
+    "manual": false,
+    "contacto": "Andrea Cifuentes S. 300 244 3502",
+    "cotizado": "2026-11-22",
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0048",
+    "nombre": "Siento34 Living",
+    "constructora": null,
+    "zona": "ced",
+    "fuera_de_zona": false,
+    "lat": 4.71596,
+    "lng": -74.041799,
+    "entrega": "2028-12",
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-12-05",
+      "area": 22.26,
+      "precio": 260000000,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": 0.0,
+     "desde": "2026-12-05",
+     "hasta": "2026-12-05",
+     "dias": 0
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": "2026-12-05",
+    "fuera_m": null
+   },
+   {
+    "id": "PRY-0049",
+    "nombre": "Solara 93",
+    "constructora": "Campos Saab",
+    "zona": "nav",
+    "fuera_de_zona": true,
+    "lat": 4.678624,
+    "lng": -74.050976,
+    "entrega": null,
+    "entrega_estado": {
+     "estado": "estimada",
+     "senales": [],
+     "aviso": null
+    },
+    "base": [
+     {
+      "fecha": "2026-12-05",
+      "area": 20.8,
+      "precio": 395113550,
+      "fuente": "c",
+      "estado": "ok",
+      "origen": "Manual"
+     }
+    ],
+    "entrega_pts": [],
+    "lista": [],
+    "hoy": [],
+    "metricas": {
+     "obra": null,
+     "prima": null,
+     "post": null
+    },
+    "variacion": {
+     "cambio": 0.0,
+     "real": 0.0,
+     "desde": "2026-12-05",
+     "hasta": "2026-12-05",
+     "dias": 0
+    },
+    "manual": false,
+    "contacto": null,
+    "cotizado": null,
+    "fuera_m": 776
+   },
+   {
     "id": "semilla-open-c60",
     "nombre": "Open C60",
     "constructora": "Constructora Open",
@@ -343219,12 +344498,616 @@
    "n_con_reventas": 0,
    "obra_mediana": 0.0,
    "obra_real_mediana": -0.004619634974708298,
-   "n_obra": 35,
+   "n_obra": 45,
    "entregas": {
-    "estimada": 33,
+    "estimada": 43,
     "probable": 1,
     "confirmada": 1
    }
   }
+ },
+ "rentabilidad": {
+  "supuestos": {
+   "esc": 2.5,
+   "vac": 1,
+   "com": 8,
+   "man": 5,
+   "ren": 0,
+   "ava": 70,
+   "pp": false,
+   "rate": 11,
+   "years": 20
+  },
+  "tarifas_predial": [
+   [
+    194.307,
+    5.5
+   ],
+   [
+    207.062,
+    5.6
+   ],
+   [
+    238.375,
+    5.7
+   ],
+   [
+    269.69,
+    5.8
+   ],
+   [
+    301.005,
+    5.9
+   ],
+   [
+    332.318,
+    6.0
+   ],
+   [
+    363.632,
+    6.1
+   ],
+   [
+    394.946,
+    6.2
+   ],
+   [
+    447.136,
+    6.3
+   ],
+   [
+    499.33,
+    6.4
+   ],
+   [
+    551.518,
+    6.5
+   ],
+   [
+    603.709,
+    6.6
+   ],
+   [
+    655.899,
+    6.8
+   ],
+   [
+    708.09,
+    7.0
+   ],
+   [
+    760.279,
+    7.2
+   ],
+   [
+    812.47,
+    7.4
+   ],
+   [
+    864.66,
+    7.6
+   ],
+   [
+    937.727,
+    7.8
+   ],
+   [
+    1010.794,
+    8.0
+   ],
+   [
+    null,
+    8.2
+   ]
+  ],
+  "tarifas_anio": 2026,
+  "proyectos": [
+   {
+    "id": "La Cité",
+    "nombre": "La Cité",
+    "marca": "circulo"
+   },
+   {
+    "id": "Ciento5i",
+    "nombre": "Ciento5i",
+    "marca": "cuadrado"
+   },
+   {
+    "id": "Albura Los Robles",
+    "nombre": "Albura Los Robles",
+    "marca": "rombo"
+   },
+   {
+    "id": "Legacy 116",
+    "nombre": "Legacy 116",
+    "marca": "triangulo"
+   },
+   {
+    "id": "Kasa Polo",
+    "nombre": "Kasa Polo",
+    "marca": "hexagono"
+   },
+   {
+    "id": "NQS 101",
+    "nombre": "NQS 101",
+    "marca": "circulo"
+   },
+   {
+    "id": "Novara 143",
+    "nombre": "Novara 143",
+    "marca": "cuadrado"
+   },
+   {
+    "id": "Arezzo 124",
+    "nombre": "Arezzo 124",
+    "marca": "rombo"
+   },
+   {
+    "id": "BE-122",
+    "nombre": "BE-122",
+    "marca": "triangulo"
+   },
+   {
+    "id": "Loto122",
+    "nombre": "Loto122",
+    "marca": "hexagono"
+   },
+   {
+    "id": "Altus 124",
+    "nombre": "Altus 124",
+    "marca": "circulo"
+   },
+   {
+    "id": "Nidus 95",
+    "nombre": "Nidus 95",
+    "marca": "cuadrado"
+   },
+   {
+    "id": "Area106",
+    "nombre": "Area106",
+    "marca": "rombo"
+   },
+   {
+    "id": "Siento34 Living",
+    "nombre": "Siento34 Living",
+    "marca": "triangulo"
+   }
+  ],
+  "unidades": [
+   {
+    "id": "la-cite-1201",
+    "proyecto": "La Cité",
+    "nombre": "La Cité 1201",
+    "chip": "1201",
+    "area_construida": 34.5,
+    "area_privada": 32.0,
+    "precios": [
+     [
+      "Con bono",
+      416.04
+     ],
+     [
+      "Lista",
+      436.04
+     ]
+    ],
+    "ci": 0.2,
+    "arriendo": 3.2,
+    "administracion": 0.4485,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/la-cite-1201.jpg",
+    "entrega": "~sep-2027",
+    "cotizacion": "2026-10-13",
+    "distribucion": "Tipo B, con acabados: una alcoba separada, cocina lineal con barra y zona de ropas. Render ilustrativo sobre el plano oficial.",
+    "aviso": null
+   },
+   {
+    "id": "ciento5i-501",
+    "proyecto": "Ciento5i",
+    "nombre": "Ciento5i 501",
+    "chip": "501 (29 m²)",
+    "area_construida": 29.23,
+    "area_privada": 26.11,
+    "precios": [
+     [
+      "Cotización",
+      376.976
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": 3.0,
+    "administracion": 0.263,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/ciento5i-tipo-a.jpg",
+    "entrega": "mar-2029",
+    "cotizacion": null,
+    "distribucion": "Tipo A: una alcoba con baño, sala-comedor y cocina en L. Render del 506, misma tipología.",
+    "aviso": null
+   },
+   {
+    "id": "ciento5i-306",
+    "proyecto": "Ciento5i",
+    "nombre": "Ciento5i tipo A (precio 306)",
+    "chip": "Tipo A a precio 306",
+    "area_construida": 29.18,
+    "area_privada": 26.11,
+    "precios": [
+     [
+      "Precio 306",
+      363.411
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": 3.0,
+    "administracion": 0.263,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/ciento5i-tipo-a.jpg",
+    "entrega": "mar-2029",
+    "cotizacion": null,
+    "distribucion": "Tipo A al precio pactado en la 306 (borrador de otro comprador).",
+    "aviso": null
+   },
+   {
+    "id": "ciento5i-304",
+    "proyecto": "Ciento5i",
+    "nombre": "Ciento5i 304",
+    "chip": "304 (34 m²)",
+    "area_construida": 34.42,
+    "area_privada": 31.05,
+    "precios": [
+     [
+      "Cotización",
+      445.434
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": 3.2,
+    "administracion": 0.3098,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/ciento5i-tipo-c.jpg",
+    "entrega": "mar-2029",
+    "cotizacion": null,
+    "distribucion": "Tipo C: apartaestudio abierto, cama en la sala, nicho de escritorio y cocina con barra.",
+    "aviso": null
+   },
+   {
+    "id": "albura-0407",
+    "proyecto": "Albura Los Robles",
+    "nombre": "Albura 0407 (3F)",
+    "chip": "0407 · 3F (38 m²)",
+    "area_construida": 38.0,
+    "area_privada": 33.0,
+    "precios": [
+     [
+      "Cotización",
+      361.1
+     ]
+    ],
+    "ci": 0.32,
+    "arriendo": 2.5,
+    "administracion": 0.38,
+    "seguro": 0.4,
+    "acab": 35.0,
+    "plano": "planos/albura-0407.jpg",
+    "entrega": "2S-2029",
+    "cotizacion": null,
+    "distribucion": "Tipo 3F, obra gris: una alcoba separada por muro, nicho de estudio y cocina lineal.",
+    "aviso": null
+   },
+   {
+    "id": "albura-1503",
+    "proyecto": "Albura Los Robles",
+    "nombre": "Albura 1503 (4A)",
+    "chip": "1503 · 4A (42 m²)",
+    "area_construida": 42.0,
+    "area_privada": 35.0,
+    "precios": [
+     [
+      "Cotización",
+      391.0
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": 2.65,
+    "administracion": 0.42,
+    "seguro": 0.4,
+    "acab": 38.0,
+    "plano": "planos/albura-1503.jpg",
+    "entrega": "2S-2029",
+    "cotizacion": null,
+    "distribucion": "Tipo 4A, obra gris: apartaestudio abierto, cama en el mismo ambiente de la sala.",
+    "aviso": null
+   },
+   {
+    "id": "legacy-116-509",
+    "proyecto": "Legacy 116",
+    "nombre": "Legacy 116 · 509",
+    "chip": "509 · Tipo C (25,6 m²)",
+    "area_construida": 25.61,
+    "area_privada": 23.0,
+    "precios": [
+     [
+      "Cotización",
+      335.72
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": null,
+    "administracion": 0.276,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/legacy-116-509.jpg",
+    "entrega": "3T-2029",
+    "cotizacion": "2026-11-21",
+    "distribucion": "Tipo C, con acabados: interior-medianero.",
+    "aviso": null
+   },
+   {
+    "id": "kasa-polo-217",
+    "proyecto": "Kasa Polo",
+    "nombre": "Kasa Polo · 217",
+    "chip": "217 · K2B (32,3 m²)",
+    "area_construida": 32.28,
+    "area_privada": 28.38,
+    "precios": [
+     [
+      "Cotización",
+      476.094503
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": null,
+    "administracion": null,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/kasa-polo-217.jpg",
+    "entrega": "2S-2027",
+    "cotizacion": "2026-11-18",
+    "distribucion": "Tipo K2B, apartaestudio doble altura, sin parqueadero ni depósito.",
+    "aviso": null
+   },
+   {
+    "id": "nqs-101-301",
+    "proyecto": "NQS 101",
+    "nombre": "NQS 101 · 301",
+    "chip": "301 · Tipo 3 (35,7 m²)",
+    "area_construida": 35.67,
+    "area_privada": 32.8,
+    "precios": [
+     [
+      "Apto",
+      445.9
+     ],
+     [
+      "Apto + garaje",
+      487.9
+     ]
+    ],
+    "ci": 0.4,
+    "arriendo": null,
+    "administracion": null,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/nqs-101-301.jpg",
+    "entrega": "~jun-2028",
+    "cotizacion": "2026-11-22",
+    "distribucion": "Tipo 3: una alcoba separada, dos baños (uno social), cocina lineal y sala en L. Confirmar los dos baños con la sala de ventas.",
+    "aviso": null
+   },
+   {
+    "id": "novara-143-506",
+    "proyecto": "Novara 143",
+    "nombre": "Novara 143 · 506",
+    "chip": "506 (41,3 m²)",
+    "area_construida": 41.28,
+    "area_privada": 39.21,
+    "precios": [
+     [
+      "Apto",
+      483.404796
+     ],
+     [
+      "Apto + parqueadero",
+      513.404796
+     ]
+    ],
+    "ci": 0.4,
+    "arriendo": null,
+    "administracion": null,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/novara-143-506.jpg",
+    "entrega": "dic-2028",
+    "cotizacion": "2026-11-19",
+    "distribucion": "Apartaestudio abierto: cama en el mismo ambiente, cocina con isla, nicho de escritorio y balcón de 1,22 m². Interior.",
+    "aviso": null
+   },
+   {
+    "id": "arezzo-124-216",
+    "proyecto": "Arezzo 124",
+    "nombre": "Arezzo 124 · 216",
+    "chip": "216 (25,2 m²)",
+    "area_construida": 25.15,
+    "area_privada": null,
+    "precios": [
+     [
+      "Cotización",
+      321.0
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": null,
+    "administracion": null,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/arezzo-124-216.jpg",
+    "entrega": "oct-2028",
+    "cotizacion": null,
+    "distribucion": "Apartaestudio.",
+    "aviso": null
+   },
+   {
+    "id": "be-122",
+    "proyecto": "BE-122",
+    "nombre": "BE-122 · 1 alcoba",
+    "chip": "1 alcoba (37 m²)",
+    "area_construida": 37.0,
+    "area_privada": 35.32,
+    "precios": [
+     [
+      "Cotización",
+      330.0
+     ]
+    ],
+    "ci": 0.45,
+    "arriendo": null,
+    "administracion": 0.25,
+    "seguro": 0.4,
+    "acab": null,
+    "plano": "planos/be-122.jpg",
+    "entrega": "feb-2028",
+    "cotizacion": "2026-11-05",
+    "distribucion": "Una alcoba separada con clóset, baño central, cocina con isla y sala-comedor; balcón corrido. Obra gris (el render muestra acabados).",
+    "aviso": "VIS: 175 SMMLV del año de escrituración (la web promete tope $330 M). Falta el costo de acabados."
+   },
+   {
+    "id": "loto-122-407",
+    "proyecto": "Loto122",
+    "nombre": "Loto122 · 407",
+    "chip": "407 Sidney (20,2 m²)",
+    "area_construida": 20.21,
+    "area_privada": null,
+    "precios": [
+     [
+      "Cotización (SMMLV 2026)",
+      245.0
+     ],
+     [
+      "Tope VIS",
+      297.829
+     ]
+    ],
+    "ci": 0.35,
+    "arriendo": null,
+    "administracion": null,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/loto-122-407.jpg",
+    "entrega": "4T-2028",
+    "cotizacion": "2026-11-23",
+    "distribucion": "Apartaestudio con balcón.",
+    "aviso": "VIS: 150 SMMLV a la escrituración, tope $297,8 M."
+   },
+   {
+    "id": "altus-124-206",
+    "proyecto": "Altus 124",
+    "nombre": "Altus 124 · 206",
+    "chip": "206 (18,3 m²)",
+    "area_construida": 18.3,
+    "area_privada": null,
+    "precios": [
+     [
+      "Cotización",
+      249.9
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": null,
+    "administracion": null,
+    "seguro": 0.4,
+    "acab": null,
+    "plano": "planos/altus-124-206.jpg",
+    "entrega": "dic-2027",
+    "cotizacion": "2026-11-21",
+    "distribucion": "Apartaestudio abierto: cama y sala en el mismo ambiente, barra-comedor, cocina lineal, nicho de clóset y baño con ducha. Obra gris (el render muestra acabados).",
+    "aviso": "Precio congelado hasta dic-2027; después, 150 SMMLV. Falta el costo de acabados."
+   },
+   {
+    "id": "nidus-95-601",
+    "proyecto": "Nidus 95",
+    "nombre": "Nidus 95 · 601",
+    "chip": "601 · Tipo C (24,8 m²)",
+    "area_construida": 24.75,
+    "area_privada": 22.07,
+    "precios": [
+     [
+      "Sin dotación",
+      539.108376
+     ],
+     [
+      "Con dotación",
+      551.108376
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": null,
+    "administracion": null,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/nidus-95.jpg",
+    "entrega": "nov-2028",
+    "cotizacion": "2026-11-18",
+    "distribucion": "Loft de doble altura: sala, comedor, cocina y baño abajo; alcoba en mezanine. Confirmar que el plano es del Tipo C.",
+    "aviso": "$21,8 M por m² construido: el más caro de la lista. Fincaraíz lo anunciaba desde $384 M."
+   },
+   {
+    "id": "area106-25",
+    "proyecto": "Area106",
+    "nombre": "Area106 · 25 m²",
+    "chip": "25 m²",
+    "area_construida": 25.0,
+    "area_privada": null,
+    "precios": [
+     [
+      "Cotización",
+      336.0
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": null,
+    "administracion": 0.5,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/area106.jpg",
+    "entrega": "~dic-2028",
+    "cotizacion": null,
+    "distribucion": "Apartaestudio: cama junto al ventanal, cocina lineal, barra-escritorio y baño con ducha.",
+    "aviso": "Estrato 6. Administración $500.000 (~$20.000/m²), la más alta de la lista. Separación 2 % + 28 % en cuotas hasta dic-2028. Calle 106 # 14B-11."
+   },
+   {
+    "id": "siento34-b",
+    "proyecto": "Siento34 Living",
+    "nombre": "Siento34 · 22,26 m²",
+    "chip": "22,26 m²",
+    "area_construida": 22.26,
+    "area_privada": 20.05,
+    "precios": [
+     [
+      "Cotización",
+      260.0
+     ]
+    ],
+    "ci": 0.3,
+    "arriendo": null,
+    "administracion": 0.23,
+    "seguro": 0.4,
+    "acab": 0.0,
+    "plano": "planos/siento34-b.jpg",
+    "entrega": "~dic-2028",
+    "cotizacion": null,
+    "distribucion": "Apartaestudio: alcoba al fondo, baño intermedio, cocina lineal y barra-escritorio a la entrada.",
+    "aviso": "Estrato 5. Cuota inicial (30 %) y administración supuestas."
+   }
+  ],
+  "seleccion_inicial": [
+   "la-cite-1201",
+   "ciento5i-501",
+   "albura-0407"
+  ],
+  "nota": "Arriendos: estimaciones de anuncios de oferta (oct-2026), no cierres; los de La Cité y Ciento5i están en el techo de sus zonas (con los comparables, cada rentabilidad baja ~0,5 puntos). La administración de Ciento5i ($263.000, dato de la asesora) es baja para las amenidades. Albura se entrega en obra gris y su precio puede bajar al tope VIS vigente al escriturar."
  }
 }

@@ -174,6 +174,7 @@ body.micro .pin.proy{border-radius:6px;box-shadow:0 0 0 2px #5b3fa3,0 2px 6px rg
 .grupo{display:flex;gap:8px;align-items:center;padding:3px;border:1px solid var(--line);border-radius:11px}
 .grupo .seg{margin-left:0}
 .tabsep{width:1px;align-self:stretch;background:var(--line)}
+.solos{display:flex;gap:12px;align-items:center;flex-wrap:nowrap}   /* v0.18: las pestañas especiales bajan juntas, nunca una sola */
 .tabs.solo{background:var(--accent-soft)}
 .tabs.solo button.on{color:var(--accent)}
 body.nvr #seg{opacity:.4;pointer-events:none}
@@ -277,6 +278,64 @@ table.nv-pt tr.det .dw{position:sticky;left:16px;max-width:calc(100vw - 150px)}
 .aviso{font-size:12.5px;background:var(--warn-soft);border-radius:8px;padding:6px 10px;margin:0 0 6px}
 i.nv-src{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:1px}i.nv-src.c{background:var(--st-new)}i.nv-src.m{background:var(--st-used)}
 @media (max-width:900px){.nv-proj{grid-template-columns:1fr}details.nv-pr summary,.nv-hdr{grid-template-columns:1fr 1fr 1fr}.nv-pgrid{grid-template-columns:1fr}.nv-hdr{display:none}}
+/* ---------- Rentabilidad por apartamento (v0.18) ---------- */
+:root{--rt-in:#1f9a6a;--rt-gasto:#b6bcb8;--rt-sub:#4c5458;--rt-neg:#d0453f;--rt-best:#1f7a4d;--rt-best-bg:#e6f3ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rt-in:#3fbf8a;--rt-gasto:#69726f;--rt-sub:#c4cbcd;--rt-neg:#ec6b66;--rt-best:#5cc694;--rt-best-bg:#173527}}
+:root[data-theme="dark"]{--rt-in:#3fbf8a;--rt-gasto:#69726f;--rt-sub:#c4cbcd;--rt-neg:#ec6b66;--rt-best:#5cc694;--rt-best-bg:#173527}
+body.solo #seg{opacity:.4;pointer-events:none}body.solo #kpis{display:none}
+.rt{max-width:1500px}
+.rt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px}
+.rt h2{margin:0 0 4px}.rt .sub{margin:0;color:var(--muted);font-size:13px}
+.rt-sel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px 14px;margin-bottom:14px}
+.rt-lab{font:600 11px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rt-grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rt-grp>b{font-weight:600;font-size:12.5px;margin-right:2px}
+.rt-mk{flex:none;vertical-align:-1px;margin-right:6px}
+.rt-chip{color:var(--muted)}.rt-chip.on{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rt-inc{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn);margin-left:2px}
+.rt-leyinc{margin-left:auto;color:var(--muted);font-size:11.5px}
+.rt-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.rt-grid{grid-template-columns:1fr}}
+.rt-izq{display:flex;flex-direction:column;gap:12px}
+.rt-pan{padding:12px 14px}.rt-pan h3{display:flex;align-items:center;margin:0 0 8px;font:600 11.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.rt-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;font-size:12.5px;color:var(--muted)}
+.rt-f input[type=number],.rt-f select{width:118px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:6px;padding:6px 8px;font:12.5px 'JetBrains Mono',monospace;text-align:right}
+.rt-f select{width:auto;max-width:170px;text-align:left}
+.rt-f input::placeholder{color:var(--warn);opacity:1}
+.rt-v{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed var(--line);font-size:12.5px}.rt-v span{color:var(--muted)}.rt-v b{font-weight:500}
+.rt-h{margin:6px 0 0;color:var(--muted);font-size:11.5px}
+.rt-der{display:flex;flex-direction:column;gap:14px;min-width:0}.rt-der>.card{padding:14px}
+.rt-ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin-bottom:10px}.rt-ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rt-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.rt-col h4{display:flex;align-items:center;gap:0;margin:0 0 8px;font-size:14px}.rt-col h4 .mono{margin-left:8px;color:var(--muted);font-weight:400}
+.rt-plano{position:relative;height:330px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:62px 10px 10px;cursor:zoom-in}
+.rt-plano img{width:100%;height:100%;object-fit:contain;display:block}
+.rt-plano.vacio{cursor:default;background:repeating-linear-gradient(135deg,#fafafa 0 10px,#f2f2f2 10px 20px)}
+.rt-sinplano{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#6b7075;font-size:13px;text-align:center;border:1.5px dashed #c9c9c9;border-radius:8px}
+.rt-sinplano small{font:11px 'JetBrains Mono',monospace;margin-top:4px;color:#9a9a9a}
+.rt-area{position:absolute;top:10px;left:10px;background:#fff;border:1px solid #e4e2dc;border-radius:8px;padding:5px 9px;color:#1b1d1f;line-height:1.1}
+.rt-area b{font-size:26px;font-weight:500}.rt-area b small{font-size:11px;margin-left:1px}
+.rt-area>span,.rt-area em span{display:block;font:600 9.5px Inter;letter-spacing:.07em;text-transform:uppercase;color:#6b7075}
+.rt-area em{display:block;font-style:normal;font-size:12px;margin-top:3px}.rt-area em span{display:inline;margin-left:3px}
+.rt-lupa{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:8px;border:1px solid #e4e2dc;background:#fff;color:#1b1d1f;font-size:18px;cursor:zoom-in}
+.rt-dist{font-size:12.5px;color:var(--muted);margin:8px 0;min-height:34px}.rt-dist b{color:var(--warn);font-weight:600}
+.rt-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.rt-k{background:var(--soft);border-radius:8px;padding:9px 11px}.rt-k span{display:block;font-size:11.5px;color:var(--muted)}.rt-k b{font-size:18px;font-weight:500}.rt-k b.neg{color:var(--rt-neg)}
+.rt-cas{width:100%;height:auto;display:block}
+.rt-cas text{fill:var(--muted);font-size:10.5px;font-family:Inter,system-ui,sans-serif}.rt-cas text.ink{fill:var(--ink)}.rt-cas text.b{font-weight:700}.rt-cas text.mono{font-family:'JetBrains Mono',monospace;font-size:10px}
+.rt-falta{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:6px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+.rt-h3{margin:0 0 2px;font-size:15px;text-transform:none;letter-spacing:0}
+table.rt-tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+table.rt-tab th{text-align:right;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}table.rt-tab th:first-child{text-align:left}
+table.rt-tab td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}table.rt-tab td:first-child{text-align:left;color:var(--muted);font-family:Inter}
+table.rt-tab tr.b td{font-weight:600}table.rt-tab tr.b td:first-child{color:var(--ink)}
+table.rt-tab td.best{color:var(--rt-best);background:var(--rt-best-bg);font-weight:600}
+.rt-nota{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+#rt-dlg{border:0;padding:0;background:transparent;width:96vw;height:94vh;max-width:none;max-height:none}
+#rt-dlg::backdrop{background:rgba(10,12,14,.86)}
+.rt-dlg-top{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:6px 4px 10px}.rt-dlg-top span{display:flex;gap:8px}
+.rt-dlg-img{height:calc(100% - 52px);overflow:auto;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px}
+.rt-dlg-img img{max-width:100%;max-height:100%;object-fit:contain}
+#rt-dlg.real .rt-dlg-img{display:block}#rt-dlg.real .rt-dlg-img img{max-width:none;max-height:none}
 </style>
 </head>
 <body>
@@ -292,10 +351,12 @@ i.nv-src{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-al
     <button data-v="sup">Supuestos</button>
     <button data-v="est">Estadísticas</button>
   </nav>
-  <div class="seg" id="seg" title="Aplica a las pestañas de la izquierda; Nuevo vs Reventa no usa segmentos"><button data-s="estandar" class="on" title="Tipologías y usados de 30 m² construidos o más">Estándar · ≥ 30 m²</button><button data-s="micro" title="Micro-apartaestudios de 18 a 30 m² (tipo Alma 72), pensados para renta corta">Micro · &lt; 30 m²</button></div>
+  <div class="seg" id="seg" title="Aplica a las pestañas de la izquierda; Nuevo vs Reventa y Detalle Proyecto Nuevo no usan segmentos"><button data-s="estandar" class="on" title="Tipologías y usados de 30 m² construidos o más">Estándar · ≥ 30 m²</button><button data-s="micro" title="Micro-apartaestudios de 18 a 30 m² (tipo Alma 72), pensados para renta corta">Micro · &lt; 30 m²</button></div>
   </div>
   <div class="tabsep"></div>
-  <nav class="tabs solo" id="tabs2"><button data-v="nvr">Nuevo vs Reventa</button></nav>
+  <div class="solos"><nav class="tabs solo" id="tabs2"><button data-v="nvr">Nuevo vs Reventa</button></nav>
+  <div class="tabsep"></div>
+  <nav class="tabs solo" id="tabs3"><button data-v="rent" title="Cotización + plano amoblado de cada apartamento, con su rentabilidad lado a lado">Detalle Proyecto Nuevo</button></nav></div>
   <div class="kpis" id="kpis"></div>
 </header>
 <main>
@@ -310,6 +371,7 @@ i.nv-src{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-al
   <section class="view" id="v-sup"></section>
   <section class="view" id="v-est"></section>
   <section class="view" id="v-nvr"></section>
+  <section class="view" id="v-rent"></section>
 </main>
 <div id="st-tip"></div>
 
@@ -390,6 +452,12 @@ const ZONAS = [
    desc:'Al norte de Pasadena, entre Av. Suba y Autopista Norte (Alhambra, Batán)', poly:[[4.7066, -74.0544], [4.69976, -74.05557], [4.70076, -74.06044], [4.70088, -74.06107], [4.70064, -74.06113], [4.70067, -74.06125], [4.70098, -74.06284], [4.70106, -74.06342], [4.70132, -74.06338], [4.70096, -74.06147], [4.70147, -74.06418], [4.70237, -74.06643], [4.70368, -74.06531], [4.70518, -74.06467], [4.70878, -74.06419]]},
   {id:'sba', nombre:'Santa Bárbara', ciudad:'Bogotá', color:'#457b9d', estrato:5, base_m2:9.0e6, admin_m2:7400, arriendo_m2:46000, adr:{1:210000,2:290000,3:370000}, ocup:.60,
    desc:'Al norte de Navarra, de la Autopista Norte hacia la Cra. 7 (Santa Bárbara Occidental y Central)', poly:[[4.69822, -74.04839], [4.69832, -74.04862], [4.69837, -74.04888], [4.69852, -74.04884], [4.6989, -74.05009], [4.69963, -74.05473], [4.70661, -74.05354], [4.70537, -74.0489], [4.70389, -74.04362], [4.70373, -74.03824], [4.70405, -74.03633], [4.70331, -74.03326], [4.6995, -74.03501], [4.69522, -74.03715], [4.69636, -74.04187], [4.69776, -74.04635], [4.69836, -74.04834]]},
+  {id:'usa', nombre:'Usaquén – Santa Bárbara Oriental', ciudad:'Bogotá', color:'#8d6e3f', estrato:5, base_m2:9.0e6, admin_m2:7400, arriendo_m2:46000, adr:{1:210000,2:290000,3:370000}, ocup:0.6,   // supuestos copiados de 'sba' (v4, sin medir)
+   desc:'Cl. 116–124 a lado y lado de la Cra. 7 (Usaquén, Santa Bárbara Oriental). Nombre provisional.', poly:[[4.70036, -74.03421], [4.69509, -74.03704], [4.69383, -74.03343], [4.69782, -74.03108], [4.69913, -74.02932], [4.70182, -74.02871], [4.70326, -74.03291]]},
+  {id:'pra', nombre:'Prado Veraniego – Spring', ciudad:'Bogotá', color:'#9c6644', estrato:4, base_m2:7.4e6, admin_m2:5600, arriendo_m2:39000, adr:{1:150000,2:210000,3:270000}, ocup:0.52,   // supuestos copiados de 'pas' (v4, sin medir)
+   desc:'Cl. 127–147 al occidente de la Autopista Norte (Prado Veraniego, Spring). Nombre provisional.', poly:[[4.72549, -74.05706], [4.71815, -74.06138], [4.7095, -74.06442], [4.70861, -74.06219], [4.70807, -74.05956], [4.70696, -74.05432], [4.72341, -74.05138]]},
+  {id:'ced', nombre:'Cedritos – Los Cedros – Contador', ciudad:'Bogotá', color:'#5e548e', estrato:4, base_m2:7.4e6, admin_m2:5600, arriendo_m2:39000, adr:{1:150000,2:210000,3:270000}, ocup:0.52,   // supuestos copiados de 'pas' (v4, sin medir)
+   desc:'Cl. 127–155 entre la Autopista Norte y la Cra. 7/9 (Cedritos, Los Cedros, Contador, La Calleja). Nombre provisional.', poly:[[4.73738, -74.04832], [4.7193, -74.05115], [4.70701, -74.05324], [4.70565, -74.04876], [4.7179, -74.04712], [4.71565, -74.04066], [4.71186, -74.02935], [4.71993, -74.02745], [4.7277, -74.02486], [4.73368, -74.0373], [4.73645, -74.04344]]},
   {id:'can', nombre:'Cañaveral – El Bosque', ciudad:'Bucaramanga', color:'#2b6cb0', estrato:5, base_m2:5.4e6, admin_m2:4300, arriendo_m2:28000, adr:{1:170000,2:230000,3:290000}, ocup:.55,
    desc:'Cañaveral, FOSCAL/FOSUNAB, El Bosque (Floridablanca)', poly:[[7.0731, -73.11204], [7.06931, -73.11717], [7.06575, -73.12105], [7.06123, -73.1153], [7.06231, -73.10832], [7.0636, -73.10393], [7.06379, -73.09618], [7.06614, -73.09907], [7.06896, -73.10294], [7.07149, -73.10578], [7.07285, -73.10747], [7.0751, -73.1087]]}
 ];
@@ -1538,12 +1606,182 @@ function renderKPIs(){
    <div class="kpi"><b>${pct(median(pr))}</b><span>Sobreprecio real med.</span></div>
    <div class="kpi"><b>${hoy}</b><span>Detectados hoy</span></div>`;
 }
-function renderAll(withSup=true){
-  renderKPIs(); renderFiltros(); renderMapa(); renderDetalle(); renderTabla(); renderUsados(); renderFeed(); renderEst(); renderNvr(); if(withSup) renderSup();
+/* ---------- Detalle Proyecto Nuevo (v0.18): rentabilidad por apartamento ----------
+   Datos: config/rentabilidad.toml (+ planos en web/planos/) -> dashboard.json["rentabilidad"] (pipeline/rentabilidad.py).
+   Cálculo: idéntico al handoff Borrador2 (sección 4); cifras de control en la sección 7. */
+let RENT = null;   // lo llena cargarDatos() con d.rentabilidad
+const RT_COL = {light:['#2367c4','#d4622a','#6250d6','#c2477e','#a07a00','#1f8a8a','#7a5c3e','#3d7a2e','#b0403a','#5a6b8c','#8c4fa8'],
+                dark: ['#5c9bec','#ec8250','#9085e9','#e07aa6','#d8a92a','#4cc0c0','#c09a74','#7cc36a','#ec7a72','#94a6c8','#c08ce0']};
+const RT_FORMAS = {circulo:'<circle cx="6" cy="6" r="5"/>', cuadrado:'<rect x="1.5" y="1.5" width="9" height="9"/>',
+  rombo:'<polygon points="6,0.5 11.5,6 6,11.5 0.5,6"/>', triangulo:'<polygon points="6,1 11.5,11 0.5,11"/>',
+  hexagono:'<polygon points="3,1 9,1 12,6 9,11 3,11 0,6"/>'};
+const RS = {sel:null, g:null, u:{}};
+let rtT=null; const rtLater = () => { clearTimeout(rtT); rtT=setTimeout(renderRent,0); };   // evita redibujar dentro de blur/change          // estado: selección, supuestos comunes, valores editados por unidad
+const rtDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+
+/* ----- cálculo (copiado del handoff, sección 4) ----- */
+function rtPmt(P, tasaEA, anos){ const i=Math.pow(1+tasaEA/100,1/12)-1, n=anos*12; return i===0 ? P/n : P*i/(1-Math.pow(1+i,-n)); }
+function rtPredial(precio, g){ const av=precio*g.ava/100; const t=RENT.tarifas_predial.find(([lim])=>lim===null||av<=lim)[1]; return av*t/1000*(g.pp?0.9:1); }
+function rtFaltan(u, s){
+  const f=[]; if(!u.plano) f.push('plano amoblado'); if(s.arriendo==null) f.push('arriendo'); if(s.administracion==null) f.push('administración');
+  if(s.acab==null) f.push('acabados (obra gris)'); return f;
 }
-document.querySelectorAll('#tabs button, #tabs2 button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#tabs button, #tabs2 button').forEach(x=>x.classList.toggle('on',x===b));
+function rtCalc(u, s, g){
+  const precio=u.precios[s.precioIdx][1];
+  if(s.arriendo==null || s.administracion==null || s.acab==null) return null;   // incompleta: no se calcula
+  const r=s.arriendo, adm=s.administracion, bruto=12*r, admAno=12*adm, vac=g.vac*r;
+  const com=g.com/100*(r-adm)*(12-g.vac), mant=g.man/100*bruto, pred=rtPredial(precio,g), seg=s.seguro;
+  const noi0=bruto-admAno-vac-com-mant-pred-seg, renta=Math.max(noi0,0)*g.ren/100, noi=noi0-renta;
+  const cuotaMes=rtPmt((1-u.ci)*precio,g.rate,g.years), hipoteca=12*cuotaMes, flujo=noi-hipoteca;
+  const capital=u.ci*precio+g.esc/100*precio+(s.acab||0);
+  return {precio,bruto,admAno,vac,com,mant,pred,seg,renta,noi,cuotaMes,hipoteca,flujo,capital,
+    rentBruta:bruto/precio*100, rentNeta:noi/precio*100, flujoMes:flujo/12, sobreCapital:flujo/capital*100, precioM2:precio/u.area_construida};
+}
+
+/* ----- formato ----- */
+const rtN = (v,d=1) => v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const rtM = (v,d=1) => v==null ? '—' : (v<0?'−':'')+'$'+rtN(Math.abs(v),d)+' M';
+const rtP = (v,d=1) => v==null ? '—' : (v<0?'−':'')+rtN(Math.abs(v),d)+' %';
+const rtA = v => v==null ? '—' : v.toLocaleString('es-CO',{maximumFractionDigits:2});
+const rtEsc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function rtInit(){
+  if(RS.g) return;
+  RS.g = {...RENT.supuestos};
+  let sel=null; try{ sel=JSON.parse(localStorage.getItem('rt-sel')||'null'); }catch(e){}
+  RS.sel = new Set((sel||RENT.seleccion_inicial).filter(id=>RENT.unidades.some(u=>u.id===id)));
+  RENT.unidades.forEach(u=>RS.u[u.id]={precioIdx:0, arriendo:u.arriendo, administracion:u.administracion, seguro:u.seguro, acab:u.acab});
+}
+function rtProy(id){ const i=RENT.proyectos.findIndex(p=>p.id===id); return {...RENT.proyectos[i], col:RT_COL[rtDark()?'dark':'light'][i%11]}; }
+function rtMarca(pid, s=12){ const p=rtProy(pid); return `<svg class="rt-mk" width="${s}" height="${s}" viewBox="0 0 12 12" fill="${p.col}">${RT_FORMAS[p.marca]||RT_FORMAS.circulo}</svg>`; }
+
+/* ----- cascada horizontal (SVG, escala compartida) ----- */
+function rtCascada(c, dom){
+  const filas=[['Arriendo bruto',0,c.bruto,'in'],['Administración',-c.admAno],['Vacancia',-c.vac],['Comisión',-c.com],['Mantenimiento',-c.mant],
+               ['Predial',-c.pred],['Seguro',-c.seg]];
+  if(RS.g.ren>0) filas.push(['Impuesto renta',-c.renta]);
+  let acc=c.bruto; const bars=[{l:'Arriendo bruto',a:0,b:c.bruto,t:'in',v:c.bruto}];
+  filas.slice(1).forEach(([l,d])=>{ bars.push({l,a:acc,b:acc+d,t:'gasto',v:d}); acc+=d; });
+  bars.push({l:'Ingreso neto',a:0,b:c.noi,t:'sub',v:c.noi,bold:1});
+  bars.push({l:'Hipoteca',a:c.noi,b:c.noi-c.hipoteca,t:'neg',v:-c.hipoteca});
+  bars.push({l:'Flujo neto',a:0,b:c.flujo,t:c.flujo<0?'neg':'in',v:c.flujo,bold:1});
+  const W=300, L=96, R=58, rowH=27, T=20, H=T+bars.length*rowH+4, [lo,hi]=dom, x=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+  let g='';
+  for(let t=lo;t<=hi+1e-9;t+=(hi-lo)<=40?10:20){ g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T-4}" y2="${H}" stroke="${t===0?'var(--ink)':'var(--st-grid)'}" ${t===0?'stroke-width="1"':''}/><text x="${x(t)}" y="${T-8}" text-anchor="middle">${t<0?'−':''}$${Math.abs(t)}</text>`; }
+  bars.forEach((b,i)=>{ const y=T+i*rowH+5, x1=x(Math.min(b.a,b.b)), x2=x(Math.max(b.a,b.b)), w=Math.max(x2-x1,1.5);
+    g+=`<text x="${L-8}" y="${y+11}" text-anchor="end" class="${b.bold?'ink b':''}">${b.l}</text>`;
+    g+=`<rect x="${x1}" y="${y}" width="${w}" height="15" rx="2" fill="var(--rt-${b.t})"/>`;
+    g+=`<text x="${x2+5}" y="${y+11}" class="ink mono">${rtM(b.v)}</text>`; });
+  return `<svg class="rt-cas" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cascada de rentabilidad">${g}</svg>`;
+}
+
+function renderRent(){
+  const el=$('#v-rent'); if(!el) return;
+  if(!RENT){ el.innerHTML=`<div class="page rt"><h2>Detalle Proyecto Nuevo</h2><div class="empty">Sin cotizaciones cargadas. Agrega unidades en <code>config/rentabilidad.toml</code> y corre <code>vivienda exportar</code>.</div></div>`; return; }
+  rtInit();
+  const g=RS.g, U=RENT.unidades, sel=U.filter(u=>RS.sel.has(u.id));
+  const C={}; sel.forEach(u=>C[u.id]=rtCalc(u,RS.u[u.id],g));
+  const okU=sel.filter(u=>C[u.id]);
+  // escala común de las cascadas: mín/máx de todas las elegidas, redondeado a decenas
+  let lo=0, hi=10; okU.forEach(u=>{ const c=C[u.id]; lo=Math.min(lo,c.flujo,c.noi-c.hipoteca); hi=Math.max(hi,c.bruto); });
+  const dom=[Math.floor(lo/10)*10, Math.ceil(hi/10)*10];
+
+  // chips agrupados por proyecto (orden de la lista de unidades)
+  const grupos=RENT.proyectos.map(p=>({p,us:U.filter(u=>u.proyecto===p.id)})).filter(x=>x.us.length);
+  const chips=grupos.map(({p,us})=>`<span class="rt-grp">${rtMarca(p.id)}<b>${rtEsc(p.nombre)}</b>${us.map(u=>{
+      const f=rtFaltan(u,RS.u[u.id]);
+      return `<button class="chip rt-chip${RS.sel.has(u.id)?' on':''}" data-u="${u.id}" title="${f.length?'Falta: '+f.join(', '):'Completa'}">${rtEsc(u.chip)}${f.length?'<i class="rt-inc" aria-label="incompleta"></i>':''}</button>`;}).join('')}</span>`).join('');
+
+  const fld=(uid,k,lab,step,val)=>`<label class="rt-f"><span>${lab}</span><input type="number" step="${step}" data-uid="${uid}" data-k="${k}" value="${val??''}" placeholder="falta"></label>`;
+  const gfld=(k,lab,step)=>`<label class="rt-f"><span>${lab}</span><input type="number" step="${step}" data-g="${k}" value="${g[k]}"></label>`;
+  const gsel=(k,lab,opts)=>`<label class="rt-f"><span>${lab}</span><select data-g="${k}">${opts.map(o=>`<option${o==g[k]?' selected':''} value="${o}">${rtN(o,o%1?1:0)}</option>`).join('')}</select></label>`;
+  const val=(lab,v)=>`<div class="rt-v"><span>${lab}</span><b class="mono">${v}</b></div>`;
+
+  const panelesU=sel.map(u=>{ const s=RS.u[u.id], c=C[u.id], p=u.precios[s.precioIdx][1];
+    return `<div class="card rt-pan"><h3>${rtMarca(u.proyecto)}${rtEsc(u.nombre)}</h3>
+      ${u.precios.length>1?`<label class="rt-f"><span>Precio</span><select data-uid="${u.id}" data-k="precioIdx">${u.precios.map(([l,v],i)=>`<option value="${i}"${i===s.precioIdx?' selected':''}>${rtEsc(l)} · ${rtM(v)}</option>`).join('')}</select></label>`:''}
+      ${fld(u.id,'arriendo','Arriendo todo incluido (mes)',0.05,s.arriendo)}
+      ${fld(u.id,'administracion','Administración (mes)',0.01,s.administracion)}
+      ${fld(u.id,'seguro','Seguro (año)',0.05,s.seguro)}
+      ${(u.acab!==0)?fld(u.id,'acab','Acabados por tu cuenta',1,s.acab):''}
+      ${val('Precio',rtM(p))}${val('Cuota inicial / crédito',`${Math.round(u.ci*100)} % / ${Math.round((1-u.ci)*100)} %`)}
+      ${u.cotizacion?val('Cotización',u.cotizacion):''}</div>`; }).join('');
+  const comunes=`
+    <div class="card rt-pan"><h3>Compra</h3>${gfld('esc','Gastos de escritura (% del precio)',0.1)}<p class="rt-h">Cuota inicial según la cotización de cada proyecto; el resto es crédito.</p></div>
+    <div class="card rt-pan"><h3>Operación</h3>${gsel('vac','Meses vacíos al año',[0,0.5,1,1.5,2,3])}${gfld('com','Comisión inmobiliaria (% del canon)',1)}${gfld('man','Mantenimiento (% del arriendo)',0.5)}${gfld('ren','Impuesto de renta (% del ingreso neto)',1)}</div>
+    <div class="card rt-pan"><h3>Predial</h3>${gfld('ava','Avalúo catastral (% del precio)',5)}
+      <label class="rt-f"><span>Descuento pronto pago (10 %)</span><input type="checkbox" data-g="pp"${g.pp?' checked':''}></label>
+      ${sel.map(u=>val(rtEsc(u.nombre),rtM(rtPredial(u.precios[RS.u[u.id].precioIdx][1],g),2)+'/año')).join('')}
+      <p class="rt-h">Tarifas residenciales de Bogotá ${RENT.tarifas_anio} (Res. SDH-000194 de 2025), por rango de avalúo.</p></div>
+    <div class="card rt-pan"><h3>Crédito</h3>${gfld('rate','Tasa (% E.A.)',0.25)}${gsel('years','Plazo (años)',[15,20,25,30])}
+      ${sel.map(u=>val(`${rtEsc(u.nombre)} (${Math.round((1-u.ci)*100)} %)`,rtM(rtPmt((1-u.ci)*u.precios[RS.u[u.id].precioIdx][1],g.rate,g.years),2)+'/mes')).join('')}</div>`;
+
+  const kpi=(l,v,neg)=>`<div class="rt-k"><span>${l}</span><b class="mono${neg?' neg':''}">${v}</b></div>`;
+  const cols=sel.map(u=>{ const s=RS.u[u.id], c=C[u.id], f=rtFaltan(u,s), p=u.precios[s.precioIdx][1];
+    const plano = u.plano
+      ? `<div class="rt-plano" data-zoom="${u.id}"><img src="${rtEsc(u.plano)}" alt="Plano de ${rtEsc(u.nombre)}" loading="lazy">`
+      : `<div class="rt-plano vacio"><div class="rt-sinplano">Falta el plano amoblado<small>vivienda plano ARCHIVO ${rtEsc(u.id)}</small></div>`;
+    return `<div class="rt-col">
+      <h4>${rtMarca(u.proyecto)}${rtEsc(u.nombre)} <span class="mono">${rtM(p)}</span></h4>
+      ${plano}<div class="rt-area"><b class="mono">${rtA(u.area_construida)}<small>m²</small></b><span>construida</span>${u.area_privada?`<em class="mono">${rtA(u.area_privada)} m² <span>privada</span></em>`:''}</div>
+        ${u.plano?`<button class="rt-lupa" data-zoom="${u.id}" aria-label="Ampliar plano">⌕</button>`:''}</div>
+      <p class="rt-dist">${rtEsc(u.distribucion||'')}${u.aviso?` <b>${rtEsc(u.aviso)}</b>`:''}</p>
+      ${c ? `<div class="rt-kpis">${kpi('Rentabilidad neta',rtP(c.rentNeta),c.rentNeta<0)}${kpi('Flujo al mes',rtM(c.flujoMes,2),c.flujoMes<0)}${kpi('Sobre tu capital',rtP(c.sobreCapital),c.sobreCapital<0)}${kpi('Precio por m²',rtM(c.precioM2,2))}</div>${rtCascada(c,dom)}`
+          : `<div class="rt-kpis">${kpi('Precio por m²',rtM(p/u.area_construida,2))}${kpi('Cuota inicial',rtM(u.ci*p))}</div>
+             <div class="rt-falta"><b>Sin cálculo de rentabilidad.</b> Falta: ${f.filter(x=>x!=='plano amoblado').join(', ')||'—'}.<br>Complétalo en el panel de la izquierda (temporal) o en <code>config/rentabilidad.toml</code>.</div>`}
+    </div>`; }).join('');
+
+  // tabla lado a lado
+  const filas=[['Precio',u=>rtM(C[u.id]?.precio??u.precios[RS.u[u.id].precioIdx][1]),null],
+    ['Precio por m² construido',u=>{const p=u.precios[RS.u[u.id].precioIdx][1]/u.area_construida; return [rtM(p,2),p];},'min'],
+    ['Arriendo todo incluido (mes)',u=>rtM(RS.u[u.id].arriendo,2),null],
+    ['Rentabilidad bruta',u=>C[u.id]?[rtP(C[u.id].rentBruta),C[u.id].rentBruta]:'—','max'],
+    ['Ingreso neto operativo (año)',u=>rtM(C[u.id]?.noi),null],
+    ['Rentabilidad neta',u=>C[u.id]?[rtP(C[u.id].rentNeta),C[u.id].rentNeta]:'—','max',1],
+    ['Hipoteca (año)',u=>rtM(C[u.id]?.hipoteca),null],
+    ['Flujo neto al mes',u=>C[u.id]?[rtM(C[u.id].flujoMes,2),C[u.id].flujoMes]:'—','max'],
+    ['Capital propio',u=>rtM(C[u.id]?.capital),null],
+    ['Sobre tu capital',u=>C[u.id]?[rtP(C[u.id].sobreCapital),C[u.id].sobreCapital]:'—','max',1],
+    ['Entrega',u=>rtEsc(u.entrega||'—'),null]];
+  const tabla=`<table class="rt-tab"><thead><tr><th></th>${sel.map(u=>`<th>${rtMarca(u.proyecto)}${rtEsc(u.nombre)}</th>`).join('')}</tr></thead><tbody>${filas.map(([l,fn,crit,bold])=>{
+      const cel=sel.map(fn), nums=cel.map(c=>Array.isArray(c)?c[1]:null), cand=nums.filter(v=>v!=null);
+      const best= crit && cand.length>=2 ? (crit==='min'?Math.min(...cand):Math.max(...cand)) : null;
+      return `<tr class="${bold?'b':''}"><td>${l}</td>${cel.map((c,i)=>`<td class="mono${best!=null&&nums[i]===best?' best':''}">${Array.isArray(c)?c[0]:c}</td>`).join('')}</tr>`;}).join('')}</tbody></table>`;
+
+  el.innerHTML=`<div class="page rt">
+    <div class="rt-head"><div><h2>Detalle Proyecto Nuevo</h2><p class="sub">Rentabilidad por apartamento: un año típico con el apartamento arrendado. Cifras en millones de pesos. Elige los apartamentos a comparar y ajusta los supuestos a la izquierda.</p></div>
+      <button class="chip" id="rt-reset">Restablecer supuestos</button></div>
+    <div class="card rt-sel"><span class="rt-lab">Comparar</span>${chips}<span class="rt-leyinc"><i class="rt-inc"></i> incompleta: falta plano, arriendo o administración</span></div>
+    ${sel.length?`<div class="rt-grid"><aside class="rt-izq">${panelesU}${comunes}</aside>
+      <div class="rt-der"><div class="card"><div class="rt-ley"><span><i style="background:var(--rt-in)"></i>Arriendo</span><span><i style="background:var(--rt-gasto)"></i>Gastos de operación</span><span><i style="background:var(--rt-sub)"></i>Ingreso neto operativo</span><span><i style="background:var(--rt-neg)"></i>Hipoteca y flujo negativo</span></div>
+        <div class="rt-cols">${cols}</div></div>
+        <div class="card"><h3 class="rt-h3">Lado a lado</h3><p class="sub">En verde, el mejor valor de cada fila entre los apartamentos con cálculo.</p><div class="scroll">${tabla}</div></div>
+        <p class="rt-nota">En la cascada, “Ingreso neto” es el ingreso neto operativo, antes de la hipoteca. Rentabilidad neta = ingreso neto operativo ÷ precio. Sobre tu capital = flujo neto anual ÷ (cuota inicial + gastos de escritura + acabados que pagues tú). La vacancia resta meses completos de arriendo; la administración se paga los 12 meses. La comisión se calcula sobre el canon sin administración. No incluye valorización ni el tiempo hasta la entrega. ${rtEsc(RENT.nota||'')}</p>
+      </div></div>`:`<div class="empty">Elige al menos un apartamento arriba.</div>`}
+    <dialog id="rt-dlg"><div class="rt-dlg-top"><b id="rt-dlg-t"></b><span><button class="chip" id="rt-dlg-fit">Tamaño real</button><button class="chip" id="rt-dlg-x">Cerrar</button></span></div><div class="rt-dlg-img"><img id="rt-dlg-img" alt=""></div></dialog>
+  </div>`;
+
+  // eventos
+  el.querySelectorAll('.rt-chip').forEach(b=>b.onclick=()=>{ const id=b.dataset.u; RS.sel.has(id)?RS.sel.delete(id):RS.sel.add(id);
+    try{ localStorage.setItem('rt-sel',JSON.stringify([...RS.sel])); }catch(e){} renderRent(); });
+  el.querySelectorAll('[data-uid]').forEach(i=>i.onchange=()=>{ const s=RS.u[i.dataset.uid], k=i.dataset.k;
+    s[k] = k==='precioIdx' ? +i.value : (i.value===''?null:+i.value); rtLater(); });
+  el.querySelectorAll('[data-g]').forEach(i=>i.onchange=()=>{ RS.g[i.dataset.g] = i.type==='checkbox' ? i.checked : +i.value; rtLater(); });
+  $('#rt-reset').onclick=()=>{ RS.g={...RENT.supuestos}; RENT.unidades.forEach(u=>RS.u[u.id]={precioIdx:0,arriendo:u.arriendo,administracion:u.administracion,seguro:u.seguro,acab:u.acab}); renderRent(); };
+  const dlg=$('#rt-dlg');
+  el.querySelectorAll('[data-zoom]').forEach(z=>z.onclick=()=>{ const u=U.find(x=>x.id===z.dataset.zoom);
+    $('#rt-dlg-t').textContent=`${u.nombre} · ${rtA(u.area_construida)} m² construida`; $('#rt-dlg-img').src=u.plano; dlg.classList.remove('real'); $('#rt-dlg-fit').textContent='Tamaño real'; dlg.showModal(); });
+  $('#rt-dlg-x').onclick=()=>dlg.close();
+  $('#rt-dlg-fit').onclick=()=>{ const r=dlg.classList.toggle('real'); $('#rt-dlg-fit').textContent=r?'Ajustar a pantalla':'Tamaño real'; };
+  dlg.onclick=e=>{ if(e.target===dlg || e.target.classList.contains('rt-dlg-img')) dlg.close(); };
+}
+function renderAll(withSup=true){
+  renderKPIs(); renderFiltros(); renderMapa(); renderDetalle(); renderTabla(); renderUsados(); renderFeed(); renderEst(); renderNvr(); renderRent(); if(withSup) renderSup();
+}
+document.querySelectorAll('#tabs button, #tabs2 button, #tabs3 button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button, #tabs2 button, #tabs3 button').forEach(x=>x.classList.toggle('on',x===b));
   document.body.classList.toggle('nvr', b.dataset.v==='nvr');
+  document.body.classList.toggle('solo', b.dataset.v==='nvr'||b.dataset.v==='rent');
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+b.dataset.v));
   if(b.dataset.v==='mapa') setTimeout(()=>map.invalidateSize(),50);
 });
@@ -1566,7 +1804,7 @@ async function cargarDatos(){
     COMP_UT = USADOS_TODOS; COMP_U = USADOS;
     if(d.generado) HOY = d.generado.slice(0,10);
     PENDIENTES = {sin_ubicar:d.sin_ubicar||[], fuera:d.fuera_de_zonas||[]};
-    GENERADO = d.generado; MODO = 'real'; NVR = d.nuevo_vs_reventa || null;
+    GENERADO = d.generado; MODO = 'real'; NVR = d.nuevo_vs_reventa || null; RENT = d.rentabilidad || null;
     $('#modo').textContent = USADOS.length ? 'DATOS REALES' : 'DATOS REALES · USADOS PENDIENTES';
     $('#subtitulo').textContent = `≤ ${fM(PARAMS.precio_max)} · ${USADOS.length} usados · act. ${new Date(GENERADO).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'})}`;
   }catch(e){ console.warn('Sin dashboard.json: modo demo.', e); }

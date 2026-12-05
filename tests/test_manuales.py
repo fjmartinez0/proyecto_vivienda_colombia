@@ -16,7 +16,10 @@ class TestManuales(unittest.TestCase):
         ids = {m["id"] for m in self.manuales}
         self.assertEqual(ids, {"lumina-77", "la-cite", "street-52", "distrito-kb", "mava-92", "heritage-97", "torres-del-valle", "verona-amarilo", "viu-park-home",
                                "alma-72", "ivin-refugio", "ivin-lago", "palco", "loto-122", "edificio-balmes", "altus-124",
-                               "64-estorias", "kobe-50", "reserva-26", "g95"})
+                               "64-estorias", "kobe-50", "reserva-26", "g95",
+                               # lote 05-dic-2026
+                               "kasa-polo", "legacy-116", "nqs-101", "siento34", "novara-143", "arezzo-124",
+                               "nidus-95", "solara-93", "be-122", "area106"})
         zonas = {z["properties"]["id"] for z in cargar_zonas()["features"]}
         for m in self.manuales:
             self.assertTrue(set(m.get("zonas", [])) <= zonas, m["id"])
@@ -25,7 +28,8 @@ class TestManuales(unittest.TestCase):
         ts = manual.tipologias(self.manuales)
         ok, desc = filtros.aplicar(ts, Filtros(precio_max=600_000_000, area_min=30))
         self.assertEqual(len(ok), len(ts) - sum(desc.values()))   # sin precio no descarta (Lumina, Street 52)
-        self.assertEqual(dict(desc), {"sobre tope de precio": 2})   # Heritage 97: los tipos de 25 y 27,6 m² ahora son micro
+        # Heritage 97 (2) + Legacy 116 de 60 m² ($829 M) + Novara 143 de 84 m² ($950 M)
+        self.assertEqual(dict(desc), {"sobre tope de precio": 4})
         self.assertTrue(all(t.proyecto_clave.startswith("manual:") for t in ts))
 
     def test_integracion_completa(self):
@@ -35,9 +39,10 @@ class TestManuales(unittest.TestCase):
         proyectos.sincronizar(reg, prys)
         manual.aplicar_a_proyectos(prys, self.manuales, date(2026, 10, 25))
         por_nombre = {p["nombre"]: p for p in prys.values()}
-        self.assertEqual(len(prys), 20)
+        self.assertEqual(len(prys), 30)
         self.assertEqual(por_nombre["Heritage 97"]["ubicacion"]["metodo"], "coordenadas manuales")
         self.assertTrue(por_nombre["Mava 92"]["seguimiento"])
+        self.assertEqual(por_nombre["Legacy 116"]["ubicacion"]["metodo"], "coordenadas manuales")
         tdv = por_nombre["Torres del Valle"]["ubicacion"]
         self.assertEqual((tdv["precision"], tdv["metodo"], tdv["lat"]), ("media", "coordenadas manuales", 7.069997))
         s52 = por_nombre["Street 52"]

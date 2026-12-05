@@ -12,7 +12,8 @@ class TestZonas(unittest.TestCase):
     def test_archivo_real(self):
         z = cargar_zonas()
         self.assertEqual({f["properties"]["id"] for f in z["features"]},
-                         {"chu", "c72", "lag", "nav", "cas", "pas", "mor", "teu", "can", "and", "bat", "sba"})
+                         {"chu", "c72", "lag", "nav", "cas", "pas", "mor", "teu", "can", "and", "bat", "sba",
+                          "usa", "pra", "ced"})
         self.assertTrue(all(f["properties"]["forma"] == "dibujada" for f in z["features"]))
 
     def test_circulo_contiene_su_centro(self):
@@ -28,6 +29,20 @@ class TestZonas(unittest.TestCase):
         self.assertEqual(geo.zona_de(4.6920, -74.0470, z), "nav")
         self.assertEqual(geo.zona_de(4.6565, -74.0580, z), "c72")   # Cl. 70–76: Quinta Camacho (antes hueco)
         self.assertIsNone(geo.zona_de(4.6419, -74.0549, z))          # Chapinero Alto: excluido
+        # zonas v4 (05-dic-2026)
+        self.assertEqual(geo.zona_de(4.7005, -74.0325, z), "usa")   # Cra. 7 Bis con Cl. 124 (Arezzo 124)
+        self.assertEqual(geo.zona_de(4.7150, -74.0580, z), "pra")   # Cl. 134, occidente de la Autopista
+        self.assertEqual(geo.zona_de(4.7180, -74.0430, z), "ced")   # Cra. 13 con Cl. 134 (Siento34)
+
+    def test_zonas_v4_no_tocan_vecinas(self):
+        z = cargar_zonas()
+        nuevas = {f["properties"]["id"]: f for f in z["features"] if f["properties"]["id"] in ("usa", "pra", "ced")}
+        for zid, f in nuevas.items():
+            for lng, lat in f["geometry"]["coordinates"][0]:
+                otra = geo.zona_de(lat, lng, {"type": "FeatureCollection",
+                                              "features": [g for g in z["features"] if g["properties"]["id"] != zid]})
+                self.assertIsNone(otra, f"vértice de {zid} dentro de {otra}")
+
 
     def test_punto_manda_con_tolerancia(self):
         z = cargar_zonas()

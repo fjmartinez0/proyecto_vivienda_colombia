@@ -92,6 +92,7 @@ class TestPublicacion(unittest.TestCase):
             pub = json.loads((Path(t) / "docs/data/processed/dashboard.json").read_text(encoding="utf-8"))
             self.assertNotIn("descripcion", pub["usados"][0])
             self.assertTrue((Path(t) / "docs/web/index.html").exists())
+            self.assertTrue((Path(t) / "docs/web/planos/la-cite-1201.jpg").exists())   # v0.18: planos publicados
 
     def test_git_sin_repo(self):
         with tempfile.TemporaryDirectory() as t:

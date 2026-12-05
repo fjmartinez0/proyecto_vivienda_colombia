@@ -72,6 +72,22 @@ ruta = "bogota/norte/santa-barbara"
 zonas = ["sba"]
 verificado = false
 
+# --- Zonas v4 (05-dic-2026). Candidatas: si dan 404 no bloquean. Confirmar con `vivienda nuevos --sector ...`
+[[estrenar.sectores]]
+ruta = "bogota/norte/usaquen"
+zonas = ["usa"]
+verificado = false
+
+[[estrenar.sectores]]
+ruta = "bogota/norte/cedritos"
+zonas = ["ced"]
+verificado = false
+
+[[estrenar.sectores]]
+ruta = "bogota/noroccidente/prado-veraniego"
+zonas = ["pra"]
+verificado = false
+
 
 [[estrenar.sectores]]
 ruta = "bogota/norte/chico"
@@ -313,3 +329,46 @@ verificado = true
 ruta = "santa-barbara/zona-norte"
 ciudad = "bogota"
 verificado = true
+
+# --- Zonas v4 (05-dic-2026): CANDIDATAS. Confirmar antes con
+#     vivienda usados --probar --barrio usaquen santa-barbara-oriental cedritos los-cedros contador la-calleja prado-veraniego spring
+
+[[fincaraiz.barrios]]
+ruta = "usaquen/zona-norte"
+ciudad = "bogota"
+verificado = false
+
+[[fincaraiz.barrios]]
+ruta = "santa-barbara-oriental/zona-norte"
+ciudad = "bogota"
+verificado = false
+
+[[fincaraiz.barrios]]
+ruta = "cedritos/zona-norte"
+ciudad = "bogota"
+verificado = false
+
+[[fincaraiz.barrios]]
+ruta = "los-cedros/zona-norte"
+ciudad = "bogota"
+verificado = false
+
+[[fincaraiz.barrios]]
+ruta = "contador/zona-norte"
+ciudad = "bogota"
+verificado = false
+
+[[fincaraiz.barrios]]
+ruta = "la-calleja/zona-norte"
+ciudad = "bogota"
+verificado = false
+
+[[fincaraiz.barrios]]
+ruta = "prado-veraniego/zona-noroccidente"
+ciudad = "bogota"
+verificado = false
+
+[[fincaraiz.barrios]]
+ruta = "spring/zona-noroccidente"
+ciudad = "bogota"
+verificado = false

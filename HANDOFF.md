@@ -1,4 +1,4 @@
-# HANDOFF — Proyecto Vivienda Colombia (v0.17.5, 29-nov-2026)
+# HANDOFF — Proyecto Vivienda Colombia (v0.18.0, 05-dic-2026)
 
 Documento para retomar el proyecto en una conversación nueva con Claude. Contiene el contexto, las
 decisiones tomadas (y por qué), el estado real, lo que falta y cómo trabajar con el usuario.
@@ -35,7 +35,9 @@ comparable** en zonas específicas, para decidir dónde comprar para arrendar (r
   Floridablanca — Cañaveral – El Bosque (can, redibujada v2; en el dashboard "Bucaramanga").
   v0.8.1: c72 = Quinta Camacho – Calle 72 (Cl. 70–76, Caracas–7ª), armada con los vértices de borde de chu y lag
   (sin hueco ni traslape; hay prueba de no-traslape). Chapinero Alto EXCLUIDO (sector quitado de config.toml).
-  v3 (30-oct): + Los Andes (and), El Batán (bat), Santa Bárbara (sba). Total 12 polígonos.
+  v3 (30-oct): + Los Andes (and), El Batán (bat), Santa Bárbara (sba).
+  v4 (05-dic): + Usaquén – Sta. Bárbara Oriental (usa), Prado Veraniego – Spring (pra), Cedritos – Los Cedros –
+  Contador (ced). Total 15 polígonos.
   cor se retiró. Al oeste de la Caracas no hay zona (p. ej. 64 Estorias, Cra. 15 con Cl. 64B: fuera).
 - **Reglas duras:** precio total ≤ $600 M (incluye parqueadero), **con ascensor**.
 - **Variables clave:** administración (y admin/m²), estrato, parqueadero (regla flexible), habitaciones, ascensor,
@@ -88,37 +90,41 @@ comparable** en zonas específicas, para decidir dónde comprar para arrendar (r
 | Módulo | Estado |
 |---|---|
 | Nuevos: Estrenar Vivienda, 17 sectores (`[estrenar]`) + historial de tipologías + registro `PRY-xxxx` | ✅ |
-| Proyectos manuales (`config/proyectos_manuales.toml`, 20) | ✅ lumina-77, la-cite, street-52, distrito-kb, mava-92, heritage-97, torres-del-valle, verona-amarilo, viu-park-home, alma-72, ivin-refugio, ivin-lago, palco, loto-122, edificio-balmes, altus-124, 64-estorias, kobe-50, reserva-26, g95 |
+| Proyectos manuales (`config/proyectos_manuales.toml`, 30) | ✅ lumina-77, la-cite, street-52, distrito-kb, mava-92, heritage-97, torres-del-valle, verona-amarilo, viu-park-home, alma-72, ivin-refugio, ivin-lago, palco, loto-122, edificio-balmes, altus-124, 64-estorias, kobe-50, reserva-26, g95 + (05-dic) kasa-polo, legacy-116, nqs-101, siento34, novara-143, arezzo-124, nidus-95, solara-93, be-122, area106 |
 | Correcciones a proyectos de portal (`config/ajustes_proyectos.toml`, v0.14) | ✅ dirección/pin por nombre + `[excluir]` |
 | Geocodificación sin IA (cruce de vías en Overpass, una consulta por zona, alias de avenidas) | ✅ |
 | Agente `ubicar` (haiku) | ✅ solo si hay proyectos nuevos |
 | Usados: Fincaraíz, 29 barrios, + pasada extra de apartaestudios en Bogotá | ✅ |
 | Limpieza de muestra: puntos genéricos, unidades de proyecto, duplicados, máx. 2 por edificio | ✅ v0.13.1 |
 | Segmentos Estándar (≥ 30 m²) / Micro (18–30 m²) en pestañas separadas | ✅ v0.13 |
-| Zonas dibujadas (geojson, 12 polígonos) | ✅ |
+| Zonas dibujadas (geojson, 15 polígonos) | ✅ |
 | Corrida diaria (`diario`, `programar` → launchd), alertas ntfy `fmz_proyecto_vivienda`, publicación en Pages | ✅ |
 | Dashboard publicado | https://fjmartinez0.github.io/proyecto_vivienda_colombia/web/ (repo público fjmartinez0/proyecto_vivienda_colombia) |
 | Pestaña Estadísticas (v0.15) | ✅ en el navegador, sin Python nuevo |
 | Pestaña Nuevo vs Reventa (v0.17 → v0.17.2: tabla "Proyecto por proyecto", todos los proyectos del mapa) | ✅ automática + semilla Open C60; se llena con las corridas diarias |
 | Oportunidades por zona y tamaño + filtro de anuncios imposibles (v0.17) | ✅ |
+| Pestaña Detalle Proyecto Nuevo (v0.18: rentabilidad por apartamento, plano + cascada lado a lado) | ✅ 17 unidades con cotización y plano; 6 completas (faltan arriendos) |
 | Arriendos reales / ADR medido | ❌ supuestos en `web/index.html` |
 | Segunda fuente de usados (Metrocuadrado/Ciencuadras) + dedupe entre portales | ❌ siguiente módulo recomendado |
 | Instagram de constructoras | ❌ solo plan (Graph API Business Discovery) |
 
-118 pruebas pasan: `PYTHONPATH=src python3 -m unittest discover -s tests` (los fixtures HTML no se publican en el repo).
+123 pruebas pasan: `PYTHONPATH=src python3 -m unittest discover -s tests` (los fixtures HTML no se publican en el repo).
 
 ## 5. Mapa del código
 
 ```
 config/config.toml               filtros (precio_max, area_min=30, area_min_micro=18), [agente], [estrenar] 17 sectores,
                                  [fincaraiz] 29 barrios, [diario] (publicar=true, url_dashboard, alertas)
-config/zonas_dibujadas.geojson   12 zonas dibujadas por el usuario (mandan sobre zonas.toml): chu c72 lag nav cas pas
-                                 mor teu can and bat sba
+config/zonas_dibujadas.geojson   15 zonas dibujadas por el usuario (mandan sobre zonas.toml): chu c72 lag nav cas pas
+                                 mor teu can and bat sba usa pra ced
 config/zonas.toml                nombres/metadatos y respaldo de círculos
 config/proyectos_manuales.toml   proyectos fuera de portales (lat/lng, precision, seguimiento, tipologías)
 config/ajustes_proyectos.toml    correcciones por nombre a proyectos de Estrenar + exclusiones
 config/ntfy_tema.txt             tema ntfy (fuera del repo)
 config/nuevo_vs_reventa.toml     semilla manual de la pestaña Nuevo vs Reventa (solo Open C60)
+config/rentabilidad.toml         unidades cotizadas de Detalle Proyecto Nuevo + supuestos + tarifas de predial
+web/planos/                      planos amoblados (JPG 1200 px, q85, fondo blanco); `vivienda plano` los convierte
+src/vivienda/pipeline/rentabilidad.py  carga/valida rentabilidad.toml -> dashboard.json["rentabilidad"]; convertir_plano
 config/indices.toml              IPC (cargado; línea de referencia y tasas reales de Nuevo vs Reventa)
 src/vivienda/cli.py              todos los comandos; _proyectos_al_dia = manuales → sincronizar → ajustes → rezonificar
 src/vivienda/ajustes.py          aplica ajustes_proyectos.toml (marca `excluido`, dirección 'manual', lat/lng)
@@ -139,7 +145,7 @@ docs/                            copia saneada que sirve GitHub Pages (la genera
 ```
 
 Comandos: `nuevos`, `geocodificar`, `ubicar`, `aplicar`, `direccion`, `brochures`, `brochure`, `usados`, `zonas`,
-`diario`, `publicar`, `programar`, `estado`, `exportar`, `web`.
+`diario`, `publicar`, `programar`, `estado`, `exportar`, `web`, `plano`.
 Solo `ubicar` y la lectura asistida de brochures consumen Claude (haiku); el resto es Python puro.
 
 ## 6. Decisiones clave (no cambiar sin discutir)
@@ -346,6 +352,61 @@ Solo `ubicar` y la lectura asistida de brochures consumen Claude (haiku); el res
   sobreprecio (`--c`). Se descartaron: gris (ya es "s/c"), cuadrado (Micro ya usa esquinas rectas + anillo morado),
   rayado y chip de fecha. Lenguaje de pines: óvalo = estándar, esquinas rectas + anillo morado = Micro,
   punteado = fuera de zonas, contorno = no vigente; se combinan.
+- **v0.17.6 (05-dic): zonas v4 + 8 proyectos manuales.**
+  - El geojson del usuario (`proyecto_vivienda_zonas_json_v4`) traía las 11 zonas viejas idénticas (sin c72, que es
+    nuestra), 3 polígonos nuevos y 2 "polígonos" de un solo punto (clics sueltos: descartados). Las nuevas no se
+    traslapan; quedan a 18–137 m de sus vecinas (calles; Autopista entre pra y ced): NO se cerraron las rendijas.
+    Registradas en geojson, zonas.toml, ZONAS del visor (supuestos COPIADOS de sba/pas, sin medir), prueba de zonas.
+    Nombres provisionales. Rutas de Estrenar y Fincaraíz CANDIDATAS (`verificado = false`): confirmar con `--probar`.
+  - Manuales nuevos (todos `seguimiento`): Kasa Polo (Aranjuez, Av. Cra. 20 # 87-29), Legacy 116 (BUENVIVIR, pin de
+    Estrenar, cae en sba), NQS 101 (Av. Cra. 9 con Cl. 101, sin precios), Siento34 Living (Cra. 13 # 134-10, sin
+    precios), Novara 143 (Delta, sala de ventas Cl. 143 # 16A-07), Arezzo 124 (Epyca, Cra. 7 Bis # 124-19), Nidus 95
+    (Coandes, Cl. 95 # 11A-63), Solara 93 (Campos Saab, Cl. 93B con Cra. 15). Altus 124 pasa a zona usa.
+    Area106: NO encontrado en ningún portal (pedir enlace al usuario). Precios inconsistentes entre portales en
+    Kasa Polo, Arezzo 124 y Nidus 95 (ver notas): cotizar. Legacy 116 y Solara 93 también están en Estrenar: con el
+    mismo nombre manda el manual.
+- **v0.17.7 (05-dic): cotizaciones del usuario cargadas** (8 PDFs, nov-2026; los PDF NO se guardan en el repo).
+  Etiqueta `cotizado` + `contacto` + tipología "(cotizado)" con el precio real; donde contradice a los portales,
+  manda la cotización. Loto122 apto 407 20,21 m² $245 M (VIS 150 SMMLV, tope $297,8 M; escritura 4T-2028, antes
+  decía 1S-2027); Altus 124 apto 206 18,3 m² $249,9 M (dirección real Cra. 7A # 124-26, obra gris, entrega 2027-12
+  inferida); Kasa Polo U217 K2B 32,28 m² $476,1 M (reemplaza los $363 M de Bancolombia); Legacy 116 apto 509
+  25,61 m² $335,7 M; NQS 101 apto 301 35,67 m² $445,9 M + garaje $42 M (entrega 2028-06 inferida); Novara 143
+  apto 506 41,28 m² $483,4 M + parq. $30 M; Arezzo 124 apto 216 25,15 m² $321 M (sin fecha impresa).
+  NUEVO: BE-122 (Axxus, Cra. 7C # 122-15, zona usa): VIS 37 m² $330 M o 175 SMMLV, obra gris, 11 pisos, entrega
+  2028-02. Loto122 y Altus 124 pasan a zona usa. Ojo: los ids de tipología de manuales son por posición
+  (`<id>-1`): cambiar el área/precio de la primera tipología se registra como cambio de precio de la misma.
+- **v0.18.0 (05-dic): pestaña "Detalle Proyecto Nuevo"** (handoff del usuario "Borrador2", mockup aprobado:
+  claude.ai/artifact/2FXtS13b15o5akefXBcKAS). Rentabilidad de un año típico arrendado por apartamento: plano
+  amoblado (lupa + visor a pantalla completa) al lado de 4 indicadores, cascada horizontal (todas con la MISMA
+  escala) y tabla "Lado a lado" con el mejor valor en verde. Supuestos editables a la izquierda (no se guardan; la
+  fuente es el archivo). Pedidos del usuario: pestaña SEPARADA de Nuevo vs Reventa (grupo propio `#tabs3`; las dos
+  pestañas especiales van en `.solos` y bajan juntas de fila, nunca una sola), nombre "Detalle Proyecto Nuevo",
+  precios públicos OK (sin campo privado), formato de plano = JPG 1200 px q85 fondo blanco (`vivienda plano
+  ARCHIVO ID`; Pillow o, si no está, sips de macOS — sips no aplana transparencia).
+  - Datos: `config/rentabilidad.toml` (una [[unidad]] por cotización; montos en MILLONES) + `web/planos/<id>.jpg`.
+    Unidad sin arriendo, administración o costo de acabados (obra gris) = "incompleta": se ve (área, $/m², cuota
+    inicial, qué falta) pero no se calcula. Hoy: 6 completas (borrador oct-2026) y 8 cotizaciones de nov-2026 sin
+    plano ni arriendo. 05-dic: + planos de Novara 143 (506), NQS 101 (301; el plano muestra 2 baños: confirmar) y BE-122.
+  - Cálculo en el navegador (funciones `rt*` de web/index.html), copiado del handoff; las 30 cifras de control de
+    su sección 7 verificadas en el navegador con `exportar` real. Cascadas en SVG propio (no Chart.js).
+  - `preparar_docs` copia `web/planos/` a docs/ (GitHub Pages).
+  - PENDIENTE (decisión aplazada por simplicidad): las cotizaciones viven en DOS lugares (tipologías "(cotizado)"
+    en proyectos_manuales.toml y unidades en rentabilidad.toml), enlazadas por nombre de proyecto. Unificar.
+  - Arriendo: lo estima el usuario (≥ 5 anuncios comparables). Advertencias del handoff (arriendos optimistas,
+    admin. baja de Ciento5i, tiempo hasta la entrega) en `nota`.
+- **v0.18.0 — cierre (05-dic, versión oficial):** las 17 unidades de Detalle Proyecto Nuevo tienen cotización y
+  plano (16 JPG, 1,8 MB; Ciento5i 501 y 306 comparten). Completas solo las 6 del borrador: a las 11 de nov/dic-2026
+  les falta el ARRIENDO (lo estima el usuario) y a varias la administración; Altus 124 y BE-122, el costo de
+  acabados (obra gris). Datos del 05-dic:
+  - Nidus 95 APT-601 Tipo C 24,75 m² $539,1 M (con dotación +$12 M) = $21,8 M/m², el más caro; Fincaraíz decía
+    $384 M por 22,07 m² (era el área privada). El plano recibido es un loft dúplex: confirmar que es el Tipo C.
+  - Area106 (NUEVO en el radar, Calle 106 # 14B-11, estrato 6): 25 m² $336 M, CI 30 % (2 % + 28 % hasta dic-2028),
+    administración $500.000 (~$20.000/m², muy alta). No aparece en portales.
+  - Siento34: 22,26 m² construidos / 20,05 privados, $260 M con acabados, estrato 5, entrega dic-2028 (supuesto del
+    usuario). SUPUESTOS míos: cuota inicial 30 % y administración $230.000 (~$10.000/m²).
+  - Legacy 116: administración $12.000/m² × 23 m² privados = $276.000 (si es sobre construida, $307.000).
+  - NQS 101: el plano muestra 2 baños en 35,67 m² "1 alcoba": confirmar.
+  - Solara 93 se quitó de la matriz de seguimiento del usuario (sigue en el mapa como manual).
 - **Instagram (pendiente, solo plan):** ver respuesta del 30-oct; camino legal = Graph API Business Discovery, no scraping.
 - Street 52: cotización apto 303 $365,5 M; entrega 2028-01 INFERIDA (cuota inicial termina ~dic-2027).
 - Estado de obra: Estrenar no lo publica; el tooltip muestra la fecha de entrega cuando no hay estado.
@@ -364,7 +425,11 @@ Solo `ubicar` y la lectura asistida de brochures consumen Claude (haiku); el res
 
 ## 8. Próximos pasos
 
-0. **Verificar v0.17.2** con la salida de `vivienda exportar && vivienda nvr && vivienda publicar` (debe listar ~32
+0. **v0.18 (Detalle Proyecto Nuevo):** cargar el arriendo de las 11 unidades nuevas (y la administración que falte,
+   y acabados de Altus 124 y BE-122) en `config/rentabilidad.toml`. Unificar las cotizaciones en una sola fuente
+   (hoy están en proyectos_manuales.toml y en rentabilidad.toml). Arreglar el parser de Estrenar (caído desde el
+   21-nov; ver v0.17.3) y confirmar rutas de las zonas v4 con `vivienda usados --probar`.
+00. **Verificar v0.17.2** con la salida de `vivienda exportar && vivienda nvr && vivienda publicar` (debe listar ~32
    proyectos y Open C60 con entrega 2025-06) y mirar la pestaña publicada (Cmd+Shift+R si no aparece: caché).
    **Nuevo vs Reventa:** corregir la fecha de entrega de Edificio Balmes (y ponerle una a Torres del Valle) en el
    manual. Opción v0.18: guardar los anuncios `isProject` de Fincaraíz (hoy se descartan) para tener la lista de

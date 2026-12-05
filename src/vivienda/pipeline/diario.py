@@ -198,6 +198,9 @@ def preparar_docs(destino: Path = DOCS) -> list[Path]:
     (destino / "web").mkdir(parents=True, exist_ok=True)
     (destino / "data" / "processed").mkdir(parents=True, exist_ok=True)
     shutil.copy2(cfgmod.ROOT / "web" / "index.html", destino / "web" / "index.html")
+    planos = cfgmod.ROOT / "web" / "planos"      # Detalle Proyecto Nuevo (v0.18)
+    if planos.is_dir():
+        shutil.copytree(planos, destino / "web" / "planos", dirs_exist_ok=True)
     (destino / "data" / "processed" / "dashboard.json").write_text(
         json.dumps(sanear(datos), ensure_ascii=False, indent=1), encoding="utf-8")
     (destino / "index.html").write_text(
